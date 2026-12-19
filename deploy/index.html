@@ -165,6 +165,78 @@
     }
     .blob-drift { animation: blobDrift 9s ease-in-out infinite; }
 
+
+    /* ---------- 10페이지 FLOW 3 WAYS : Expanding Cards ---------- */
+    .sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .way-acc { display: flex; flex-direction: column; gap: 10px; padding-bottom: 28px; }
+    .way-item {
+      --bg:#FDE6DB; --deep:#B4421F;
+      position: relative; border-radius: 28px; background: var(--bg); overflow: hidden;
+      transition: transform .5s cubic-bezier(.34,1.3,.5,1), box-shadow .4s ease, filter .3s ease;
+      transform-origin: 50% 50%;
+    }
+    .way-item[data-way="support"] { --bg:#DDEEF6; --deep:#2B7595; }
+    .way-item[data-way="lab"]     { --bg:#E9E4FA; --deep:#6552B0; }
+    .way-item.open { box-shadow: 0 18px 32px -18px rgba(29,91,115,.45); transform: scale(1.015); }
+    .way-item:not(.open) { filter: saturate(.92); }
+    .way-item:not(.open):active { transform: scale(.975); }
+    .way-hd {
+      width: 100%; display: flex; align-items: center; gap: 14px; text-align: left;
+      padding: 16px 18px; min-height: 72px; background: transparent; cursor: pointer;
+      touch-action: manipulation;
+    }
+    .way-ico-wrap {
+      width: 40px; height: 40px; border-radius: 9999px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,.7); color: var(--deep);
+      transition: transform .5s cubic-bezier(.34,1.5,.5,1), background-color .3s ease;
+    }
+    .way-item.open .way-ico-wrap { background: #fff; transform: rotate(-8deg) scale(1.08); }
+    .way-titles { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .way-badge { color: var(--deep); font-family: "DM Sans", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .way-title { font-size: 19px; line-height: 1.25; font-weight: 700; letter-spacing: -0.03em; color: #1D5B73; margin-top: 1px; }
+    .way-plus { position: relative; width: 28px; height: 28px; border-radius: 9999px; flex-shrink: 0; background: rgba(255,255,255,.7); transition: transform .45s cubic-bezier(.34,1.5,.5,1), background-color .3s ease; }
+    .way-plus::before, .way-plus::after { content:''; position:absolute; left:50%; top:50%; width:11px; height:1.8px; border-radius:2px; background: var(--deep); transform: translate(-50%,-50%); }
+    .way-plus::after { transform: translate(-50%,-50%) rotate(90deg); transition: transform .35s ease; }
+    .way-item.open .way-plus { transform: rotate(180deg); background: var(--deep); }
+    .way-item.open .way-plus::before, .way-item.open .way-plus::after { background: #fff; }
+    .way-item.open .way-plus::after { transform: translate(-50%,-50%) rotate(0deg); }
+    .way-seen { width: 6px; height: 6px; border-radius: 9999px; background: var(--deep); opacity: 0; transform: scale(0); transition: opacity .3s ease, transform .4s cubic-bezier(.34,1.8,.5,1); margin-left: 8px; display:inline-block; vertical-align: middle; }
+    .way-item.seen .way-seen { opacity: .55; transform: scale(1); }
+
+    .way-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.22,1,.36,1); }
+    .way-item.open .way-body { grid-template-rows: 1fr; }
+    .way-body-inner { overflow: hidden; min-height: 0; padding: 0 22px; }
+    .way-desc, .way-count { opacity: 0; transform: translateY(14px); transition: opacity .35s ease, transform .5s cubic-bezier(.22,1,.36,1); }
+    .way-item.open .way-desc { opacity: 1; transform: none; transition-delay: .12s; }
+    .way-item.open .way-count { opacity: 1; transform: none; transition-delay: .2s; }
+    .way-desc { font-size: 15px; line-height: 1.7; color: rgba(29,91,115,.78); padding-top: 2px; }
+    .way-count { font-family: "DM Sans", sans-serif; font-size: 11px; letter-spacing: .08em; color: rgba(29,91,115,.5); padding: 14px 0 20px; }
+    .way-em { font-weight: 700; color: var(--deep); }
+
+    /* 첫 진입: 카드가 아래에서 차례로 올라옴 */
+    .way-acc[data-state="pre"] .way-item { opacity: 0; transform: translateY(28px) scale(.96); transition: none; }
+    .way-acc[data-state="in"] .way-item { opacity: 1; transition: opacity .5s ease, transform .6s cubic-bezier(.34,1.3,.5,1), box-shadow .4s ease; }
+    .way-acc[data-state="in"] .way-item:nth-child(2) { transition-delay: .09s; }
+    .way-acc[data-state="in"] .way-item:nth-child(3) { transition-delay: .18s; }
+    /* 힌트: 접힌 카드의 + 버튼이 살짝 튕김 */
+    @keyframes wayNudge { 0%,100% { transform: scale(1); } 40% { transform: scale(1.28); } }
+    .way-acc.hint .way-item:not(.open) .way-plus { animation: wayNudge .7s ease 2; }
+    .way-acc.hint .way-item:not(.open) + .way-item:not(.open) .way-plus { animation-delay: .15s; }
+
+    @media (max-height: 700px) {
+      #waySlide { padding-top: 14px; }
+      #waySlide .way-head { margin-bottom: 12px; }
+      .way-hd { min-height: 64px; padding: 12px 16px; }
+      .way-desc { font-size: 14px; line-height: 1.6; }
+      .way-count { padding: 10px 0 14px; }
+    }
+
+    /* 완료 메시지: 아래에서 부드럽게 등장 (레이아웃은 아래쪽에만 추가됨) */
+    .way-done { margin-top: 4px; }
+    .way-done-inner { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+    .way-done.show .way-done-inner { opacity: 1; transform: translateY(0); }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.001ms !important;
@@ -535,38 +607,65 @@
         </section>
 
         <!-- [10] FLOW 3 WAYS -->
-        <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="10 / 14">
-          <div class="reveal mb-6">
+        <section id="waySlide" class="slide w-full h-full flex-shrink-0 px-6 pt-8 pb-28 flex flex-col" aria-roledescription="slide" aria-label="10 / 14">
+          <div class="reveal way-head mb-5">
             <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">10 · Structure</span>
             <h2 class="text-[24px] font-bold tracking-[-0.02em] text-ink mt-2">
               FLOW 3 WAYS
             </h2>
-            <p class="text-[12px] text-inkSubtle mt-1">탭을 눌러 역할을 확인해 보세요.</p>
+            <p class="text-[13px] leading-[1.55] text-inkSubtle mt-1">우리가 함께할 수 있는 세 가지 방법.<br />어떤 일에 마음이 움직이나요?</p>
           </div>
 
-          <div class="reveal d-1 relative grid grid-cols-3 p-1 rounded-full bg-skySoft mb-4" role="tablist" aria-label="FLOW의 세 가지 역할">
-            <!-- 움직이는 선택 표시 -->
-            <div id="wayPill" class="absolute top-1 bottom-1 left-1 rounded-full bg-surface shadow-sm transition-transform duration-300 ease-out" style="width: calc((100% - 0.5rem) / 3);" aria-hidden="true"></div>
-            <button type="button" role="tab" aria-selected="true" aria-controls="wayCard" onclick="selectWay('works')" id="tab-works" class="way-tab relative py-2.5 rounded-full font-display text-[11px] font-semibold tracking-[0.08em] text-ink transition">WORKS</button>
-            <button type="button" role="tab" aria-selected="false" aria-controls="wayCard" onclick="selectWay('support')" id="tab-support" class="way-tab relative py-2.5 rounded-full font-display text-[11px] font-semibold tracking-[0.08em] text-inkMuted hover:text-ink transition">SUPPORT</button>
-            <button type="button" role="tab" aria-selected="false" aria-controls="wayCard" onclick="selectWay('lab')" id="tab-lab" class="way-tab relative py-2.5 rounded-full font-display text-[11px] font-semibold tracking-[0.08em] text-inkMuted hover:text-ink transition">LAB</button>
-          </div>
-
-          <div id="wayCard" role="tabpanel" class="reveal d-2 p-6 rounded-3xl bg-surface shadow-card border border-borderLine/60 min-h-[195px] flex flex-col justify-between">
-            <div id="wayBody" class="transition-opacity duration-200">
-              <div id="wayIconBox" class="w-11 h-11 rounded-2xl bg-accentSoft text-accent flex items-center justify-center mb-5">
-                <i data-lucide="layout-grid" class="w-5 h-5 stroke-[1.75]"></i>
-              </div>
-              <span id="wayBadge" class="font-display text-[10px] font-semibold tracking-[0.16em] text-accent uppercase">WORKS</span>
-              <h3 id="wayTitle" class="text-[21px] font-bold text-ink mt-1 tracking-[-0.02em]">가치를 만들다</h3>
-              <p id="wayDesc" class="text-[14px] text-inkMuted mt-2 leading-[1.6]">다른 부서와 함께 공간을 기획해요.</p>
-            </div>
-            <div class="mt-6 pt-3 border-t border-borderLine flex items-center justify-between text-[11px] text-inkSubtle font-display">
-              <span id="wayIndex">01 / 03</span>
-              <button type="button" onclick="cycleWay()" class="flex items-center gap-1 hover:text-ink transition">
-                <span>NEXT</span>
-                <i data-lucide="arrow-right" class="w-3 h-3"></i>
+          <!-- Expanding Cards: 탭하면 그 카드만 부드럽게 펼쳐짐 -->
+          <div id="wayStack" class="way-acc" data-state="pre">
+            <article id="way-works" class="way-item open seen" data-way="works">
+              <button type="button" id="tab-works" class="way-hd" aria-expanded="true" aria-controls="way-works-body" onclick="openWay('works')">
+                <span class="way-ico-wrap"><i data-lucide="handshake" class="w-5 h-5 stroke-[1.6]"></i></span>
+                <span class="way-titles"><span class="way-badge">WORKS<i class="way-seen"></i></span><span class="way-title">가치를 만들다</span></span>
+                <span class="way-plus" aria-hidden="true"></span>
               </button>
+              <div id="way-works-body" class="way-body" role="region" aria-labelledby="tab-works">
+                <div class="way-body-inner">
+                  <p class="way-desc">가족돌봄팀과 함께<br /><strong class="way-em">‘엄마에게도 퇴근이 필요해’</strong><br />캠페인을 만들어요.</p>
+                  <p class="way-count">01 / 03</p>
+                </div>
+              </div>
+            </article>
+            <article id="way-support" class="way-item" data-way="support">
+              <button type="button" id="tab-support" class="way-hd" aria-expanded="false" aria-controls="way-support-body" onclick="openWay('support')">
+                <span class="way-ico-wrap"><i data-lucide="hand-helping" class="w-5 h-5 stroke-[1.6]"></i></span>
+                <span class="way-titles"><span class="way-badge">SUPPORT<i class="way-seen"></i></span><span class="way-title">가치를 돕다</span></span>
+                <span class="way-plus" aria-hidden="true"></span>
+              </button>
+              <div id="way-support-body" class="way-body" role="region" aria-labelledby="tab-support">
+                <div class="way-body-inner" inert>
+                  <p class="way-desc">누군가의 작은 아이디어에<br /><strong class="way-em">디자인과 이야기를 더해요.</strong></p>
+                  <p class="way-count">02 / 03</p>
+                </div>
+              </div>
+            </article>
+            <article id="way-lab" class="way-item" data-way="lab">
+              <button type="button" id="tab-lab" class="way-hd" aria-expanded="false" aria-controls="way-lab-body" onclick="openWay('lab')">
+                <span class="way-ico-wrap"><i data-lucide="flask-conical" class="w-5 h-5 stroke-[1.6]"></i></span>
+                <span class="way-titles"><span class="way-badge">LAB<i class="way-seen"></i></span><span class="way-title">가치를 확장하다</span></span>
+                <span class="way-plus" aria-hidden="true"></span>
+              </button>
+              <div id="way-lab-body" class="way-body" role="region" aria-labelledby="tab-lab">
+                <div class="way-body-inner" inert>
+                  <p class="way-desc">교회에 다니지 않는 사람도<br /><strong class="way-em">읽고 싶은 매거진</strong>을<br />만들어 볼까요?</p>
+                  <p class="way-count">03 / 03</p>
+                </div>
+              </div>
+            </article>
+          </div>
+          <p id="wayLive" class="sr-only" role="status" aria-live="polite"></p>
+
+          <!-- 세 장을 모두 확인한 뒤 등장하는 메시지 -->
+          <div id="wayDone" class="way-done" hidden>
+            <div class="way-done-inner px-1 pt-2 pb-1">
+              <p class="text-[15px] font-bold text-ink">어떤 일에 마음이 움직이셨나요?</p>
+              <p class="text-[13px] leading-[1.7] text-ink/60 mt-1.5">잘하는 일도, 해보고 싶은 일도,<br />아직 잘 모르겠는 마음도 괜찮아요.</p>
+              <p class="text-[13px] font-semibold text-accent mt-2">우리 함께 찾아가요.</p>
             </div>
           </div>
         </section>
@@ -955,6 +1054,7 @@
 
       updateLikeUI();
       refreshToc();
+      wayOnPage(currentSlide === 9);
 
       if (currentSlide > 0) store.set('flow_last_slide', currentSlide);
       if (!initial || location.hash) {
@@ -1025,45 +1125,88 @@
       });
     }
 
-    // ---------- 10페이지 FLOW 3 WAYS ----------
+    // ---------- 10페이지 FLOW 3 WAYS (Expanding Cards) ----------
     const wayOrder = ['works', 'support', 'lab'];
+    const wayLabels = { works: 'WORKS', support: 'SUPPORT', lab: 'LAB' };
+    const wayStack = document.getElementById('wayStack');
+    const wayItems = {};
+    wayOrder.forEach(k => { wayItems[k] = document.getElementById(`way-${k}`); });
+    const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     let currentWay = 'works';
-    const wayData = {
-      works:   { badge: 'WORKS',   title: '가치를 만들다',   desc: '다른 부서와 함께 공간을 기획해요.',     index: '01 / 03', icon: 'layout-grid' },
-      support: { badge: 'SUPPORT', title: '가치를 돕다',     desc: '모집 안내문을 만들어요.',               index: '02 / 03', icon: 'hand-helping' },
-      lab:     { badge: 'LAB',     title: '가치를 확장하다', desc: '봉사자의 하루를 영상에 담아 봐요.',     index: '03 / 03', icon: 'clapperboard' }
-    };
+    const waySeen = new Set(['works']);   // 문서를 읽는 동안만 유지 (저장하지 않음)
+    let wayDoneShown = false;
+    let wayPageActive = false;
+    let wayIntroDone = false;
+    const wayTimers = new Set();
 
-    function selectWay(key) {
-      if (key === currentWay) return;
-      currentWay = key;
-      const data = wayData[key];
-      const idx = wayOrder.indexOf(key);
+    function wayLater(fn, ms) {
+      const t = setTimeout(() => { wayTimers.delete(t); fn(); }, ms);
+      wayTimers.add(t);
+      return t;
+    }
+    function wayClearTimers() { wayTimers.forEach(clearTimeout); wayTimers.clear(); }
 
-      document.getElementById('wayPill').style.transform = `translateX(${idx * 100}%)`;
-      document.querySelectorAll('.way-tab').forEach(btn => {
-        const on = btn.id === `tab-${key}`;
-        btn.classList.toggle('text-ink', on);
-        btn.classList.toggle('text-inkMuted', !on);
-        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    function renderWay() {
+      wayOrder.forEach(k => {
+        const on = k === currentWay;
+        const el = wayItems[k];
+        el.classList.toggle('open', on);
+        el.classList.toggle('seen', waySeen.has(k) && !on);
+        el.querySelector('.way-hd').setAttribute('aria-expanded', on ? 'true' : 'false');
+        el.querySelector('.way-body-inner').inert = !on;
       });
+    }
 
-      const body = document.getElementById('wayBody');
-      body.style.opacity = '0';
-      setTimeout(() => {
-        document.getElementById('wayBadge').textContent = data.badge;
-        document.getElementById('wayTitle').textContent = data.title;
-        document.getElementById('wayDesc').textContent = data.desc;
-        document.getElementById('wayIndex').textContent = data.index;
-        document.getElementById('wayIconBox').innerHTML = `<i data-lucide="${data.icon}" class="w-5 h-5 stroke-[1.75]"></i>`;
-        if (window.lucide) lucide.createIcons();
-        body.style.opacity = '1';
-      }, 160);
+    function showWayDone() {
+      const box = document.getElementById('wayDone');
+      box.hidden = false;
+      void box.offsetWidth;
+      box.classList.add('show');
+      // 하단 네비게이션에 가려질 수 있으면 부드럽게 스크롤
+      wayLater(() => {
+        const sl = document.getElementById('waySlide');
+        if (sl.scrollHeight > sl.clientHeight) sl.scrollTo({ top: sl.scrollHeight, behavior: reduceMotion() ? 'auto' : 'smooth' });
+      }, 120);
     }
-    function cycleWay() {
-      const i = wayOrder.indexOf(currentWay);
-      selectWay(wayOrder[(i + 1) % wayOrder.length]);
+
+    function openWay(key) {
+      if (!wayItems[key] || key === currentWay) return;
+      wayStack.classList.remove('hint');
+      currentWay = key;
+      waySeen.add(key);
+      renderWay();
+      document.getElementById('wayLive').textContent = `${wayLabels[key]}, ${wayOrder.indexOf(key) + 1} / 3`;
+      if (navigator.vibrate) { try { navigator.vibrate(6); } catch (e) {} }
+      if (!wayDoneShown && waySeen.size === wayOrder.length) {
+        wayDoneShown = true;
+        wayLater(showWayDone, 520);
+      }
     }
+
+    // 페이지 진입/이탈 처리 (updateUI에서 호출, 여러 번 불려도 안전)
+    function wayOnPage(active) {
+      if (active === wayPageActive) return;
+      wayPageActive = active;
+      if (active) {
+        if (!wayIntroDone) {
+          wayStack.dataset.state = 'pre';
+          void wayStack.offsetWidth;
+          wayLater(() => { wayStack.dataset.state = 'in'; }, 40);
+          wayLater(() => { wayIntroDone = true; if (!reduceMotion()) wayStack.classList.add('hint'); }, 1100);
+          wayLater(() => wayStack.classList.remove('hint'), 3000);
+        } else {
+          wayStack.dataset.state = 'in';
+        }
+      } else {
+        wayClearTimers();
+        wayStack.classList.remove('hint');
+        if (!wayIntroDone) wayStack.dataset.state = 'pre';
+        if (wayDoneShown) { const b = document.getElementById('wayDone'); b.hidden = false; b.classList.add('show'); }
+      }
+    }
+    // 초기 상태
+    renderWay();
 
     // ---------- 13페이지 투표 ----------
     const voteLabels = { flow: 'FLOW 좋아요', keep: '기존 홍보팀 유지', new: '다른 이름 제안' };
