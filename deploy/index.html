@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FBFCFD" />
+  <meta name="description" content="어느 홍보팀장의 노트 — 새로운 시작 앞에서 적어 내려간 작은 생각과 질문들." />
+  <meta property="og:title" content="ISSUE 000 | THE FLOW PROJECT" />
+  <meta property="og:description" content="어느 홍보팀장의 노트. 천천히 넘기며 함께 이야기 나눠요." />
+  <title>ISSUE 000 | THE FLOW PROJECT</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta property="og:type" content="website" />
+  <!-- 배포 후 아래 두 줄의 YOUR-DOMAIN 을 실제 주소로 바꿔야 카톡 미리보기 이미지가 나옵니다 (절대 주소 필수) -->
+  <meta property="og:image" content="https://YOUR-DOMAIN/thumb.png" />
+  <meta property="og:url" content="https://YOUR-DOMAIN/" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <!-- Google Fonts: DM Sans / Newsreader -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons (버전 고정: @latest는 예고 없이 바뀔 수 있음) -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FBFCFD',
+            surface: '#FFFFFF',
+            borderLine: '#E1EDF2',
+            ink: '#1D5B73',
+            inkMuted: '#42768B',
+            inkSubtle: '#5B8799',
+            accent: '#DC5A3A',
+            accentSoft: '#FDE7DE',
+            accentDark: '#B4421F',
+            sky: '#AED2E3',
+            skySoft: '#DDECF3',
+            coral: '#EE8060',
+            peach: '#F8CDBA',
+          },
+          boxShadow: {
+            card: '0 10px 28px -12px rgba(29,91,115,0.28)',
+          },
+          fontFamily: {
+            sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+            display: ['"DM Sans"', '"Pretendard Variable"', 'sans-serif'],
+            editorial: ['"Newsreader"', 'Georgia', 'serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      background-color: #AED2E3;
+      color: #1E293B;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+      word-break: keep-all;
+    }
+    body { user-select: none; -webkit-user-select: none; }
+    /* iOS에서 입력창이 막히지 않도록 입력 요소는 선택 허용 */
+    textarea, input { user-select: text; -webkit-user-select: text; }
+
+    :focus-visible { outline: 2px solid #DC5A3A; outline-offset: 2px; border-radius: 10px; }
+
+    .slide-track {
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .slide-track.dragging { transition: none; }
+
+    .slide {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .slide::-webkit-scrollbar { display: none; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide.active .reveal { opacity: 1; transform: translateY(0); }
+    .slide.active .d-1 { transition-delay: 0.06s; }
+    .slide.active .d-2 { transition-delay: 0.14s; }
+    .slide.active .d-3 { transition-delay: 0.22s; }
+    .slide.active .d-4 { transition-delay: 0.30s; }
+
+    .panel-expand {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, margin-top 0.28s ease;
+      margin-top: 0;
+    }
+    .panel-expand.open { grid-template-rows: 1fr; opacity: 1; margin-top: 0.75rem; }
+    .panel-expand-inner { overflow: hidden; min-height: 0; }
+
+    @keyframes subtleDrift {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(6px); }
+    }
+    .drift-1 { animation: subtleDrift 5s ease-in-out infinite; }
+    .drift-2 { animation: subtleDrift 5.6s ease-in-out infinite 0.4s; }
+    .drift-3 { animation: subtleDrift 5.2s ease-in-out infinite 0.8s; }
+    .drift-4 { animation: subtleDrift 6s ease-in-out infinite 1.2s; }
+
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.32); }
+      100% { transform: scale(1); }
+    }
+    .heart-pop { animation: heartPop 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* 하트 떠오르는 효과 */
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translate(-50%, 0) scale(0.6); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, -46px) scale(1.1); }
+    }
+    .float-heart {
+      position: absolute; left: 50%; bottom: 100%;
+      pointer-events: none; color: #DC5A3A; font-size: 14px;
+      animation: floatUp 0.9s ease-out forwards;
+    }
+
+    /* 표지의 흐르는 물결 라인 */
+    @keyframes waveShift {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -240; }
+    }
+    .wave-line { stroke-dasharray: 6 10; animation: waveShift 14s linear infinite; }
+
+    /* 토스트 */
+    .toast {
+      transform: translate(-50%, 12px); opacity: 0;
+      transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    /* 스와이프 안내 */
+    @keyframes nudge {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-6px); }
+    }
+    .nudge { animation: nudge 1.6s ease-in-out infinite; }
+
+    /* 배경 장식 / 표지 일러스트 */
+    @keyframes planeFloat {
+      0%, 100% { transform: translate(0, 0) rotate(-2deg); }
+      50% { transform: translate(6px, -10px) rotate(2deg); }
+    }
+    .plane-float { animation: planeFloat 5.5s ease-in-out infinite; transform-origin: center; }
+    @keyframes blobDrift {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .blob-drift { animation: blobDrift 9s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        transition-delay: 0s !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased overflow-hidden sm:flex sm:items-center sm:justify-center sm:min-h-[100dvh]">
+
+  <!-- 데스크톱 배경 장식 (모바일에서는 숨김) -->
+  <div class="hidden sm:block fixed inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+    <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 900" fill="none">
+      <path class="blob-drift" d="M1440 0 V430 C1330 440 1230 380 1210 270 C1190 150 1090 120 1060 0 Z" fill="#EE8060"/>
+      <path d="M0 520 C110 500 190 590 175 700 C160 810 230 870 300 900 H0 Z" fill="#EE8060"/>
+      <path d="M1440 640 C1370 620 1300 680 1310 760 C1320 840 1380 880 1440 890 Z" fill="#EE8060" opacity=".85"/>
+      <circle cx="260" cy="170" r="30" fill="#F8CDBA"/>
+      <circle cx="1180" cy="760" r="22" fill="#F8CDBA"/>
+      <circle cx="1010" cy="60" r="34" fill="#D6ECF5"/>
+      <circle cx="1390" cy="840" r="30" fill="#D6ECF5"/>
+      <path d="M70 330 q 22 -26 44 0 t 44 0 t 44 0" stroke="#D6ECF5" stroke-width="12" stroke-linecap="round" fill="none"/>
+      <path d="M1230 820 a 54 54 0 0 0 86 -62" stroke="#F8CDBA" stroke-width="12" stroke-linecap="round" fill="none"/>
+    </svg>
+  </div>
+
+  <div id="app" class="relative z-10 mx-auto w-full max-w-[430px] h-[100dvh] bg-canvas flex flex-col overflow-hidden sm:h-[min(880px,calc(100dvh-40px))] sm:rounded-[46px] sm:border-[10px] sm:border-[#0E1A22] sm:shadow-[0_40px_80px_-20px_rgba(20,60,80,0.5)]">
+
+    <!-- 상단 헤더 + 진행률 바 -->
+    <header class="relative z-30 flex-shrink-0 bg-canvas" style="padding-top: env(safe-area-inset-top);">
+      <div class="px-4 pt-3">
+        <div class="flex items-center justify-between h-12 pl-1.5 pr-5 rounded-full bg-skySoft">
+          <button id="openTocBtn" type="button" class="flex items-center gap-1.5 text-xs font-semibold text-ink hover:bg-white/60 transition py-2 px-3.5 rounded-full" aria-label="목차 열기" aria-controls="tocOverlay" aria-expanded="false">
+            <i data-lucide="menu" class="w-4 h-4 stroke-[2]"></i>
+            <span>목차</span>
+          </button>
+
+          <span class="font-display text-[11px] font-bold tracking-[0.16em] text-ink/70 uppercase">
+            ISSUE 000
+          </span>
+
+          <div class="font-display text-xs tabular-nums tracking-tight text-ink/70" aria-live="polite">
+            <span id="currentPageText" class="text-ink font-bold">01</span>
+            <span class="mx-0.5 opacity-50">/</span>
+            <span>14</span>
+          </div>
+        </div>
+
+        <div class="mt-2.5 mx-4 h-1 rounded-full bg-skySoft" role="progressbar" aria-label="읽은 정도" aria-valuemin="1" aria-valuemax="14" id="progressWrap" aria-valuenow="1">
+          <div id="progressBar" class="h-full rounded-full bg-accent transition-all duration-300 ease-out" style="width: 7.14%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 슬라이드 뷰포트 -->
+    <main id="viewport" class="relative flex-1 overflow-hidden" aria-roledescription="carousel" aria-label="THE FLOW PROJECT 노트">
+      <div id="slider" class="slide-track flex h-full w-full">
+
+        <!-- [1] 표지 -->
+        <section class="slide active w-full h-full flex-shrink-0 px-4 pt-3 pb-28 flex flex-col gap-4 relative" aria-roledescription="slide" aria-label="1 / 14">
+          <div class="reveal relative flex-1 min-h-0 rounded-[32px] bg-skySoft overflow-hidden px-6 pt-6 flex flex-col">
+            <!-- 장식: 물결 배경 + 종이비행기 -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 380 600" preserveAspectRatio="xMidYMax slice" fill="none" aria-hidden="true">
+              <path d="M380 330 C300 350 250 420 190 470 C130 520 60 520 0 560 V600 H380 Z" fill="#AED2E3"/>
+              <path d="M0 520 C60 480 120 520 190 540 C260 560 330 540 380 500 V600 H0 Z" fill="#C4E0EC"/>
+              <circle cx="340" cy="250" r="14" fill="#F8CDBA"/>
+              <circle cx="46" cy="500" r="7" fill="#F8CDBA"/>
+              <path class="wave-line" d="M10 420 C 80 380, 150 460, 230 420 S 330 380, 372 410" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/>
+              <g class="plane-float">
+                <polygon points="190,360 340,415 250,440" fill="#EE8060"/>
+                <polygon points="250,440 340,415 262,486" fill="#D9623F"/>
+                <polygon points="190,360 250,440 222,447" fill="#C24A2B"/>
+              </g>
+            </svg>
+
+            <div class="reveal relative flex items-center justify-between">
+              <span class="font-display text-[11px] font-bold tracking-[0.14em] text-accent uppercase px-3 py-1.5 rounded-full bg-white shadow-sm">
+                Issue 000
+              </span>
+              <span class="font-editorial italic text-sm text-ink/70">Editorial Note</span>
+            </div>
+
+            <div class="relative mt-8">
+              <p class="reveal d-1 font-display text-[11px] font-semibold tracking-[0.2em] text-ink/70 uppercase mb-3">
+                Magazine · Proposal
+              </p>
+              <h1 class="reveal d-1 font-display text-[2.7rem] leading-[1.02] font-bold tracking-[-0.03em] text-ink">
+                THE FLOW<br />PROJECT
+              </h1>
+              <p class="reveal d-2 text-[17px] font-semibold text-ink tracking-[-0.01em] mt-5">
+                어느 홍보팀장의 노트
+              </p>
+              <p class="reveal d-3 text-[13.5px] text-inkMuted leading-[1.75] mt-2 max-w-[250px]">
+                새로운 시작 앞에서 적어 내려간 작은 생각과 질문들. 천천히 넘기며 함께 이야기 나눠요.
+              </p>
+              <p class="reveal d-3 mt-4 inline-flex items-center gap-1.5 text-[11px] font-medium text-ink/70 px-3 py-1.5 rounded-full bg-white/70">
+                <i data-lucide="clock-3" class="w-3.5 h-3.5 stroke-[1.75]"></i>
+                <span>약 3분 · 14페이지</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="reveal d-4 relative flex-shrink-0">
+            <button type="button" id="startBtn" onclick="goToSlide(resumeIndex > 0 ? resumeIndex : 1)" class="w-full py-4 px-5 rounded-full bg-accent text-white text-[14px] font-semibold flex items-center justify-center gap-2 shadow-[0_12px_24px_-10px_rgba(220,90,58,0.75)] hover:bg-accentDark transition active:scale-[0.99]">
+              <span id="startLabel">노트 읽기 시작하기</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2]"></i>
+            </button>
+            <p class="mt-3 text-center text-[11px] text-inkSubtle flex items-center justify-center gap-1.5">
+              <i data-lucide="hand" class="nudge w-3.5 h-3.5 stroke-[1.6]"></i>
+              <span>옆으로 넘기거나 ← → 키로 이동할 수 있어요</span>
+            </p>
+          </div>
+        </section>
+
+        <!-- [2] 뭘 먼저 해야 하지? -->
+        <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="2 / 14">
+          <div class="reveal mb-6">
+            <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">02 · First Question</span>
+            <h2 class="text-[24px] font-bold leading-[1.35] tracking-[-0.02em] text-ink mt-2">
+              홍보팀장이 되었다.<br />
+              그런데... <span class="text-accent">뭘 먼저 해야 하지?</span>
+            </h2>
+            <p class="text-[12px] text-inkSubtle mt-2">아래 키워드를 가볍게 눌러보세요.</p>
+          </div>
+
+          <div class="reveal d-1 grid grid-cols-3 gap-2" role="group" aria-label="떠오른 키워드">
+            <button type="button" data-topic="web" onclick="selectTopic('web')" onmouseenter="hoverTopic('web')" aria-expanded="false" aria-controls="topicPanel" class="topic-chip py-3 px-2 rounded-3xl bg-surface shadow-card border border-borderLine/60 text-[13px] font-medium text-inkMuted transition hover:border-accent/40 hover:text-ink active:scale-[0.97] flex flex-col items-center gap-1.5">
+              <i data-lucide="globe" class="w-4 h-4 stroke-[1.6]"></i>
+              <span>홈페이지</span>
+            </button>
+            <button type="button" data-topic="brand" onclick="selectTopic('brand')" onmouseenter="hoverTopic('brand')" aria-expanded="false" aria-controls="topicPanel" class="topic-chip py-3 px-2 rounded-3xl bg-surface shadow-card border border-borderLine/60 text-[13px] font-medium text-inkMuted transition hover:border-accent/40 hover:text-ink active:scale-[0.97] flex flex-col items-center gap-1.5">
+              <i data-lucide="palette" class="w-4 h-4 stroke-[1.6]"></i>
+              <span>브랜딩</span>
+            </button>
+            <button type="button" data-topic="pi" onclick="selectTopic('pi')" onmouseenter="hoverTopic('pi')" aria-expanded="false" aria-controls="topicPanel" class="topic-chip py-3 px-2 rounded-3xl bg-surface shadow-card border border-borderLine/60 text-[13px] font-medium text-inkMuted transition hover:border-accent/40 hover:text-ink active:scale-[0.97] flex flex-col items-center gap-1.5">
+              <span class="font-editorial italic text-[17px] leading-none h-4 flex items-center" aria-hidden="true">π?</span>
+              <span>AI · 기술</span>
+            </button>
+          </div>
+
+          <div id="topicPanel" class="panel-expand" aria-live="polite">
+            <div class="panel-expand-inner">
+              <div class="p-4 rounded-3xl bg-surface border border-accent/30 shadow-card flex items-start justify-between gap-3">
+                <div>
+                  <span id="topicTag" class="font-display text-[10px] font-semibold tracking-[0.14em] text-accent uppercase"></span>
+                  <p id="topicText" class="text-[13px] text-ink leading-[1.6] mt-1"></p>
+                </div>
+                <button type="button" onclick="closeTopic()" class="text-inkSubtle hover:text-ink p-1 -mr-1 -mt-1 rounded-lg transition flex-shrink-0" aria-label="닫기">
+                  <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal d-2 mt-6 p-5 rounded-3xl bg-surface shadow-card border border-borderLine/60">
+            <p class="font-editorial italic text-xs text-inkSubtle mb-2">Before anything else</p>
+            <p class="text-[17px] font-semibold leading-[1.55] tracking-[-0.015em] text-ink">
+              “우리 팀원들은 요즘<br />어떻게 지내고 계실까?”
+            </p>
+            <p class="text-[12px] text-inkMuted mt-2.5 leading-relaxed">
+              할 일 목록을 채우기 전에, 가장 먼저 떠오른 질문이었습니다.
+            </p>
+          </div>
+        </section>
+
+        <!-- [3] 다음 모임이 기다려진다면? -->
+        <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="3 / 14">
+          <div class="reveal mb-8">
+            <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">03 · Imagination</span>
+            <h2 class="text-[26px] font-bold leading-[1.32] tracking-[-0.02em] text-ink mt-2">
+              다음 모임이<br />기다려진다면?
+            </h2>
+          </div>
+
+          <div class="space-y-3">
+            <div class="reveal d-1 flex justify-start">
+              <div class="max-w-[82%] px-4 py-3.5 rounded-2xl rounded-tl-md bg-surface border border-borderLine text-[14px] text-ink">
+                “이런 걸 한번 해 볼까요?”
+              </div>
+            </div>
+            <div class="reveal d-2 flex justify-end">
+              <div class="max-w-[82%] px-4 py-3.5 rounded-2xl rounded-tr-md bg-ink text-white text-[14px] font-medium">
+                “저도 같이 해 볼래요!!”
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal d-3 mt-10 pt-6 border-t border-borderLine">
+            <p class="text-[16px] leading-[1.65] text-inkMuted">
+              서로의 작은 생각에<br />
+              <span class="text-ink font-semibold">마음을 보태는 팀</span>을 꿈꾼다.
+            </p>
+          </div>
+        </section>
+
+        <!-- [4] 기도는? -->
+        <section class="slide w-full h-full flex-shrink-0 px-7 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="4 / 14">
+          <div class="reveal">
+            <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">04 · Foundation</span>
+            <p class="text-[15px] text-inkMuted leading-[1.7] mt-4">
+              이런저런 계획을 세우다가<br />문득 생각이 들었다.
+            </p>
+          </div>
+
+          <div class="reveal d-1 my-10">
+            <h2 class="text-[44px] font-bold tracking-[-0.03em] text-ink leading-none">
+              기도는?
+            </h2>
+            <div class="w-10 h-[1.5px] bg-accent mt-5"></div>
+          </div>
+
+          <div class="reveal d-2">
+            <p class="text-[17px] leading-[1.65] text-ink tracking-[-0.01em]">
+              아무리 훌륭한 기획과 전략도<br />
+              <span class="font-semibold text-accent">기도를 대신할 수 없다.</span>
+            </p>
+          </div>
+        </section>
+
+        <!-- [5] 우리는 먼저 공동체입니다. -->
+        <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="5 / 14">
+          <div class="reveal mb-7">
+            <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">05 · Community</span>
+            <h2 class="text-[26px] font-bold leading-[1.3] tracking-[-0.02em] text-ink mt-2">
+              우리는 먼저<br />공동체입니다.
+            </h2>
+            <p class="text-[14px] text-inkMuted mt-3 leading-[1.65]">
+              우리는 예수 그리스도 안에서<br />하나 된 동역자입니다.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="reveal d-1 p-5 rounded-3xl bg-surface shadow-card border border-borderLine/60 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-2xl bg-accentSoft text-accent flex items-center justify-center flex-shrink-0">
+                <i data-lucide="sparkles" class="w-4 h-4 stroke-[1.75]"></i>
+              </div>
+              <div>
+                <h3 class="text-[14px] font-semibold text-ink">매달 작은 예배로 시작합니다.</h3>
+                <p class="text-[12px] text-inkMuted mt-1 leading-[1.6]">일 이야기를 꺼내기 전에 서로의 안부와 마음을 먼저 나눕니다.</p>
+              </div>
+            </div>
+
+            <div class="reveal d-2 p-5 rounded-3xl bg-surface shadow-card border border-borderLine/60 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-2xl bg-accentSoft text-accent flex items-center justify-center flex-shrink-0">
+                <i data-lucide="coffee" class="w-4 h-4 stroke-[1.75]"></i>
+              </div>
+              <div>
+                <h3 class="text-[14px] font-semibold text-ink">바쁜 날에는 회의 안건을 줄이겠습니다.</h3>
+                <p class="text-[12px] text-inkMuted mt-1 leading-[1.6]">속도보다 함께 걷는 리듬을 먼저 지키겠습니다.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- [6] 청지기 정신 -->
+        <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="6 / 14">
+          <div class="reveal mb-7">
+            <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">06 · Stewardship</span>
+            <h2 class="text-[28px] font-bold tracking-[-0.02em] text-ink mt-2">
+              청지기 정신
+            </h2>
+            <p class="text-[14px] text-inkMuted mt-3 leading-[1.65]">
+              하나님이 맡겨 주신 시간과 재능으로<br />서로를 섬기는 것.
+            </p>
+          </div>
+
+          <div class="reveal d-1 p-6 rounded-2xl bg-ink text-white relative overflow-hidden">
+            <i data-lucide="quote" class="absolute -right-2 -top-2 w-20 h-20 text-white/[0.06] stroke-[1.25]" aria-hidden="true"></i>
+            <p class="relative text-[16px] leading-[1.65] font-medium tracking-[-0.01em] text-slate-100">
+              “더 잘하고 싶은 내 마음 때문에<br />누군가 무리하고 있지는 않을까?”
+            </p>
+            <div class="w-8 h-[1px] bg-white/30 my-4"></div>
+            <p class="relative text-[14px] font-semibold text-white">나부터 돌아보자.</p>
+          </div>
+        </section>
+
+        <!-- [7] 포스터 한장 부탁드려요. -->
+        <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="7 / 14">
+          <div class="reveal mb-6">
+            <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">07 · Attitude</span>
+            <h2 class="text-[22px] font-bold tracking-[-0.02em] text-ink mt-2">
+              우리가 만드는 것의 온도
+            </h2>
+          </div>
+
+          <div class="reveal d-1 p-5 rounded-3xl bg-surface shadow-card border border-borderLine/60 space-y-3">
+            <div class="flex flex-col items-start">
+              <span class="text-[10px] text-inkSubtle mb-1 ml-1">요청</span>
+              <div class="px-4 py-2.5 rounded-2xl rounded-tl-sm bg-skySoft/70 border border-transparent text-[13px] text-ink">
+                포스터 한장 부탁드려요.
+              </div>
+            </div>
+
+            <div class="flex flex-col items-end">
+              <span class="text-[10px] text-inkSubtle mb-1 mr-1">질문</span>
+              <div class="px-4 py-2.5 rounded-2xl rounded-tr-sm bg-accentSoft text-accentDark text-[13px] font-medium">
+                “어떤 분이 오시면 좋겠어요?”
+              </div>
+            </div>
+
+            <div class="flex flex-col items-start">
+              <span class="text-[10px] text-inkSubtle mb-1 ml-1">대답</span>
+              <div class="px-4 py-2.5 rounded-2xl rounded-tl-sm bg-skySoft/70 border border-transparent text-[13px] text-ink">
+                “혼자 오기 망설이는 분들이요.”
+              </div>
+            </div>
+
+            <div class="reveal d-3 pt-3 border-t border-borderLine mt-2">
+              <span class="text-[10px] font-display font-semibold tracking-[0.12em] text-accent uppercase">Copy on Poster</span>
+              <p class="text-[16px] font-semibold text-ink mt-1 leading-[1.5]">
+                혼자 오셔도 괜찮아요.<br />입구에서 맞이할게요. ♡
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- [8] 우리는 생기를 불어넣습니다. -->
+        <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="8 / 14">
+          <div class="reveal mb-7">
+            <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">08 · Breath</span>
+            <h2 class="text-[26px] font-bold leading-[1.32] tracking-[-0.02em] text-ink mt-2">
+              우리는 생기를<br />불어넣습니다.
+            </h2>
+          </div>
+
+          <div class="reveal d-1 p-6 rounded-3xl bg-surface shadow-card border border-borderLine/60 text-center">
+            <div class="mx-auto mb-3 w-9 h-9 rounded-full bg-accentSoft text-accent flex items-center justify-center">
+              <i data-lucide="quote" class="w-4 h-4 stroke-[1.75]"></i>
+            </div>
+            <p class="text-[16px] font-medium text-ink leading-[1.65]">
+              “처음 온 날,<br />누군가 내 이름을 불러 주었어요.”
+            </p>
+          </div>
+
+          <p class="reveal d-2 text-[13px] text-inkMuted text-center mt-6 leading-[1.7]">
+            홈페이지에서 이 글을 읽은 분이<br />
+            <span class="text-ink font-semibold">다음 모임에 찾아온다면?</span>
+          </p>
+        </section>
+
+        <!-- [9] FLOW - Let it flow. -->
+        <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="9 / 14">
+          <div class="reveal mb-8">
+            <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">09 · Name Idea</span>
+            <h2 class="text-[20px] font-semibold text-ink mt-2">흐르고</h2>
+          </div>
+
+          <div class="reveal d-1 space-y-2.5 text-[15px] text-inkMuted mb-8 pl-1">
+            <p class="drift-1"><span class="text-ink font-semibold">은혜</span>가 흐르고</p>
+            <p class="drift-2 pl-3"><span class="text-ink font-semibold">생각</span>이 흐르고</p>
+            <p class="drift-3 pl-6"><span class="text-ink font-semibold">이야기</span>가 흐르고</p>
+            <p class="drift-4 pl-9"><span class="text-ink font-semibold">사랑</span>이 흐르고...</p>
+          </div>
+
+          <div class="reveal d-2 py-7 border-y border-borderLine text-center">
+            <div class="font-display text-[48px] font-bold tracking-[0.12em] text-ink leading-none">
+              FLOW
+            </div>
+            <p class="font-editorial italic text-[17px] text-accent mt-2">
+              Let it flow.
+            </p>
+          </div>
+
+          <p class="reveal d-3 text-center text-[13px] text-inkMuted mt-6">
+            이런 이름은 어떨까? ☆
+          </p>
+        </section>
+
+        <!-- [10] FLOW 3 WAYS -->
+        <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="10 / 14">
+          <div class="reveal mb-6">
+            <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">10 · Structure</span>
+            <h2 class="text-[24px] font-bold tracking-[-0.02em] text-ink mt-2">
+              FLOW 3 WAYS
+            </h2>
+            <p class="text-[12px] text-inkSubtle mt-1">탭을 눌러 역할을 확인해 보세요.</p>
+          </div>
+
+          <div class="reveal d-1 relative grid grid-cols-3 p-1 rounded-full bg-skySoft mb-4" role="tablist" aria-label="FLOW의 세 가지 역할">
+            <!-- 움직이는 선택 표시 -->
+            <div id="wayPill" class="absolute top-1 bottom-1 left-1 rounded-full bg-surface shadow-sm transition-transform duration-300 ease-out" style="width: calc((100% - 0.5rem) / 3);" aria-hidden="true"></div>
+            <button type="button" role="tab" aria-selected="true" aria-controls="wayCard" onclick="selectWay('works')" id="tab-works" class="way-tab relative py-2.5 rounded-full font-display text-[11px] font-semibold tracking-[0.08em] text-ink transition">WORKS</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="wayCard" onclick="selectWay('support')" id="tab-support" class="way-tab relative py-2.5 rounded-full font-display text-[11px] font-semibold tracking-[0.08em] text-inkMuted hover:text-ink transition">SUPPORT</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="wayCard" onclick="selectWay('lab')" id="tab-lab" class="way-tab relative py-2.5 rounded-full font-display text-[11px] font-semibold tracking-[0.08em] text-inkMuted hover:text-ink transition">LAB</button>
+          </div>
+
+          <div id="wayCard" role="tabpanel" class="reveal d-2 p-6 rounded-3xl bg-surface shadow-card border border-borderLine/60 min-h-[195px] flex flex-col justify-between">
+            <div id="wayBody" class="transition-opacity duration-200">
+              <div id="wayIconBox" class="w-11 h-11 rounded-2xl bg-accentSoft text-accent flex items-center justify-center mb-5">
+                <i data-lucide="layout-grid" class="w-5 h-5 stroke-[1.75]"></i>
+              </div>
+              <span id="wayBadge" class="font-display text-[10px] font-semibold tracking-[0.16em] text-accent uppercase">WORKS</span>
+              <h3 id="wayTitle" class="text-[21px] font-bold text-ink mt-1 tracking-[-0.02em]">가치를 만들다</h3>
+              <p id="wayDesc" class="text-[14px] text-inkMuted mt-2 leading-[1.6]">다른 부서와 함께 공간을 기획해요.</p>
+            </div>
+            <div class="mt-6 pt-3 border-t border-borderLine flex items-center justify-between text-[11px] text-inkSubtle font-display">
+              <span id="wayIndex">01 / 03</span>
+              <button type="button" onclick="cycleWay()" class="flex items-center gap-1 hover:text-ink transition">
+                <span>NEXT</span>
+                <i data-lucide="arrow-right" class="w-3 h-3"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- [11] 1년 뒤에 듣고 싶은 말 -->
+        <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="11 / 14">
+          <div class="reveal mb-6">
+            <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">11 · 2028년 1월</span>
+            <h2 class="text-[26px] font-bold leading-[1.3] tracking-[-0.02em] text-ink mt-2">
+              1년 뒤에<br />듣고 싶은 말
+            </h2>
+          </div>
+
+          <div class="space-y-3">
+            <div class="reveal d-1 p-5 rounded-3xl bg-surface shadow-card border border-borderLine/60">
+              <span class="font-display text-[10px] font-semibold tracking-[0.14em] text-inkSubtle uppercase">Note 01</span>
+              <p class="text-[16px] font-medium text-ink leading-[1.6] mt-2">
+                “제가 만든 첫 영상이<br />홈페이지에 올라갔어요!”
+              </p>
+            </div>
+
+            <div class="reveal d-2 p-5 rounded-3xl bg-surface shadow-card border border-borderLine/60">
+              <span class="font-display text-[10px] font-semibold tracking-[0.14em] text-inkSubtle uppercase">Note 02</span>
+              <p class="text-[16px] font-medium text-ink leading-[1.6] mt-2">
+                “세 달을 쉬었는데도<br />기도 제목을 물어봐 줬어요.”
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- [12] FLOW DAY -->
+        <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="12 / 14">
+          <div class="reveal mb-6">
+            <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">12 · Rhythm</span>
+            <h2 class="font-display text-[32px] font-bold tracking-[-0.02em] text-ink mt-2">
+              FLOW DAY
+            </h2>
+            <p class="text-[14px] text-inkMuted mt-2 leading-[1.65]">
+              한 달에 한 번, 직접 만나<br />예배하고 이야기를 나눕니다.
+            </p>
+          </div>
+
+          <!-- 12개월 리듬 시각화 -->
+          <div class="reveal d-1 mb-3 p-4 rounded-3xl bg-surface shadow-card border border-borderLine/60">
+            <div class="grid grid-cols-12 gap-1" aria-label="1년 12번의 FLOW DAY, 그중 두 번은 사역 없는 날">
+              <script>
+                document.write(Array.from({length: 12}, (_, i) => {
+                  const rest = i === 5 || i === 11;
+                  return `<div class="flex flex-col items-center gap-1">
+                    <span class="w-full aspect-square rounded-full ${rest ? 'bg-accent' : 'bg-accentSoft border border-accent/15'}"></span>
+                    <span class="font-display text-[9px] tabular-nums ${rest ? 'text-accent font-semibold' : 'text-inkSubtle'}">${i + 1}</span>
+                  </div>`;
+                }).join(''));
+              </script>
+            </div>
+            <div class="mt-3 flex items-center gap-3 text-[10px] text-inkSubtle">
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-accentSoft border border-accent/15"></span>FLOW DAY</span>
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-accent"></span>사역 없는 날</span>
+            </div>
+          </div>
+
+          <div class="reveal d-2 p-6 rounded-3xl bg-surface shadow-card border border-borderLine/60">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-accent bg-accentSoft px-2.5 py-1 rounded-full mb-4">
+              사역 없는 날 ♡
+            </span>
+            <p class="text-[15px] font-semibold text-ink">
+              상반기 한 번, 하반기 한 번.
+            </p>
+            <p class="text-[14px] text-inkMuted mt-2 leading-[1.65]">
+              그달 모임엔 회의도 과제도 없이<br />
+              <span class="text-ink font-medium">함께 예배하고 밥 먹고 걸어요.</span>
+            </p>
+          </div>
+        </section>
+
+        <!-- [13] 아직 완성되지 않은 이야기 (투표) -->
+        <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="13 / 14">
+          <div class="reveal mb-5">
+            <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">13 · Unfinished</span>
+            <h2 class="text-[24px] font-bold leading-[1.3] tracking-[-0.02em] text-ink mt-2">
+              아직 완성되지 않은 이야기
+            </h2>
+            <p class="text-[13px] text-inkMuted mt-2.5 leading-[1.65]">
+              FLOW는 제가 제안한 이름입니다.<br />
+              지금의 홍보팀을 유지해도, 새 이름을 지어도 좋습니다.<br />
+              <span class="text-ink font-semibold">팀 이름은 함께 정해요.</span>
+            </p>
+          </div>
+
+          <div class="reveal d-1 p-4 rounded-3xl bg-surface shadow-card border border-borderLine/60 space-y-2" role="radiogroup" aria-label="팀 이름에 대한 내 생각">
+            <div class="flex items-center justify-between px-1 pb-1">
+              <span class="text-[12px] font-semibold text-ink">내 생각 가볍게 고르기</span>
+              <span class="text-[10px] font-display text-inkSubtle uppercase tracking-wider">Quick Vote</span>
+            </div>
+
+            <button type="button" role="radio" aria-checked="false" onclick="castVote('flow')" id="vote-flow" class="vote-btn w-full text-left px-4 py-3.5 rounded-2xl bg-skySoft/50 border border-transparent hover:border-accent/40 transition flex items-center justify-between active:scale-[0.99]">
+              <span class="text-[13px] font-medium text-ink">FLOW 좋아요</span>
+              <i data-lucide="check" class="vote-check w-4 h-4 text-accent hidden"></i>
+            </button>
+
+            <button type="button" role="radio" aria-checked="false" onclick="castVote('keep')" id="vote-keep" class="vote-btn w-full text-left px-4 py-3.5 rounded-2xl bg-skySoft/50 border border-transparent hover:border-accent/40 transition flex items-center justify-between active:scale-[0.99]">
+              <span class="text-[13px] font-medium text-ink">기존 홍보팀 유지</span>
+              <i data-lucide="check" class="vote-check w-4 h-4 text-accent hidden"></i>
+            </button>
+
+            <button type="button" role="radio" aria-checked="false" onclick="castVote('new')" id="vote-new" class="vote-btn w-full text-left px-4 py-3.5 rounded-2xl bg-skySoft/50 border border-transparent hover:border-accent/40 transition flex items-center justify-between active:scale-[0.99]">
+              <span class="text-[13px] font-medium text-ink">다른 이름 제안</span>
+              <i data-lucide="check" class="vote-check w-4 h-4 text-accent hidden"></i>
+            </button>
+
+            <!-- '다른 이름 제안' 선택 시 이름 입력칸 -->
+            <div id="newNamePanel" class="panel-expand">
+              <div class="panel-expand-inner">
+                <label for="newNameInput" class="sr-only">제안하고 싶은 팀 이름</label>
+                <input id="newNameInput" type="text" maxlength="30" placeholder="제안하고 싶은 이름을 적어 주세요"
+                  class="w-full px-4 py-3 rounded-xl bg-skySoft/70 border border-transparent text-[13px] text-ink placeholder:text-inkSubtle focus:outline-none focus:border-accent transition" />
+              </div>
+            </div>
+
+            <p id="voteResultMsg" class="hidden pt-2 text-[11px] text-center text-accent font-medium">
+              선택이 저장됐어요. 마지막 페이지에서 카톡에 바로 복사할 수 있어요.
+            </p>
+          </div>
+        </section>
+
+        <!-- [14] 마지막 페이지는 여러분의 몫입니다 -->
+        <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="14 / 14">
+          <div class="reveal mb-5">
+            <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">14 · Outro</span>
+            <h2 class="text-[24px] font-bold leading-[1.32] tracking-[-0.02em] text-ink mt-2">
+              마지막 페이지는<br />여러분의 몫입니다.
+            </h2>
+            <p class="text-[13px] text-inkMuted mt-2.5 leading-[1.65]">
+              우리는 어떤 팀으로 기억되면 좋을까요?<br />
+              먼저 궁금한 점을 나눠 주세요. 질의응답 후 카톡에서 만나요!
+            </p>
+          </div>
+
+          <div class="reveal d-1 p-4 rounded-3xl bg-surface shadow-card border border-borderLine/60 space-y-3">
+            <div class="flex items-center justify-between">
+              <label for="replyInput" class="block text-[12px] font-semibold text-ink">한 줄 생각이나 질문 남기기</label>
+              <span id="charCount" class="font-display text-[10px] tabular-nums text-inkSubtle">0 / 200</span>
+            </div>
+            <textarea
+              id="replyInput"
+              rows="3"
+              maxlength="200"
+              placeholder="예) FLOW DAY 사역 없는 날이 기대돼요!"
+              class="w-full p-3.5 rounded-xl bg-skySoft/70 border border-transparent text-[13px] text-ink placeholder:text-inkSubtle focus:outline-none focus:border-accent resize-none transition"
+            ></textarea>
+
+            <!-- 보낼 메시지 미리보기 -->
+            <div class="rounded-xl bg-[#FEE500]/20 border border-[#FEE500]/60 p-3">
+              <div class="flex items-center gap-1.5 mb-1.5 text-[10px] font-semibold text-ink/60">
+                <i data-lucide="message-circle" class="w-3 h-3"></i>
+                <span>보낼 메시지 미리보기</span>
+              </div>
+              <pre id="previewText" class="whitespace-pre-wrap break-words font-sans text-[12px] text-ink leading-[1.6]"></pre>
+            </div>
+
+            <div class="flex gap-2">
+              <button
+                type="button"
+                onclick="copyForKakao()"
+                class="flex-1 py-4 rounded-full bg-accent text-white text-[13px] font-semibold flex items-center justify-center gap-2 shadow-[0_12px_24px_-10px_rgba(220,90,58,0.75)] hover:bg-accentDark transition active:scale-[0.99]"
+              >
+                <i data-lucide="copy" class="w-4 h-4 stroke-[1.75]"></i>
+                <span>카톡 답변 복사하기</span>
+              </button>
+              <button
+                type="button"
+                id="shareBtn"
+                onclick="shareReply()"
+                class="hidden px-4 rounded-full bg-skySoft border border-transparent text-inkMuted hover:text-ink hover:border-accent/40 transition active:scale-[0.97]"
+                aria-label="다른 앱으로 공유하기"
+              >
+                <i data-lucide="share-2" class="w-4 h-4 stroke-[1.75]"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="reveal d-2 mt-5 flex items-center justify-center gap-4">
+            <button type="button" onclick="goToSlide(0)" class="text-[12px] text-inkSubtle hover:text-ink underline underline-offset-4 transition">
+              처음으로 돌아가기
+            </button>
+            <span class="w-px h-3 bg-borderLine"></span>
+            <button type="button" onclick="resetAll()" class="text-[12px] text-inkSubtle hover:text-ink underline underline-offset-4 transition">
+              내 선택 지우기
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- 하단 내비게이션 -->
+    <footer class="pointer-events-none absolute bottom-0 inset-x-0 z-30 px-4 pt-3 bg-gradient-to-t from-canvas via-canvas/90 to-transparent" style="padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));">
+      <div class="pointer-events-auto flex items-center justify-between gap-2 p-1.5 rounded-full bg-surface/95 backdrop-blur-md border border-borderLine/70 shadow-[0_14px_34px_-12px_rgba(29,91,115,0.35)]">
+        <button type="button" id="prevBtn" onclick="prevSlide()" class="flex items-center gap-1 px-4 py-2.5 rounded-full text-[12px] font-semibold text-inkMuted hover:text-ink hover:bg-skySoft disabled:opacity-30 disabled:pointer-events-none transition active:scale-95">
+          <i data-lucide="chevron-left" class="w-4 h-4 stroke-[1.75]"></i>
+          <span>이전</span>
+        </button>
+
+        <div class="relative">
+          <button type="button" id="likeBtn" onclick="addLike()" class="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[12px] font-semibold text-inkMuted hover:text-accent hover:bg-accentSoft/60 transition active:scale-95" aria-label="이 페이지 공감하기">
+            <i id="likeIcon" data-lucide="heart" class="w-4 h-4 stroke-[1.75] transition-colors"></i>
+            <span id="likeCount" class="font-display tabular-nums">0</span>
+          </button>
+        </div>
+
+        <button type="button" id="nextBtn" onclick="nextSlide()" class="flex items-center gap-1 px-5 py-2.5 rounded-full text-[12px] font-semibold bg-accent text-white hover:bg-accentDark disabled:opacity-30 disabled:pointer-events-none transition active:scale-95">
+          <span id="nextLabel">다음</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 stroke-[1.75]"></i>
+        </button>
+      </div>
+    </footer>
+
+    <!-- 토스트 -->
+    <div id="toast" role="status" aria-live="polite" class="toast pointer-events-none absolute left-1/2 bottom-24 z-40 px-4 py-2.5 rounded-xl bg-ink text-white text-[12px] font-medium shadow-lg whitespace-nowrap"></div>
+
+    <!-- 목차 드로어 -->
+    <div id="tocOverlay" class="absolute inset-0 z-50 bg-ink/30 backdrop-blur-[2px] hidden opacity-0 transition-opacity duration-200" onclick="closeToc()">
+      <div id="tocDrawer" role="dialog" aria-modal="true" aria-label="목차" class="absolute top-0 left-0 h-full w-72 max-w-[82vw] bg-surface border-r border-borderLine shadow-2xl p-5 flex flex-col transform -translate-x-full transition-transform duration-200" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between pb-4 border-b border-borderLine">
+          <div>
+            <div class="font-display text-[10px] font-semibold tracking-[0.16em] text-accent uppercase">Issue 000</div>
+            <div class="text-[16px] font-bold text-ink mt-0.5">목차</div>
+          </div>
+          <button type="button" id="closeTocBtn" onclick="closeToc()" class="p-1.5 rounded-full text-inkMuted hover:text-ink hover:bg-skySoft transition" aria-label="목차 닫기">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <ul id="tocList" class="flex-1 overflow-y-auto py-3 space-y-0.5 text-[13px]" style="scrollbar-width:none"></ul>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const totalSlides = 14;
+    let currentSlide = 0;
+
+    const tocTitles = [
+      'THE FLOW PROJECT',
+      '뭘 먼저 해야 하지?',
+      '다음 모임이 기다려진다면?',
+      '기도는?',
+      '우리는 먼저 공동체입니다',
+      '청지기 정신',
+      '포스터 한장 부탁드려요',
+      '우리는 생기를 불어넣습니다',
+      '흐르고 · FLOW',
+      'FLOW 3 WAYS',
+      '1년 뒤에 듣고 싶은 말',
+      'FLOW DAY',
+      '아직 완성되지 않은 이야기',
+      '마지막 페이지는 여러분의 몫'
+    ];
+
+    const topicData = {
+      web:   { tag: 'Homepage',   text: '새로 디자인하는 것도 좋지만, 이 글을 읽는 사람이 어떤 마음으로 페이지를 닫게 될지 먼저 생각하게 돼요.' },
+      brand: { tag: 'Branding',   text: '멋진 로고보다 우리 팀이 서로를 대하는 온도와 말투가 진짜 브랜딩 아닐까요?' },
+      pi:    { tag: 'Tools & AI', text: '효율적인 도구와 AI도 분명 도움이 되지만, 결국 사람과 사람을 잇는 마음은 대신할 수 없더라고요.' }
+    };
+
+    // ---------- 안전한 저장소 (사생활 보호 모드 등에서 오류 방지) ----------
+    const store = {
+      get(key, fallback) {
+        try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); }
+        catch (e) { return fallback; }
+      },
+      set(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+      },
+      remove(key) {
+        try { localStorage.removeItem(key); } catch (e) {}
+      }
+    };
+
+    const likeCounts = store.get('flow_likes', {});
+    let selectedVote = store.get('flow_vote', null);
+    let newName = store.get('flow_new_name', '');
+    let replyDraft = store.get('flow_reply', '');
+    let resumeIndex = store.get('flow_last_slide', 0);
+    let activeTopic = null;
+
+    // DOM
+    const slider = document.getElementById('slider');
+    const slides = slider.querySelectorAll(':scope > .slide');
+    const currentPageText = document.getElementById('currentPageText');
+    const progressBar = document.getElementById('progressBar');
+    const progressWrap = document.getElementById('progressWrap');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const nextLabel = document.getElementById('nextLabel');
+    const likeIcon = document.getElementById('likeIcon');
+    const likeCount = document.getElementById('likeCount');
+    const replyInput = document.getElementById('replyInput');
+    const newNameInput = document.getElementById('newNameInput');
+
+    function init() {
+      if (window.lucide) lucide.createIcons();
+      buildToc();
+
+      // 주소의 #5 같은 해시로 바로 열기
+      const fromHash = parseInt((location.hash || '').replace('#', ''), 10);
+      if (fromHash >= 1 && fromHash <= totalSlides) currentSlide = fromHash - 1;
+
+      // 이어 읽기 안내
+      if (resumeIndex > 1 && resumeIndex < totalSlides) {
+        document.getElementById('startLabel').textContent = `이어서 읽기 · ${String(resumeIndex + 1).padStart(2, '0')}페이지`;
+      }
+
+      replyInput.value = replyDraft;
+      newNameInput.value = newName;
+      replyInput.addEventListener('input', () => { store.set('flow_reply', replyInput.value); updatePreview(); });
+      newNameInput.addEventListener('input', () => { newName = newNameInput.value; store.set('flow_new_name', newName); updatePreview(); });
+
+      if (navigator.share) document.getElementById('shareBtn').classList.remove('hidden');
+
+      updateUI(true);
+      restoreVoteUI();
+      updatePreview();
+      setupSwipe();
+      setupKeyboard();
+    }
+
+    function buildToc() {
+      const tocList = document.getElementById('tocList');
+      tocList.innerHTML = tocTitles.map((title, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
+        return `
+          <li>
+            <button type="button" data-toc="${idx}" onclick="goToSlide(${idx}); closeToc();" class="toc-item w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-3 hover:bg-skySoft transition">
+              <span class="font-display text-[11px] font-semibold text-accent tabular-nums">${num}</span>
+              <span class="toc-title text-ink truncate flex-1">${title}</span>
+              <span class="toc-heart hidden items-center gap-0.5 text-[10px] text-accent font-display tabular-nums"></span>
+            </button>
+          </li>`;
+      }).join('');
+    }
+
+    function refreshToc() {
+      document.querySelectorAll('.toc-item').forEach(btn => {
+        const i = Number(btn.dataset.toc);
+        const isCurrent = i === currentSlide;
+        btn.classList.toggle('bg-accentSoft', isCurrent);
+        btn.setAttribute('aria-current', isCurrent ? 'page' : 'false');
+        btn.querySelector('.toc-title').classList.toggle('font-semibold', isCurrent);
+        const heart = btn.querySelector('.toc-heart');
+        const c = likeCounts[i] || 0;
+        heart.textContent = c ? `♥ ${c}` : '';
+        heart.classList.toggle('hidden', !c);
+        heart.classList.toggle('flex', !!c);
+      });
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      currentSlide = index;
+      updateUI();
+    }
+    function nextSlide() { if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1); }
+    function prevSlide() { if (currentSlide > 0) goToSlide(currentSlide - 1); }
+
+    function updateUI(initial) {
+      slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+      slides.forEach((s, i) => {
+        const active = i === currentSlide;
+        s.classList.toggle('active', active);
+        // 보이지 않는 페이지는 탭 이동/스크린리더에서 제외
+        s.inert = !active;
+        s.setAttribute('aria-hidden', active ? 'false' : 'true');
+        if (active) s.scrollTop = 0;
+      });
+
+      currentPageText.textContent = String(currentSlide + 1).padStart(2, '0');
+      progressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+      progressWrap.setAttribute('aria-valuenow', currentSlide + 1);
+
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+      nextLabel.textContent = currentSlide === totalSlides - 2 ? '마지막' : '다음';
+
+      if (currentSlide !== 1 && activeTopic) closeTopic();
+
+      updateLikeUI();
+      refreshToc();
+
+      if (currentSlide > 0) store.set('flow_last_slide', currentSlide);
+      if (!initial || location.hash) {
+        try { history.replaceState(null, '', currentSlide === 0 ? location.pathname + location.search : `#${currentSlide + 1}`); } catch (e) {}
+      }
+    }
+
+    // ---------- 공감 하트 ----------
+    function addLike() {
+      likeCounts[currentSlide] = (likeCounts[currentSlide] || 0) + 1;
+      store.set('flow_likes', likeCounts);
+      updateLikeUI();
+      refreshToc();
+      updatePreview();
+      likeIcon.classList.remove('heart-pop');
+      void likeIcon.offsetWidth;
+      likeIcon.classList.add('heart-pop');
+
+      const h = document.createElement('span');
+      h.className = 'float-heart';
+      h.textContent = '♥';
+      h.setAttribute('aria-hidden', 'true');
+      document.getElementById('likeBtn').parentElement.appendChild(h);
+      setTimeout(() => h.remove(), 900);
+      if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+    }
+
+    function updateLikeUI() {
+      const count = likeCounts[currentSlide] || 0;
+      likeCount.textContent = count;
+      likeIcon.classList.toggle('fill-accent', count > 0);
+      likeIcon.classList.toggle('text-accent', count > 0);
+      likeCount.classList.toggle('text-accent', count > 0);
+      likeCount.classList.toggle('font-semibold', count > 0);
+    }
+
+    // ---------- 2페이지 키워드 ----------
+    function selectTopic(key) {
+      if (activeTopic === key) { closeTopic(); return; }
+      showTopic(key);
+    }
+    function hoverTopic(key) {
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) showTopic(key);
+    }
+    function showTopic(key) {
+      activeTopic = key;
+      const data = topicData[key];
+      document.getElementById('topicTag').textContent = data.tag;
+      document.getElementById('topicText').textContent = data.text;
+      document.getElementById('topicPanel').classList.add('open');
+      document.querySelectorAll('.topic-chip').forEach(chip => {
+        const on = chip.dataset.topic === key;
+        chip.classList.toggle('border-accent', on);
+        chip.classList.toggle('bg-accentSoft', on);
+        chip.classList.toggle('text-accentDark', on);
+        chip.classList.toggle('bg-surface', !on);
+        chip.classList.toggle('text-inkMuted', !on);
+        chip.setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+    }
+    function closeTopic() {
+      activeTopic = null;
+      document.getElementById('topicPanel').classList.remove('open');
+      document.querySelectorAll('.topic-chip').forEach(chip => {
+        chip.classList.remove('border-accent', 'bg-accentSoft', 'text-accentDark');
+        chip.classList.add('bg-surface', 'text-inkMuted');
+        chip.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    // ---------- 10페이지 FLOW 3 WAYS ----------
+    const wayOrder = ['works', 'support', 'lab'];
+    let currentWay = 'works';
+    const wayData = {
+      works:   { badge: 'WORKS',   title: '가치를 만들다',   desc: '다른 부서와 함께 공간을 기획해요.',     index: '01 / 03', icon: 'layout-grid' },
+      support: { badge: 'SUPPORT', title: '가치를 돕다',     desc: '모집 안내문을 만들어요.',               index: '02 / 03', icon: 'hand-helping' },
+      lab:     { badge: 'LAB',     title: '가치를 확장하다', desc: '봉사자의 하루를 영상에 담아 봐요.',     index: '03 / 03', icon: 'clapperboard' }
+    };
+
+    function selectWay(key) {
+      if (key === currentWay) return;
+      currentWay = key;
+      const data = wayData[key];
+      const idx = wayOrder.indexOf(key);
+
+      document.getElementById('wayPill').style.transform = `translateX(${idx * 100}%)`;
+      document.querySelectorAll('.way-tab').forEach(btn => {
+        const on = btn.id === `tab-${key}`;
+        btn.classList.toggle('text-ink', on);
+        btn.classList.toggle('text-inkMuted', !on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+
+      const body = document.getElementById('wayBody');
+      body.style.opacity = '0';
+      setTimeout(() => {
+        document.getElementById('wayBadge').textContent = data.badge;
+        document.getElementById('wayTitle').textContent = data.title;
+        document.getElementById('wayDesc').textContent = data.desc;
+        document.getElementById('wayIndex').textContent = data.index;
+        document.getElementById('wayIconBox').innerHTML = `<i data-lucide="${data.icon}" class="w-5 h-5 stroke-[1.75]"></i>`;
+        if (window.lucide) lucide.createIcons();
+        body.style.opacity = '1';
+      }, 160);
+    }
+    function cycleWay() {
+      const i = wayOrder.indexOf(currentWay);
+      selectWay(wayOrder[(i + 1) % wayOrder.length]);
+    }
+
+    // ---------- 13페이지 투표 ----------
+    const voteLabels = { flow: 'FLOW 좋아요', keep: '기존 홍보팀 유지', new: '다른 이름 제안' };
+
+    function castVote(option) {
+      selectedVote = option;
+      store.set('flow_vote', option);
+      restoreVoteUI();
+      updatePreview();
+      if (option === 'new') setTimeout(() => newNameInput.focus({ preventScroll: true }), 250);
+    }
+
+    function restoreVoteUI() {
+      document.querySelectorAll('.vote-btn').forEach(btn => {
+        btn.classList.remove('border-accent', 'bg-accentSoft/60');
+        btn.setAttribute('aria-checked', 'false');
+        btn.querySelector('.vote-check').classList.add('hidden');
+      });
+      document.getElementById('newNamePanel').classList.toggle('open', selectedVote === 'new');
+      document.getElementById('voteResultMsg').classList.toggle('hidden', !selectedVote);
+      if (!selectedVote) return;
+      const btn = document.getElementById(`vote-${selectedVote}`);
+      if (!btn) return;
+      btn.classList.add('border-accent', 'bg-accentSoft/60');
+      btn.setAttribute('aria-checked', 'true');
+      btn.querySelector('.vote-check').classList.remove('hidden');
+    }
+
+    // ---------- 14페이지 메시지 ----------
+    function buildReplyText() {
+      const note = replyInput.value.trim();
+      const lines = ['[THE FLOW PROJECT 노트 답장]'];
+      if (selectedVote) {
+        let v = voteLabels[selectedVote];
+        if (selectedVote === 'new' && newName.trim()) v += ` → "${newName.trim()}"`;
+        lines.push(`- 팀 이름 생각: ${v}`);
+      }
+      const hearted = Object.entries(likeCounts).filter(([, c]) => c > 0);
+      const totalHearts = hearted.reduce((a, [, c]) => a + c, 0);
+      if (totalHearts > 0) {
+        const top = hearted.sort((a, b) => b[1] - a[1])[0];
+        lines.push(`- 공감 하트: ${totalHearts}개 (가장 마음에 남은 페이지: ${tocTitles[top[0]]})`);
+      }
+      lines.push(note ? `- 한 줄 생각/질문: ${note}` : '- 잘 읽었어요! 함께 이야기 나눠요.');
+      return lines.join('\n');
+    }
+
+    function updatePreview() {
+      document.getElementById('previewText').textContent = buildReplyText();
+      document.getElementById('charCount').textContent = `${replyInput.value.length} / 200`;
+    }
+
+    async function copyText(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {}
+      // 구형 브라우저 대비
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    async function copyForKakao() {
+      const ok = await copyText(buildReplyText());
+      showToast(ok ? '복사되었어요. 단톡방에 붙여넣어 주세요!' : '복사가 안 됐어요. 미리보기를 길게 눌러 복사해 주세요.');
+    }
+
+    async function shareReply() {
+      try { await navigator.share({ text: buildReplyText() }); } catch (e) {}
+    }
+
+    function resetAll() {
+      ['flow_likes', 'flow_vote', 'flow_new_name', 'flow_reply', 'flow_last_slide'].forEach(k => store.remove(k));
+      Object.keys(likeCounts).forEach(k => delete likeCounts[k]);
+      selectedVote = null; newName = ''; resumeIndex = 0;
+      replyInput.value = ''; newNameInput.value = '';
+      document.getElementById('startLabel').textContent = '노트 읽기 시작하기';
+      restoreVoteUI(); updateLikeUI(); refreshToc(); updatePreview();
+      showToast('선택과 하트를 모두 지웠어요.');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    // ---------- 목차 ----------
+    const tocOverlay = document.getElementById('tocOverlay');
+    const tocDrawer = document.getElementById('tocDrawer');
+    const openTocBtn = document.getElementById('openTocBtn');
+
+    openTocBtn.addEventListener('click', () => {
+      refreshToc();
+      tocOverlay.classList.remove('hidden');
+      openTocBtn.setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(() => {
+        tocOverlay.classList.remove('opacity-0');
+        tocDrawer.classList.remove('-translate-x-full');
+        const cur = tocDrawer.querySelector(`[data-toc="${currentSlide}"]`);
+        if (cur) { cur.focus({ preventScroll: true }); cur.scrollIntoView({ block: 'nearest' }); }
+      });
+    });
+
+    function isTocOpen() { return !tocOverlay.classList.contains('hidden'); }
+    function closeToc() {
+      if (!isTocOpen()) return;
+      tocOverlay.classList.add('opacity-0');
+      tocDrawer.classList.add('-translate-x-full');
+      openTocBtn.setAttribute('aria-expanded', 'false');
+      setTimeout(() => tocOverlay.classList.add('hidden'), 200);
+    }
+
+    // ---------- 스와이프 (손가락을 따라 움직임) ----------
+    function setupSwipe() {
+      const viewport = document.getElementById('viewport');
+      let startX = 0, startY = 0, dx = 0, tracking = false, decided = false, horizontal = false;
+
+      viewport.addEventListener('touchstart', (e) => {
+        if (e.target.closest('textarea, input')) { tracking = false; return; }
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        dx = 0; tracking = true; decided = false; horizontal = false;
+      }, { passive: true });
+
+      viewport.addEventListener('touchmove', (e) => {
+        if (!tracking) return;
+        const mx = e.touches[0].clientX - startX;
+        const my = e.touches[0].clientY - startY;
+        if (!decided && (Math.abs(mx) > 8 || Math.abs(my) > 8)) {
+          decided = true;
+          horizontal = Math.abs(mx) > Math.abs(my) * 1.2;
+          if (horizontal) slider.classList.add('dragging');
+        }
+        if (!horizontal) return;
+        dx = mx;
+        // 처음/끝에서는 저항감
+        const atEdge = (currentSlide === 0 && dx > 0) || (currentSlide === totalSlides - 1 && dx < 0);
+        const offset = atEdge ? dx * 0.3 : dx;
+        slider.style.transform = `translateX(calc(-${currentSlide * 100}% + ${offset}px))`;
+      }, { passive: true });
+
+      viewport.addEventListener('touchend', () => {
+        if (!tracking) return;
+        tracking = false;
+        slider.classList.remove('dragging');
+        if (horizontal && Math.abs(dx) > Math.min(70, viewport.clientWidth * 0.18)) {
+          if (dx < 0 && currentSlide < totalSlides - 1) { nextSlide(); return; }
+          if (dx > 0 && currentSlide > 0) { prevSlide(); return; }
+        }
+        updateUI();
+      }, { passive: true });
+    }
+
+    // ---------- 키보드 ----------
+    function setupKeyboard() {
+      window.addEventListener('keydown', (e) => {
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (tag === 'TEXTAREA' || tag === 'INPUT') return;
+        if (e.key === 'Escape') { closeToc(); return; }
+        if (isTocOpen()) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+        if (e.key === 'Home') goToSlide(0);
+        if (e.key === 'End') goToSlide(totalSlides - 1);
+      });
+    }
+
+    window.addEventListener('load', init);
+  </script>
+</body>
+</html>
