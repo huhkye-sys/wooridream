@@ -793,6 +793,12 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
 .sb-sent-s { margin: 10px 0 0; font-size: 13px; color: #42768B; }
 .sb-sent-l { margin: 6px 0 0; font: italic 400 22px/1.2 'Newsreader', Georgia, serif; color: #C24A28; }
 @media (prefers-reduced-motion: reduce) { .keep-ic.heart-pop, .sb-sent.enter, .sb-submit.is-sending .sb-boat svg { animation: none; } }
+/* 3페이지: 말풍선·구분선 여백 고정 + 내용이 길 때 위가 잘리지 않게(짧으면 가운데, 길면 위에서 시작) */
+.s3 > * { flex: none; }
+.s3 > :first-child { margin-top: auto; }
+.s3 > :last-child { margin-bottom: auto; }
+.s3 .s3-chat { padding-bottom: 0; }
+.s3 .s3-end { margin-top: 30px; padding-top: 26px; padding-bottom: 20px; border-top: 1px solid #D3E4EC; border-top-color: rgba(29,91,115,.16); }
 </style>
 </head>
 <body class="antialiased overflow-hidden sm:flex sm:items-center sm:justify-center sm:min-h-[100dvh]">
@@ -930,14 +936,14 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
 <p class="sq" style="--t:2.8s">무엇을 함께할지 고민하다가<br>함께할 여러분의 안부가 궁금해졌어요.</p></div>
         </section>
         <!-- [3] 다음 모임이 기다려진다면? -->
-        <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="3 / 14">
+        <section class="slide s3 w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" id="s3Slide" aria-roledescription="slide" aria-label="3 / 14">
           <div class="reveal mb-6">
             <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">03 · Imagination</span>
             <h2 class="text-[26px] font-bold leading-[1.32] tracking-[-0.02em] text-ink mt-2">
               다음 모임이<br />기다려진다면?
             </h2>
           </div>
-          <div class="space-y-3">
+          <div class="s3-chat space-y-3">
             <div class="msg flex justify-start" style="--t:.3s">
               <div class="max-w-[82%] px-4 py-3.5 rounded-2xl rounded-tl-md bg-surface border border-borderLine text-[15px] leading-[1.55] text-ink">
                 이런 걸 한번 해볼까요?
@@ -959,11 +965,11 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
               </div>
             </div>
           </div>
-          <div class="msg mt-8 pt-6 border-t border-borderLine" style="--t:3.3s">
+          <div class="msg s3-end" id="s3End" style="--t:3s">
             <p class="text-[17px] leading-[1.75] text-inkMuted">
               하고 싶은 마음도,<br />
               잠시 쉬어야 하는 마음도<br />
-              <span class="hl3 text-ink font-semibold" style="--t:3.3s">편하게 나눌 수 있는 팀.</span>
+              <span class="hl3 text-ink font-semibold" style="--t:3s">편하게 나눌 수 있는 팀.</span>
             </p>
           </div>
         </section>
@@ -1592,6 +1598,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       refreshToc();
       cvOnPage(currentSlide === 0);
       ltOnPage(currentSlide === 10);
+      s3OnPage(currentSlide === 2);
       endOnPage(currentSlide === 13);
       wayOnPage(currentSlide === 9);
       if (currentSlide > 0) store.set('flow_last_slide', currentSlide);
@@ -1988,6 +1995,65 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       g.setAttribute('opacity', 0);
       requestAnimationFrame(tick);
     }
+    // ---------- 3페이지: 마지막 메시지가 가려지면 필요한 만큼만 부드럽게 자동 스크롤 ----------
+    const s3Slide = document.getElementById('s3Slide'), s3End = document.getElementById('s3End');
+    const s3 = { timer: 0, raf: 0, done: false, user: false, ty: 0, tx: 0 };
+    const S3_FINAL_AT = 3000;                 // 마지막 메시지가 나타나는 시각 (CSS --t 와 동일)
+    function s3Bezier(x1, y1, x2, y2) {       // cubic-bezier(0.22, 0.72, 0.22, 1)
+      const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+      const X = t => ((ax * t + bx) * t + cx) * t, Y = t => ((ay * t + by) * t + cy) * t;
+      return (x) => { let t = x; for (let i = 0; i < 8; i++) { const d = (3 * ax * t + 2 * bx) * t + cx; if (Math.abs(d) < 1e-6) break; t -= (X(t) - x) / d; } return Y(Math.min(1, Math.max(0, t))); };
+    }
+    const s3Ease = s3Bezier(0.22, 0.72, 0.22, 1);
+    function s3Cancel(markUser) {
+      clearTimeout(s3.timer); s3.timer = 0;
+      cancelAnimationFrame(s3.raf); s3.raf = 0;
+      if (markUser) s3.user = true;
+    }
+    // 하단 네비게이션 위 36px 여백까지 마지막 메시지가 보이도록 필요한 거리만 계산 (실제 렌더링 위치 기준)
+    function s3Needed() {
+      const nav = document.querySelector('#app > footer > div');
+      const limit = (nav ? nav.getBoundingClientRect().top : s3Slide.getBoundingClientRect().bottom) - 36;
+      const txt = s3End.querySelector('p');
+      const bottom = txt.getBoundingClientRect().bottom;
+      const maxScroll = s3Slide.scrollHeight - s3Slide.clientHeight;
+      return Math.max(0, Math.min(bottom - limit, maxScroll - s3Slide.scrollTop));
+    }
+    function s3Run() {
+      s3.timer = 0;
+      if (s3.done || s3.user || !s3Slide.classList.contains('active')) return;
+      s3.done = true;                                   // 한 번의 진입당 최대 한 번
+      const dist = s3Needed();
+      if (dist < 2) return;                             // 이미 다 보이면 움직이지 않음
+      const from = s3Slide.scrollTop;
+      if (reduceMotion()) { s3Slide.scrollTop = from + dist; return; }
+      const dur = 750, t0 = performance.now();
+      const tick = (now) => {
+        const k = Math.min(1, (now - t0) / dur);
+        s3Slide.scrollTop = from + dist * s3Ease(k);
+        if (k < 1) s3.raf = requestAnimationFrame(tick);
+        else { s3.raf = 0; const rest = s3Needed(); if (rest > 2) s3Slide.scrollTop += rest; }   // 마지막에 한 번 더 확인
+      };
+      s3.raf = requestAnimationFrame(tick);
+    }
+    function s3OnPage(active) {
+      s3Cancel(false);
+      s3.done = false; s3.user = false;
+      if (active) s3.timer = setTimeout(s3Run, S3_FINAL_AT + 80);
+    }
+    // 사용자가 직접 세로로 스크롤하면 자동 스크롤을 취소 (가로 스와이프나 단순 탭은 영향 없음)
+    s3Slide.addEventListener('touchstart', (e) => { s3.ty = e.touches[0].clientY; s3.tx = e.touches[0].clientX; }, { passive: true });
+    s3Slide.addEventListener('touchmove', (e) => {
+      const dy = e.touches[0].clientY - s3.ty, dx = e.touches[0].clientX - s3.tx;
+      if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) s3Cancel(true);
+    }, { passive: true });
+    s3Slide.addEventListener('wheel', () => s3Cancel(true), { passive: true });
+    s3Slide.addEventListener('keydown', (e) => { if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)) s3Cancel(true); });
+    // 화면을 눌러 연출을 건너뛴 경우: 모두 나타난 뒤 실제 위치를 바로 확인
+    s3Slide.addEventListener('click', (e) => {
+      if (e.target.closest('button,a,input,textarea') || s3.done || s3.user) return;
+      s3Cancel(false); s3.timer = setTimeout(s3Run, 60);
+    });
     // ---------- 11페이지 편지: 봉투 연출 → 편지지 → 스크롤로 한 문단씩 ----------
     const ltSlideEl = document.getElementById('ltSlide'), ltBtn = document.getElementById('ltEnvBtn');
     let ltOpened = false, ltScroll = 0, ltTimers = [], ltIO = null;
