@@ -438,23 +438,91 @@ header .mt-2\.5 { margin-top: 8px; }
 .hint-kbd { display: none; }
 @media (hover: hover) and (pointer: fine) { .hint-touch { display: none; } .hint-kbd { display: inline; } }
 
-/* 5) 11페이지: 편지 (저절로 열림, 탭하면 즉시) */
-.ed11 .env-wrap { display: grid; margin-top: 18px; perspective: 900px; }
-.ed11 .env-wrap > * { grid-area: 1 / 1; }
-.ed11 .env { justify-self: center; align-self: start; position: relative; width: min(100%, 280px); aspect-ratio: 3 / 2; margin-top: 14px; padding: 0; border: 0; background: none; touch-action: manipulation;
-  transition: opacity .5s var(--ease) 0s, transform .6s var(--ease) 0s; }
+/* 5) 11페이지: 미래에서 온 편지 (봉투 → 편지지 → 스크롤 낭독) */
+.ed11 { --lt-ease: cubic-bezier(.22,.72,.22,1); }
+.ed11 .lt-story { flex: none; width: 100%; margin: 0; padding-bottom: 56px; }
+.ed11 .eyebrow { margin-bottom: 12px; position: relative; z-index: 2; }
+.ed11 .lt-h { position: relative; z-index: 2; margin: 0; font-size: clamp(25px, 7.4vw, 31px); line-height: 1.28; transition: font-size .6s var(--lt-ease); }
+.ed11.lt-open .lt-h { font-size: clamp(21px, 5.8vw, 24px); }
+/* 봉투 */
+.lt-envbox { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .7s var(--lt-ease); }
+.lt-envin { min-height: 0; position: relative; z-index: 0; perspective: 900px; padding: 44px 0 30px; display: flex; justify-content: center; }
+.ed11 .env { position: relative; width: min(100%, 280px); aspect-ratio: 3 / 2; padding: 0; border: 0; background: none; touch-action: manipulation; opacity: 1; transform: none; }
 .ed11 .env > span { position: absolute; display: block; }
-.env-back { inset: 0; border-radius: 12px; background: #E7DABF; box-shadow: 0 18px 30px -18px rgba(29,91,115,.45); }
-.env-front { inset: 0; border-radius: 12px; background: #F6EEDB; clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); z-index: 2; }
-.env-flap { left: 0; top: 0; width: 100%; height: 62%; background: #EBDDBF; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; transition: transform .8s var(--ease); z-index: 3; border-radius: 12px 12px 0 0; }
-.env-seal { left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #DC5A3A; color: #fff; font: 700 15px/34px 'DM Sans', sans-serif; text-align: center; z-index: 4; box-shadow: 0 4px 8px -3px rgba(150,50,20,.5); transition: opacity .3s ease; }
-.env-cap { left: 0; right: 0; bottom: -34px; text-align: center; font-size: 13px; color: #4E7A8C; letter-spacing: -.01em; }
-.ed11.lt-open .env-flap { transform: rotateX(180deg); }
-.ed11.lt-open .env-seal { opacity: 0; }
-.ed11.lt-open .env { opacity: 0; transform: translateY(14px) scale(.97); pointer-events: none; transition-delay: .55s; }
-.ed11 .lp { transition-delay: 0s; }
-.ed11.lt-open .lp { opacity: 1; transform: none; transition-delay: var(--t, 0s); }
-.ed11 .paper { margin-top: 0; }
+.env-back { inset: 0; border-radius: 12px; background: #E9DCC2 linear-gradient(180deg, rgba(255,255,255,.18), rgba(0,0,0,.03)); box-shadow: 0 18px 30px -18px rgba(29,91,115,.5), 0 2px 4px rgba(120,90,40,.12); }
+.env-sheet { left: 7%; right: 7%; top: 6%; bottom: 8%; border-radius: 6px; background: #FFFDF7; box-shadow: 0 1px 3px rgba(120,90,40,.18); z-index: 1; transition: transform .45s var(--lt-ease); }
+.env-front { inset: 0; border-radius: 12px; background: #F7EFDD; clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); z-index: 2; box-shadow: inset 0 -20px 30px -24px rgba(120,90,40,.35); }
+.env-flap { left: 0; top: 0; width: 100%; height: 62%; background: #ECDFC3; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; transition: transform .6s var(--lt-ease), opacity .3s ease .3s; z-index: 3; border-radius: 12px 12px 0 0; }
+.env-seal { left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #DC5A3A; color: #fff; font: 700 15px/34px 'DM Sans', sans-serif; text-align: center; z-index: 4; box-shadow: 0 4px 8px -3px rgba(150,50,20,.5); transition: opacity .25s ease; }
+.ed11 .env > .env-text { display: flex; left: 0; right: 0; bottom: 11%; z-index: 4; text-align: center; font-family: 'DM Sans', sans-serif; color: #7A6A4C; display: flex; flex-direction: column; gap: 3px; }
+.env-text i { font-style: normal; font-weight: 500; font-size: 10px; letter-spacing: .2em; }
+.env-text b { font-weight: 700; font-size: 13px; letter-spacing: .24em; color: #C24A28; }
+/* 봉투 연출 단계 (JS가 순서대로 클래스를 붙임) */
+.ed11.lt-js .lt-i { opacity: 0; }
+.ed11.lt-js.lt-in .lt-i { animation: ltUp .5s var(--lt-ease) both; }
+.ed11.lt-js.lt-in .lt-h { animation-delay: .08s; }
+@keyframes ltUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.ed11.lt-js .env { opacity: 0; transform: translateY(10px); }
+.ed11.lt-js.lt-in .env { animation: ltEnv .55s var(--lt-ease) .2s both; }
+@keyframes ltEnv { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+.ed11.lt-flap .env-flap { transform: rotateX(180deg); }
+.ed11.lt-flap .env-flap { opacity: 0; }
+.ed11.lt-flap .env-seal { opacity: 0; }
+.ed11.lt-sheet .env-sheet { transform: translateY(-34%); }
+.ed11.lt-open .env { opacity: 0; transition: opacity .35s ease; animation: none; }
+.ed11.lt-open .lt-envbox { grid-template-rows: 0fr; }
+.ed11.lt-open .lt-envin { overflow: hidden; padding-top: 0; padding-bottom: 0; transition: padding .7s var(--lt-ease); }
+.ed11.lt-done .lt-envbox { display: none; }
+/* 편지지 */
+.lt-paperwrap { display: grid; grid-template-rows: 1fr; margin-top: 18px; }
+.ed11.lt-js .lt-paperwrap { grid-template-rows: 0fr; transition: grid-template-rows .9s var(--lt-ease); }
+.ed11.lt-js.lt-open .lt-paperwrap { grid-template-rows: 1fr; }
+.lt-paperin { min-height: 0; overflow: visible; }
+.ed11.lt-js:not(.lt-done) .lt-paperin { overflow: hidden; }
+.ed11.lt-js .lt-paperin { opacity: 0; transform: translateY(28px); transition: opacity .6s var(--lt-ease), transform .8s var(--lt-ease); }
+.ed11.lt-js.lt-open .lt-paperin { opacity: 1; transform: none; }
+.lt-paper { position: relative; padding: 30px clamp(22px, 6.5vw, 30px) 34px; border-radius: 4px 4px 16px 16px; border-top: 2px solid #ef9779; text-align: left;
+  background: radial-gradient(120% 80% at 50% 0%, #FFFEFA 0%, #FFFAF1 100%);
+  box-shadow: 0 22px 40px -26px rgba(29,91,115,.4), 0 2px 6px rgba(120,90,40,.1); }
+.lt-paper::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .07; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .4  0 0 0 0 .25  0 0 0 .9 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
+.lt-paper > * { position: relative; }
+.lt-paper p { margin: 0 0 24px; font-size: 16.5px; line-height: 1.85; letter-spacing: -.025em; color: #18556a; word-break: keep-all; }
+.lt-paper .lt-to { font-size: 15px; font-weight: 600; margin-bottom: 30px; color: #1D5B73; }
+.lt-paper .lt-to span { color: #C24A28; font-family: 'DM Sans', sans-serif; font-weight: 700; letter-spacing: .04em; margin-right: 2px; }
+.lt-paper p.lt-em { font-size: 18px; font-weight: 600; line-height: 1.8; margin: 38px 0 36px; color: #134a5e; }
+.lt-quote { margin: 38px 0 40px; padding: 0; border: 0; font-size: 19.5px; font-weight: 600; line-height: 1.85; letter-spacing: -.03em; color: #1D5B73; word-break: keep-all; }
+.lt-quote mark { background: linear-gradient(transparent 60%, rgba(248,205,186,.85) 60%); color: inherit; padding: 0 2px; margin: 0 -2px; }
+.lt-qm { color: #DC5A3A; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 1.5em; line-height: 0; vertical-align: -.22em; opacity: .85; }
+.lt-quote .lt-qm:first-child { margin-right: 3px; } .lt-quote .lt-qm:last-child { margin-left: 3px; }
+.lt-paper p.lt-core { margin: 54px 0 44px; font-size: 18px; line-height: 1.95; font-weight: 400; color: #42768B; }
+.lt-core b { font-weight: 500; color: #42768B; transition: color 1s var(--lt-ease) .3s, font-weight 1s ease .3s; }
+.lt-core.emph b { font-weight: 700; color: #1D5B73; }
+/* 서명 · 종이배 */
+.lt-fin { margin-top: 8px; }
+.lt-paper p.lt-sign { text-align: right; font-size: 14.5px; line-height: 1.85; color: #4E7A8C; letter-spacing: -.01em; margin: 0 0 14px; }
+.lt-sea { position: relative; height: 54px; margin-top: 6px; }
+.lt-wave { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 30px; overflow: visible; }
+.lt-wave path { stroke-dasharray: 340; stroke-dashoffset: 0; }
+.lt-boat { position: absolute; right: 16%; bottom: 14px; width: 46px; height: 25.8px; overflow: visible; }
+.ed11.lt-js .lt-sign { opacity: 0; }
+.ed11.lt-js .lt-wave path { stroke-dashoffset: 340; }
+.ed11.lt-js .lt-boat { opacity: 0; }
+.ed11.lt-js .lt-fin.go .lt-sign { animation: ltSign .5s var(--lt-ease) .05s both; }
+.ed11.lt-js .lt-fin.go .lt-wave path { animation: ltDraw .9s var(--lt-ease) .15s both; }
+.ed11.lt-js .lt-fin.go .lt-boat { animation: ltSail 1s var(--lt-ease) .3s both; }
+@keyframes ltSign { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes ltDraw { to { stroke-dashoffset: 0; } }
+@keyframes ltSail { 0% { opacity: 0; transform: translateX(-90px); } 30% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+/* 스크롤 등장 (한 번 나타나면 그대로) */
+.ed11.lt-js .lt-r { opacity: 0; transform: translateY(6px); transition: opacity .55s var(--lt-ease), transform .55s var(--lt-ease); }
+.ed11.lt-js .lt-r.in { opacity: 1; transform: none; }
+.lt-again { text-align: center; margin-top: 22px; }
+.lt-again button { min-height: 46px; padding: 0 12px; background: none; border: 0; font-size: 13px; color: #5B8799; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(220,90,58,.5); }
+.ed11.lt-all .lt-i, .ed11.lt-all .lt-r, .ed11.lt-all .lt-paperin, .ed11.lt-all .lt-fin .lt-sign, .ed11.lt-all .lt-boat { opacity: 1 !important; transform: none !important; animation: none !important; }
+.ed11.lt-all .lt-wave path { stroke-dashoffset: 0 !important; animation: none !important; }
+.ed11.lt-noanim *, .ed11.lt-noanim { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .ed11 *, .ed11 { transition-duration: .01s !important; animation-duration: .01s !important; animation-delay: 0s !important; } }
 
 /* 6) 12·13·14 페이지 피드백 */
 .grid-cols-12 > div { opacity: 0; transform: scale(.7); transition: opacity .45s var(--ease), transform .45s var(--ease); }
@@ -1093,24 +1161,46 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
             </div>
           </div>
         </section>
-        <!-- [11] 1년 뒤에 듣고 싶은 말 · A LETTER FROM THE FUTURE -->
-        <section class="slide quiet ed11" aria-roledescription="slide" aria-label="11 / 14">
-          <div class="story"><div class="eyebrow sq" style="--t:0s">11 · 2028년 1월</div>
-          <h2 class="sq" style="--t:.1s">1년 뒤에 듣고 싶은 말</h2>
-<div class="env-wrap">
-<button type="button" class="env" id="ltEnvBtn" aria-label="2028년 1월에서 온 편지 열기">
-  <span class="env-back" aria-hidden="true"></span>
-  <span class="env-front" aria-hidden="true"></span>
-  <span class="env-flap" aria-hidden="true"></span>
-  <span class="env-seal" aria-hidden="true">F</span>
-  <span class="env-cap" aria-hidden="true">1년 뒤에서 온 편지</span>
-</button>
-<article class="paper lp" style="--t:.95s"><p class="lp" style="--t:1.2s">“이번 주가 우리 모임 맞죠?<br>저 그날 비워 뒀어요.”</p>
-<p class="lp" style="--t:1.8s">“쉬어도 괜찮다고 해 주셔서<br>다시 올 수 있었어요.”</p>
-<p class="lp" style="--t:2.4s">“저는 제가 이런 걸 할 수 있는<br>사람인지 몰랐어요.”</p>
-<p class="lp" style="--t:3s">“혼자 오셔도 괜찮다는<br><strong>그 문장 하나 때문에</strong><br>용기를 내서 왔어요.”</p>
-<footer class="lp" style="--t:3.8s">그렇게, 우리의 작은 섬김이<br>누군가의 이야기로 이어지기를.<i>Let it flow.</i></footer></article>
-</div></div>
+        <!-- [11] 1년 뒤에서 온 편지 · A LETTER FROM THE FUTURE -->
+        <section class="slide quiet ed11" id="ltSlide" aria-roledescription="slide" aria-label="11 / 14">
+          <div class="lt-story">
+            <div class="eyebrow lt-i">11 · January 2028</div>
+            <h2 class="lt-h lt-i">1년 뒤에서<br>편지가 도착했습니다.</h2>
+            <div class="lt-envbox"><div class="lt-envin">
+              <button type="button" class="env" id="ltEnvBtn" aria-label="2028년 1월에서 온 편지 열기">
+                <span class="env-back" aria-hidden="true"></span>
+                <span class="env-sheet" aria-hidden="true"></span>
+                <span class="env-front" aria-hidden="true"></span>
+                <span class="env-flap" aria-hidden="true"></span>
+                <span class="env-seal" aria-hidden="true">F</span>
+                <span class="env-text" aria-hidden="true"><i>FROM. JAN 2028</i><b>TO. US</b></span>
+              </button>
+            </div></div>
+            <div class="lt-paperwrap"><div class="lt-paperin">
+              <article class="lt-paper" id="ltPaper" aria-label="2028년 1월에서 온 편지">
+                <p class="lt-to lt-r"><span>To.</span> 이제 막 시작하는 우리에게</p>
+                <p class="lt-r">1년 전,<br>우리는 참 많은 것을 꿈꿨습니다.</p>
+                <p class="lt-r">어떤 것은 이루어졌고<br>어떤 것은 아직도 계획 속에 있습니다.</p>
+                <p class="lt-r lt-em">그런데 우리가 계획하지 않았던<br>일들도 일어났습니다.</p>
+                <p class="lt-r">서로의 기도 제목을 기억하게 되었고,</p>
+                <p class="lt-r">몰랐던 서로의 재능을 발견했고,</p>
+                <p class="lt-r">함께하지 못하는 날에도<br>서로의 안부를 묻게 되었습니다.</p>
+                <p class="lt-r">그리고 어느 날,<br>한 분이 이런 이야기를 들려주셨어요.</p>
+                <blockquote class="lt-r lt-quote"><span class="lt-qm" aria-hidden="true">“</span>혼자 오셔도 괜찮다는<br><mark>그 문장 하나 때문에</mark><br>용기를 내서 왔어요.<span class="lt-qm" aria-hidden="true">”</span></blockquote>
+                <p class="lt-r">기억나세요?</p>
+                <p class="lt-r">우리가 함께 고민했던<br>그 포스터 한 장을요.</p>
+                <p class="lt-r lt-core" id="ltCore">돌아보니,<br>우리가 무엇을 했는지보다<br><b>하나님께서 어떻게 일하셨는지가</b><br>더 오래 기억에 남습니다.</p>
+                <div class="lt-fin" id="ltFin">
+                  <p class="lt-sign">2028년 1월,<br>우리의 첫 1년을 돌아보며.</p>
+                  <div class="lt-sea" aria-hidden="true">
+                    <svg class="lt-wave" viewBox="0 0 320 30" preserveAspectRatio="none" fill="none" stroke-linecap="round"><path d="M0 18 q40 -13 80 0 t80 0 t80 0 t80 0" stroke="#9DC7DA" stroke-width="1.4"/><path d="M0 25 q40 -9 80 0 t80 0 t80 0 t80 0" stroke="#C4E0EC" stroke-width="1.2"/></svg>
+                    <svg class="lt-boat" viewBox="0 0 200 112"><use href="#flowBoat"/></svg>
+                  </div>
+                </div>
+              </article>
+              <div class="lt-again lt-r"><button type="button" id="ltAgain">편지 다시 열어보기</button></div>
+            </div></div>
+          </div>
         </section>
         <!-- [12] OUR RHYTHM -->
         <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="12 / 14">
@@ -1367,7 +1457,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       '포스터 한 장이 어디까지 갈 수 있을까요?',
       '우리에게서 멈추지 않도록.',
       'FLOW 3 WAYS',
-      '1년 뒤에 듣고 싶은 말',
+      '1년 뒤에서 온 편지',
       '함께하는 시간에도 쉼표가 필요하니까',
       '아직 완성되지 않은 이야기',
       '마지막 페이지는 여러분의 몫입니다'
@@ -1490,7 +1580,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
         // 보이지 않는 페이지는 탭 이동/스크린리더에서 제외
         s.inert = !active;
         s.setAttribute('aria-hidden', active ? 'false' : 'true');
-        if (active) s.scrollTop = 0; else s.classList.remove('seq-skip');
+        if (active) s.scrollTop = (i === 10 && ltOpened) ? ltScroll : 0; else s.classList.remove('seq-skip');
       });
       currentPageText.textContent = String(currentSlide + 1).padStart(2, '0');
       progressWrap.style.setProperty('--p', (currentSlide / (totalSlides - 1)).toFixed(4));
@@ -1898,17 +1988,85 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       g.setAttribute('opacity', 0);
       requestAnimationFrame(tick);
     }
-    // ---------- 11페이지 편지: 잠시 뒤 저절로 열리고, 탭하면 바로 열림 ----------
-    const ltSlideEl = document.querySelector('.ed11'), ltBtn = document.getElementById('ltEnvBtn');
-    let ltOpened = false, ltTimer = 0;
-    function ltOpen() { clearTimeout(ltTimer); ltOpened = true; ltSlideEl.classList.add('lt-open'); ltBtn.tabIndex = -1; }
-    function ltOnPage(active) {
-      clearTimeout(ltTimer);
-      if (!active) return;
-      if (ltOpened || reduceMotion()) { ltOpen(); return; }
-      ltTimer = setTimeout(ltOpen, 1700);
+    // ---------- 11페이지 편지: 봉투 연출 → 편지지 → 스크롤로 한 문단씩 ----------
+    const ltSlideEl = document.getElementById('ltSlide'), ltBtn = document.getElementById('ltEnvBtn');
+    let ltOpened = false, ltScroll = 0, ltTimers = [], ltIO = null;
+    const LT_STATES = ['lt-in', 'lt-flap', 'lt-sheet', 'lt-open', 'lt-done', 'lt-all'];
+    const ltEls = () => ltSlideEl.querySelectorAll('.lt-r, .lt-fin');
+    function ltClear() { ltTimers.forEach(clearTimeout); ltTimers = []; }
+    function ltLater(fn, ms) { ltTimers.push(setTimeout(fn, ms)); }
+    function ltReveal(el) {
+      if (el.classList.contains('in') || el.classList.contains('go')) return;
+      el.classList.add(el.classList.contains('lt-fin') ? 'go' : 'in');
+      if (el.classList.contains('lt-core')) setTimeout(() => el.classList.add('emph'), 120);
+      if (ltIO) ltIO.unobserve(el);
     }
+    // 빠르게 스크롤해서 관찰이 건너뛴 문단도 화면 위쪽에 있으면 즉시 보이게 함
+    function ltSweep() {
+      if (!ltSlideEl.classList.contains('lt-open')) return;
+      const limit = ltSlideEl.getBoundingClientRect().bottom - 96;
+      ltEls().forEach(el => { if (el.getBoundingClientRect().top < limit) ltReveal(el); });
+    }
+    function ltObserve() {
+      if (ltIO) ltIO.disconnect();
+      ltIO = null;
+      if (!('IntersectionObserver' in window)) { ltSlideEl.classList.add('lt-all'); return; }
+      ltIO = new IntersectionObserver((entries) => entries.forEach(e => { if (e.isIntersecting) ltReveal(e.target); }), { root: ltSlideEl, rootMargin: '0px 0px -96px 0px', threshold: 0 });
+      ltEls().forEach(el => ltIO.observe(el));
+    }
+    function ltFinish(fast) {         // 봉투 → 편지지 전환 완료
+      ltOpened = true;
+      ltSlideEl.classList.add('lt-flap', 'lt-sheet', 'lt-open');
+      ltBtn.tabIndex = -1; ltBtn.setAttribute('aria-hidden', 'true');
+      ltLater(() => { ltSlideEl.classList.add('lt-done'); ltObserve(); ltSweep(); }, fast ? 450 : 1000);
+      ltLater(ltSweep, 120);
+    }
+    function ltStart() {              // 약 2초: 제목 → 봉투 → (0.8초 보여줌) → 덮개 → 편지지
+      ltClear();
+      ltSlideEl.classList.add('lt-in');
+      ltLater(() => ltSlideEl.classList.add('lt-flap'), 1350);
+      ltLater(() => ltSlideEl.classList.add('lt-sheet'), 1650);
+      ltLater(() => ltFinish(false), 1950);
+    }
+    function ltOpen() {               // 봉투를 누르면 기다리지 않고 바로
+      if (ltOpened) return;
+      ltClear();
+      ltSlideEl.classList.add('lt-in', 'lt-flap', 'lt-sheet');
+      ltLater(() => ltFinish(true), 260);
+    }
+    function ltReset() {
+      ltClear();
+      ltSlideEl.classList.add('lt-noanim');
+      LT_STATES.forEach(c => ltSlideEl.classList.remove(c));
+      ltSlideEl.querySelectorAll('.in, .go, .emph').forEach(el => el.classList.remove('in', 'go', 'emph'));
+      ltOpened = false; ltScroll = 0; ltSlideEl.scrollTop = 0;
+      ltBtn.tabIndex = 0; ltBtn.removeAttribute('aria-hidden');
+      if (ltIO) { ltIO.disconnect(); ltIO = null; }
+      void ltSlideEl.offsetWidth;
+      requestAnimationFrame(() => requestAnimationFrame(() => ltSlideEl.classList.remove('lt-noanim')));
+    }
+    function ltShowAll() {            // 모션 감소 / 오류 시: 연출 없이 바로 읽을 수 있게
+      ltClear(); ltOpened = true;
+      ltSlideEl.classList.add('lt-in', 'lt-flap', 'lt-sheet', 'lt-open', 'lt-done', 'lt-all');
+    }
+    function ltOnPage(active) {
+      try {
+        if (!active) {
+          ltClear();
+          if (!ltOpened) { LT_STATES.forEach(c => ltSlideEl.classList.remove(c)); }   // 연출 도중 떠나면 다음 방문에 처음부터
+          return;
+        }
+        if (ltOpened) { ltSlideEl.classList.remove('lt-noanim'); return; }
+        if (reduceMotion()) { ltShowAll(); return; }
+        ltStart();
+      } catch (e) { ltShowAll(); }
+    }
+    ltSlideEl.classList.add('lt-js');
     ltBtn.addEventListener('click', ltOpen);
+    document.getElementById('ltAgain').addEventListener('click', () => {
+      try { ltReset(); ltLater(() => { if (reduceMotion()) ltShowAll(); else ltStart(); }, 60); } catch (e) { ltShowAll(); }
+    });
+    ltSlideEl.addEventListener('scroll', () => { if (ltOpened && ltSlideEl.classList.contains('active')) { ltScroll = ltSlideEl.scrollTop; ltSweep(); } }, { passive: true });
     function backToCover() {
       resumeIndex = 0;
       store.remove('flow_last_slide');
