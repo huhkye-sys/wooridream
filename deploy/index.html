@@ -356,6 +356,96 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 Tailwind CSS - MIT Copyright (c) Tailwind Labs, Inc.
 -->
+
+<style>
+/* ===== Polish pass: 모션 규격 · 타이포 · 대비 · 호환 ===== */
+:root { --ease: cubic-bezier(.22,1,.36,1); }
+
+/* 1) 모션 리듬 통일: 0.55s / 단일 easing / 8px 이동 */
+.reveal { transform: translateY(8px); transition-duration: .55s; transition-timing-function: var(--ease); }
+.slide.active .d-1 { transition-delay: .12s; } .slide.active .d-2 { transition-delay: .24s; }
+.slide.active .d-3 { transition-delay: .36s; } .slide.active .d-4 { transition-delay: .48s; }
+.seq { transition-duration: .55s; }
+.slide.active .seq { transition-delay: calc(var(--t, 0s) * .6); }
+.sq, .lp { opacity: 0; transform: translateY(8px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.sq-slow { transition-duration: 1.1s; }
+.slide.active .sq { opacity: 1; transform: none; transition-delay: var(--t, 0s); }
+.slide.seq-skip .sq, .slide.seq-skip .lp { transition-delay: 0s !important; transition-duration: .01s !important; }
+.quiet.active .story { animation: none !important; }
+/* 바운스/오버슈트 제거 */
+.way-item { transition: transform .5s var(--ease), box-shadow .4s ease, filter .3s ease; }
+.way-item.open { transform: none; }
+.way-item:not(.open):active { transform: scale(.985); }
+.way-ico-wrap, .way-plus { transition-timing-function: var(--ease); }
+.way-item.open .way-ico-wrap { transform: scale(1.04); }
+.way-seen { transition-timing-function: ease; }
+.way-acc[data-state="in"] .way-item { transition: opacity .55s ease, transform .6s var(--ease), box-shadow .4s ease; }
+.way-acc[data-state="pre"] .way-item { transform: translateY(16px); }
+@keyframes wayNudge { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+.way-acc.hint .way-item:not(.open) .way-plus { animation: wayNudge .8s ease 1; }
+@keyframes heartPop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+
+/* 2) 타이포·대비 */
+.text-inkSubtle { color: #4E7A8C; }
+.placeholder\:text-inkSubtle::placeholder { color: #4E7A8C; }
+.text-ink\/60 { color: rgb(29 91 115 / .78); }
+.text-ink\/70 { color: rgb(29 91 115 / .82); }
+.way-count { color: rgba(29,91,115,.65); }
+.font-display.uppercase.text-accent { color: #C24A28; }
+.text-\[9px\], .text-\[10px\] { font-size: 11px; }
+.slide .text-\[12px\] { font-size: 13px; }
+.quiet { padding-left: 24px; padding-right: 24px; }
+.quiet .eyebrow { font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: .14em; color: #C24A28; margin-bottom: 20px; }
+.quiet h2, .story .hello, .story .take { font-weight: 700; letter-spacing: -.03em; line-height: 1.28; }
+.quiet h2 { font-size: clamp(26px, 7.4vw, 32px); }
+.story p, .story blockquote { font-size: clamp(16px, 4.3vw, 18px); }
+.story .hello { font-size: clamp(22px, 6.2vw, 27px); }
+.story .prayer { font-weight: 800; }
+.ed11 { padding-inline: 24px; }
+.ed11 h2 { font-size: clamp(24px, 6.8vw, 30px); }
+.story .take { display: inline-block; padding-bottom: 5px; background: linear-gradient(#EE8060,#EE8060) 0 100% / 0% 2px no-repeat; transition: opacity .8s var(--ease), transform .8s var(--ease), background-size .9s var(--ease) calc(var(--t, 0s) + .5s); }
+.slide.active .story .take { background-size: 100% 2px; }
+.river { display: block; }
+.river .rv { display: block; padding-left: var(--ind, 0px); margin-bottom: 6px; }
+
+/* 3) 헤더·하단 바 슬림화 (읽는 영역 확보) */
+header .h-12 { height: 42px; }
+header .mt-2\.5 { margin-top: 8px; }
+#app > footer { padding-top: 6px !important; padding-bottom: calc(10px + env(safe-area-inset-bottom)) !important; }
+#app > footer button { padding-top: .55rem; padding-bottom: .55rem; }
+.like-lb { font-size: 12px; }
+#likeCount:not(:empty) { margin-left: 1px; }
+
+/* 4) 표지 정리 */
+#cvHint { display: none; }
+.hint-kbd { display: none; }
+@media (hover: hover) and (pointer: fine) { .hint-touch { display: none; } .hint-kbd { display: inline; } }
+
+/* 5) 11페이지: 편지 (저절로 열림, 탭하면 즉시) */
+.ed11 .env-wrap { display: grid; margin-top: 18px; perspective: 900px; }
+.ed11 .env-wrap > * { grid-area: 1 / 1; }
+.ed11 .env { justify-self: center; align-self: start; position: relative; width: min(100%, 280px); aspect-ratio: 3 / 2; margin-top: 14px; padding: 0; border: 0; background: none; touch-action: manipulation;
+  transition: opacity .5s var(--ease) 0s, transform .6s var(--ease) 0s; }
+.ed11 .env > span { position: absolute; display: block; }
+.env-back { inset: 0; border-radius: 12px; background: #E7DABF; box-shadow: 0 18px 30px -18px rgba(29,91,115,.45); }
+.env-front { inset: 0; border-radius: 12px; background: #F6EEDB; clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); z-index: 2; }
+.env-flap { left: 0; top: 0; width: 100%; height: 62%; background: #EBDDBF; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; transition: transform .8s var(--ease); z-index: 3; border-radius: 12px 12px 0 0; }
+.env-seal { left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #DC5A3A; color: #fff; font: 700 15px/34px 'DM Sans', sans-serif; text-align: center; z-index: 4; box-shadow: 0 4px 8px -3px rgba(150,50,20,.5); transition: opacity .3s ease; }
+.env-cap { left: 0; right: 0; bottom: -34px; text-align: center; font-size: 13px; color: #4E7A8C; letter-spacing: -.01em; }
+.ed11.lt-open .env-flap { transform: rotateX(180deg); }
+.ed11.lt-open .env-seal { opacity: 0; }
+.ed11.lt-open .env { opacity: 0; transform: translateY(14px) scale(.97); pointer-events: none; transition-delay: .55s; }
+.ed11 .lp { transition-delay: 0s; }
+.ed11.lt-open .lp { opacity: 1; transform: none; transition-delay: var(--t, 0s); }
+.ed11 .paper { margin-top: 0; }
+
+/* 6) 12·13·14 페이지 피드백 */
+.grid-cols-12 > div { opacity: 0; transform: scale(.7); transition: opacity .45s var(--ease), transform .45s var(--ease); }
+.slide.active .grid-cols-12 > div { opacity: 1; transform: none; transition-delay: calc(.25s + var(--i, 0) * .05s); }
+#voteResultMsg { transition: opacity .5s ease; }
+#voteResultMsg.hidden { display: block; visibility: hidden; opacity: 0; }
+.nudge-on { color: #1D5B73; font-weight: 600; text-decoration-color: #DC5A3A; transition: color .6s ease; }
+</style>
 </head>
 <body class="antialiased overflow-hidden sm:flex sm:items-center sm:justify-center sm:min-h-[100dvh]">
   <!-- 데스크톱 배경 장식 (모바일에서는 숨김) -->
@@ -474,19 +564,19 @@ Tailwind CSS - MIT Copyright (c) Tailwind Labs, Inc.
             </button>
             <p class="cv-swipe mt-3 text-center text-[11px] text-inkSubtle flex items-center justify-center gap-1.5">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="hand" class="lucide lucide-hand nudge w-3.5 h-3.5 stroke-[1.6]"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg>
-              <span>옆으로 넘기거나 ← → 키로 이동할 수 있어요</span>
+              <span class="hint-touch">옆으로 밀어서 넘길 수 있어요</span><span class="hint-kbd">옆으로 넘기거나 ← → 키로 이동할 수 있어요</span>
             </p>
           </div>
         </section>
         <!-- [2] 우리, 뭐부터 해볼까요? → Before anything else. -->
         <section class="slide quiet ed2" aria-roledescription="slide" aria-label="2 / 14">
-          <div class="story"><div class="eyebrow">02 · First Question</div>
-          <h2>우리,<br>뭐부터 해볼까요?</h2>
-<p class="thoughts">홈페이지 · 정체성 · 재단 설립?<br>프로젝트 · 브랜딩 · 동역자 모집 · 모임…</p>
-<div class="line"></div>
-<p class="lead">그런데, 그보다 먼저.</p>
-<p class="hello">다들, 잘 지내고 계세요?</p>
-<p>무엇을 함께할지 고민하다가<br>함께할 여러분의 안부가 궁금해졌어요.</p></div>
+          <div class="story"><div class="eyebrow sq" style="--t:0s">02 · First Question</div>
+          <h2 class="sq" style="--t:.1s">우리,<br>뭐부터 해볼까요?</h2>
+<p class="thoughts sq" style="--t:.6s">홈페이지 · 정체성 · 재단 설립?<br>프로젝트 · 브랜딩 · 동역자 모집 · 모임…</p>
+<div class="line sq" style="--t:1s"></div>
+<p class="lead sq" style="--t:1.3s">그런데, 그보다 먼저.</p>
+<p class="hello sq" style="--t:2.1s">다들, 잘 지내고 계세요?</p>
+<p class="sq" style="--t:2.8s">무엇을 함께할지 고민하다가<br>함께할 여러분의 안부가 궁금해졌어요.</p></div>
         </section>
         <!-- [3] 다음 모임이 기다려진다면? -->
         <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="3 / 14">
@@ -517,10 +607,10 @@ Tailwind CSS - MIT Copyright (c) Tailwind Labs, Inc.
         </section>
         <!-- [4] 기도는? -->
         <section class="slide quiet ed4" aria-roledescription="slide" aria-label="4 / 14">
-          <div class="story"><div class="eyebrow">04 · Foundation</div>
-          <p>이런저런 계획을 세우다가<br>문득 생각이 들었다.</p>
-<h2 class="prayer">기도는<span>?</span></h2>
-<p>아무리 훌륭한 기획과 전략도<br><strong>기도를 대신할 수 없다.</strong></p></div>
+          <div class="story"><div class="eyebrow sq" style="--t:0s">04 · Foundation</div>
+          <p class="sq" style="--t:.15s">이런저런 계획을 세우다가<br>문득 생각이 들었다.</p>
+<h2 class="prayer sq sq-slow" style="--t:1.4s">기도는<span>?</span></h2>
+<p class="sq" style="--t:2.9s">아무리 훌륭한 기획과 전략도<br><strong>기도를 대신할 수 없다.</strong></p></div>
         </section>
         <!-- [5] 우리는 먼저 공동체입니다. -->
         <section class="slide calm w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="5 / 14">
@@ -556,11 +646,11 @@ Tailwind CSS - MIT Copyright (c) Tailwind Labs, Inc.
         </section>
         <!-- [6] 청지기 정신 -->
         <section class="slide quiet ed6" aria-roledescription="slide" aria-label="6 / 14">
-          <div class="story"><div class="eyebrow">06 · Stewardship</div>
-          <h2>청지기 정신</h2>
-<p>하나님이 맡겨 주신 시간과 재능으로<br>서로를 섬기는 것.</p>
-<blockquote>“더 잘하고 싶은 내 마음 때문에<br>누군가 무리하고 있지는 않을까?”</blockquote>
-<p class="take">나부터 돌아보자.</p></div>
+          <div class="story"><div class="eyebrow sq" style="--t:0s">06 · Stewardship</div>
+          <h2 class="sq" style="--t:.1s">청지기 정신</h2>
+<p class="sq" style="--t:.5s">하나님이 맡겨 주신 시간과 재능으로<br>서로를 섬기는 것.</p>
+<blockquote class="sq" style="--t:1.3s">“더 잘하고 싶은 내 마음 때문에<br>누군가 무리하고 있지는 않을까?”</blockquote>
+<p class="take sq" style="--t:2.6s">나부터 돌아보자.</p></div>
         </section>
         <!-- [7] 포스터 한장 부탁드려요. -->
         <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="7 / 14">
@@ -620,11 +710,11 @@ Tailwind CSS - MIT Copyright (c) Tailwind Labs, Inc.
         </section>
         <!-- [9] FLOW - Let it flow. -->
         <section class="slide quiet ed9" aria-roledescription="slide" aria-label="9 / 14">
-          <div class="story"><div class="eyebrow">09 · Name Idea</div>
+          <div class="story"><div class="eyebrow sq" style="--t:0s">09 · Name Idea</div>
           <h2 class="sr-only">흐르고</h2>
-<p class="river"><b>은혜</b>가 흐르고<br><b>생각</b>이 흐르고<br><b>이야기</b>가 흐르고<br><b>사랑</b>이 흐르고…</p>
-<div class="brand">FLOW<span>.</span></div><i>Let it flow.</i>
-<p>이런 이름은 어떨까?</p></div>
+<p class="river"><span class="sq rv" style="--t:.2s"><b>은혜</b>가 흐르고</span><span class="sq rv" style="--t:.65s;--ind:12px"><b>생각</b>이 흐르고</span><span class="sq rv" style="--t:1.1s;--ind:24px"><b>이야기</b>가 흐르고</span><span class="sq rv" style="--t:1.55s;--ind:36px"><b>사랑</b>이 흐르고…</span></p>
+<div class="brand sq sq-slow" style="--t:2.6s">FLOW<span>.</span></div><i class="sq" style="--t:3.4s">Let it flow.</i>
+<p class="sq" style="--t:3.9s">이런 이름은 어떨까?</p></div>
         </section>
         <!-- [10] FLOW 3 WAYS -->
         <section id="waySlide" class="slide w-full h-full flex-shrink-0 px-6 pt-8 pb-28 flex flex-col" aria-roledescription="slide" aria-label="10 / 14">
@@ -689,13 +779,22 @@ Tailwind CSS - MIT Copyright (c) Tailwind Labs, Inc.
         </section>
         <!-- [11] 1년 뒤에 듣고 싶은 말 · A LETTER FROM THE FUTURE -->
         <section class="slide quiet ed11" aria-roledescription="slide" aria-label="11 / 14">
-          <div class="story"><div class="eyebrow">11 · 2028년 1월</div>
-          <h2>1년 뒤에 듣고 싶은 말</h2>
-<article class="paper"><p>“이번 주가 우리 모임 맞죠?<br>저 그날 비워 뒀어요.”</p>
-<p>“쉬어도 괜찮다고 해 주셔서<br>다시 올 수 있었어요.”</p>
-<p>“저는 제가 이런 걸 할 수 있는<br>사람인지 몰랐어요.”</p>
-<p>“혼자 오셔도 괜찮다는<br><strong>그 문장 하나 때문에</strong><br>용기를 내서 왔어요.”</p>
-<footer>그렇게, 우리의 작은 섬김이<br>누군가의 이야기로 이어지기를.<i>Let it flow.</i></footer></article></div>
+          <div class="story"><div class="eyebrow sq" style="--t:0s">11 · 2028년 1월</div>
+          <h2 class="sq" style="--t:.1s">1년 뒤에 듣고 싶은 말</h2>
+<div class="env-wrap">
+<button type="button" class="env" id="ltEnvBtn" aria-label="2028년 1월에서 온 편지 열기">
+  <span class="env-back" aria-hidden="true"></span>
+  <span class="env-front" aria-hidden="true"></span>
+  <span class="env-flap" aria-hidden="true"></span>
+  <span class="env-seal" aria-hidden="true">F</span>
+  <span class="env-cap" aria-hidden="true">1년 뒤에서 온 편지</span>
+</button>
+<article class="paper lp" style="--t:.95s"><p class="lp" style="--t:1.2s">“이번 주가 우리 모임 맞죠?<br>저 그날 비워 뒀어요.”</p>
+<p class="lp" style="--t:1.8s">“쉬어도 괜찮다고 해 주셔서<br>다시 올 수 있었어요.”</p>
+<p class="lp" style="--t:2.4s">“저는 제가 이런 걸 할 수 있는<br>사람인지 몰랐어요.”</p>
+<p class="lp" style="--t:3s">“혼자 오셔도 괜찮다는<br><strong>그 문장 하나 때문에</strong><br>용기를 내서 왔어요.”</p>
+<footer class="lp" style="--t:3.8s">그렇게, 우리의 작은 섬김이<br>누군가의 이야기로 이어지기를.<i>Let it flow.</i></footer></article>
+</div></div>
         </section>
         <!-- [12] FLOW DAY -->
         <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="12 / 14">
@@ -714,7 +813,7 @@ Tailwind CSS - MIT Copyright (c) Tailwind Labs, Inc.
               <script>
                 document.write(Array.from({length: 12}, (_, i) => {
                   const rest = i === 5 || i === 11;
-                  return `<div class="flex flex-col items-center gap-1">
+                  return `<div class="flex flex-col items-center gap-1" style="--i:${i}">
                     <span class="w-full aspect-square rounded-full ${rest ? 'bg-accent rest-dot' : 'bg-accentSoft border border-accent/15'}"></span>
                     <span class="font-display text-[9px] tabular-nums ${rest ? 'text-accent font-semibold' : 'text-inkSubtle'}">${i + 1}</span>
                   </div>`;
@@ -791,7 +890,8 @@ Tailwind CSS - MIT Copyright (c) Tailwind Labs, Inc.
             </h2>
             <p class="text-[13px] text-inkMuted mt-2.5 leading-[1.65]">
               우리는 어떤 팀으로 기억되면 좋을까요?<br />
-              먼저 궁금한 점을 나눠 주세요. 질의응답 후 카톡에서 만나요!
+              먼저 궁금한 점을 나눠 주세요. 질의응답 후 카톡에서 만나요!<br />
+              그리고 처음의 그 질문, “잘 지내고 계세요?”에도 한 줄 답해 주세요.
             </p>
           </div>
           <div class="reveal d-1 p-4 rounded-3xl bg-surface shadow-card border border-borderLine/60 space-y-3">
@@ -858,7 +958,7 @@ Tailwind CSS - MIT Copyright (c) Tailwind Labs, Inc.
         <div class="relative">
           <button type="button" id="likeBtn" onclick="addLike()" class="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[12px] font-semibold text-inkMuted hover:text-accent hover:bg-accentSoft/60 transition active:scale-95" aria-label="이 페이지 공감하기">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart" id="likeIcon" class="lucide lucide-heart w-4 h-4 stroke-[1.75] transition-colors"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
-            <span id="likeCount" class="font-display tabular-nums">0</span>
+            <span class="like-lb">공감</span><span id="likeCount" class="font-display tabular-nums"></span>
           </button>
         </div>
         <button type="button" id="nextBtn" onclick="nextSlide()" class="flex items-center gap-1 px-5 py-2.5 rounded-full text-[12px] font-semibold bg-accent text-white hover:bg-accentDark disabled:opacity-30 disabled:pointer-events-none transition active:scale-95">
@@ -1012,6 +1112,7 @@ Tailwind CSS - MIT Copyright (c) Tailwind Labs, Inc.
       updateLikeUI();
       refreshToc();
       cvOnPage(currentSlide === 0);
+      ltOnPage(currentSlide === 10);
       wayOnPage(currentSlide === 9);
       if (currentSlide > 0) store.set('flow_last_slide', currentSlide);
       if (!initial || location.hash) {
@@ -1038,7 +1139,7 @@ Tailwind CSS - MIT Copyright (c) Tailwind Labs, Inc.
     }
     function updateLikeUI() {
       const count = likeCounts[currentSlide] || 0;
-      likeCount.textContent = count;
+      likeCount.textContent = count || '';
       likeIcon.classList.toggle('fill-accent', count > 0);
       likeIcon.classList.toggle('text-accent', count > 0);
       likeCount.classList.toggle('text-accent', count > 0);
@@ -1314,7 +1415,7 @@ Tailwind CSS - MIT Copyright (c) Tailwind Labs, Inc.
       outroBusy = true;
       btn.classList.add('cp-ok');
       setTimeout(() => { btn.classList.remove('cp-ok'); }, 1800);
-      outroFly(btn, () => { outroBusy = false; });
+      outroFly(btn, () => { outroBusy = false; const b = document.querySelector('button[onclick="backToCover()"]'); if (b) b.classList.add('nudge-on'); });
     }
     // 첫 페이지의 종이비행기가 다시 출발: 버튼 → 오른쪽 위, 짧은 점선 경로가 나타났다 사라짐 (약 1초)
     function outroFly(btn, done) {
@@ -1357,6 +1458,17 @@ Tailwind CSS - MIT Copyright (c) Tailwind Labs, Inc.
     async function shareReply() {
       try { await navigator.share({ text: buildReplyText() }); } catch (e) {}
     }
+    // ---------- 11페이지 편지: 잠시 뒤 저절로 열리고, 탭하면 바로 열림 ----------
+    const ltSlideEl = document.querySelector('.ed11'), ltBtn = document.getElementById('ltEnvBtn');
+    let ltOpened = false, ltTimer = 0;
+    function ltOpen() { clearTimeout(ltTimer); ltOpened = true; ltSlideEl.classList.add('lt-open'); ltBtn.tabIndex = -1; }
+    function ltOnPage(active) {
+      clearTimeout(ltTimer);
+      if (!active) return;
+      if (ltOpened || reduceMotion()) { ltOpen(); return; }
+      ltTimer = setTimeout(ltOpen, 1700);
+    }
+    ltBtn.addEventListener('click', ltOpen);
     function backToCover() {
       resumeIndex = 0;
       store.remove('flow_last_slide');
@@ -1412,13 +1524,13 @@ Tailwind CSS - MIT Copyright (c) Tailwind Labs, Inc.
     // 순차 등장 중 화면을 한 번 터치하면 남은 연출을 바로 완성
     slider.addEventListener('click', (e) => {
       const sl = e.target.closest('.slide');
-      if (sl && sl.classList.contains('active') && sl.querySelector('.seq')) sl.classList.add('seq-skip');
+      if (sl && sl.classList.contains('active') && sl.querySelector('.seq,.sq,.lp')) sl.classList.add('seq-skip');
     });
     function setupSwipe() {
       const viewport = document.getElementById('viewport');
       let startX = 0, startY = 0, dx = 0, tracking = false, decided = false, horizontal = false;
       viewport.addEventListener('touchstart', (e) => {
-        if (e.touches.length !== 1 || e.target.closest('textarea,input,button,a,select,[role=button]')) { tracking = false; return; }
+        if (e.touches.length !== 1 || e.target.closest('textarea,input,select')) { tracking = false; return; }
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
         dx = 0; tracking = true; decided = false; horizontal = false;
