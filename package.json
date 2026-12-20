@@ -1,0 +1,11 @@
+{
+  "name": "the-flow-project",
+  "private": true,
+  "version": "1.0.0",
+  "description": "THE FLOW PROJECT ISSUE 000 - static magazine + Vercel serverless submit API (no runtime dependencies)",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test test/",
+    "setup-sheet": "node scripts/setup-sheet.js"
+  }
+}

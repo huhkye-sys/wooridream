@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #DDECF3; }
+  .wrap { position: relative; width: 1200px; height: 630px; background: #DDECF3; text-align: center; }
+  .dot { position: absolute; border-radius: 50%; background: #F8CDBA; }
+  .label { position: absolute; top: 58px; left: 0; right: 0; font: 700 24px 'DM Sans', sans-serif; letter-spacing: .22em; color: #C24A28; }
+  h1 { position: absolute; top: 104px; left: 0; right: 0; font: 700 112px/1.0 'DM Sans', 'Pretendard', sans-serif; letter-spacing: -.035em; color: #1D5B73; }
+  .slogan { position: absolute; top: 330px; left: 0; right: 0; font: italic 400 54px/1 'Newsreader', Georgia, serif; color: #DC5A3A; letter-spacing: -.01em; }
+  svg.scene { position: absolute; left: 0; right: 0; bottom: 0; width: 1200px; height: 300px; }
+</style></head>
+<body><div class="wrap">
+  <div class="dot" style="left:96px;top:186px;width:30px;height:30px"></div>
+  <div class="dot" style="right:110px;top:104px;width:44px;height:44px"></div>
+  <div class="dot" style="right:168px;top:318px;width:18px;height:18px;opacity:.8"></div>
+  <div class="label">ISSUE 000</div>
+  <h1>THE FLOW<br>PROJECT</h1>
+  <div class="slogan">Let it flow.</div>
+  <svg class="scene" viewBox="0 0 1200 300" fill="none">
+    <defs><filter id="bl" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
+      <symbol id="flowBoat" viewBox="0 0 200 112" overflow="visible">
+        <polygon points="16,57 184,57 194,64 6,64" fill="#BC4526"/>
+        <polygon points="104,3 51,70 103,70" fill="#FFAD91"/>
+        <polygon points="104,3 103,70 153,70" fill="#F47752"/>
+        <path d="M104 3 L103.4 64" stroke="#FFC9B6" stroke-width="1" stroke-linecap="round" opacity=".75"/>
+        <polygon points="30,64 170,64 150,106 50,106" fill="#E45B35"/>
+        <polygon points="6,64 30,64 50,106" fill="#F47752"/>
+        <polygon points="194,64 170,64 150,106" fill="#CC4F2D"/>
+        <path d="M30 64.6 H170" stroke="#FFAD91" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+      </symbol></defs>
+    <path d="M-100 140 q75 -22 150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 V300 H-100 Z" fill="#C4E0EC"/>
+    <path d="M-100 168 q75 -20 150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 V300 H-100 Z" fill="#AED2E3"/>
+    <ellipse cx="600" cy="200" rx="130" ry="9" fill="#1D5B73" opacity=".22" filter="url(#bl)"/>
+    <use href="#flowBoat" x="478" y="62" width="244" height="136.5" transform="rotate(-2 600 198)"/>
+    <path d="M-100 204 q75 -14 150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 t150 0 V300 H-100 Z" fill="#9DC7DA"/>
+    <g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M180 218 q16 -6 32 0"/><path d="M130 240 q12 -5 24 0"/><path d="M900 220 q16 -6 32 0"/><path d="M960 246 q12 -5 24 0"/><path d="M330 252 q10 -4 20 0"/></g>
+  </svg>
+</div></body></html>

@@ -5,16 +5,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#FBFCFD" />
-  <meta name="description" content="아직 완성되지 않은 이야기. 그 첫 페이지를 여러분과 함께 엽니다." />
-  <meta property="og:title" content="ISSUE 000 | THE FLOW PROJECT" />
-  <meta property="og:description" content="Let it flow. 천천히 넘기며 함께 이야기 나눠요." />
-  <title>ISSUE 000 | THE FLOW PROJECT</title>
+  <meta name="description" content="우리에게서 멈추지 않도록. 하나님께 받은 은혜가 세상으로 흘러가기를." />
+  <title>THE FLOW PROJECT | ISSUE 000</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="format-detection" content="telephone=no" />
+  <link rel="canonical" href="https://wooridream-tau.vercel.app/" />
+  <!-- 공유 미리보기 (카카오톡 등): 이미지 파일명에 버전(-v2)을 붙여 이전 캐시와 겹치지 않게 함 -->
   <meta property="og:type" content="website" />
-  
-  <meta property="og:image" content="https://wooridream-tau.vercel.app/thumb.png" />
+  <meta property="og:site_name" content="THE FLOW PROJECT" />
+  <meta property="og:locale" content="ko_KR" />
   <meta property="og:url" content="https://wooridream-tau.vercel.app/" />
+  <meta property="og:title" content="THE FLOW PROJECT | ISSUE 000" />
+  <meta property="og:description" content="우리에게서 멈추지 않도록.&#10;하나님께 받은 은혜가 세상으로 흘러가기를." />
+  <meta property="og:image" content="https://wooridream-tau.vercel.app/flow-issue000-boat-v2.png" />
+  <meta property="og:image:secure_url" content="https://wooridream-tau.vercel.app/flow-issue000-boat-v2.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="스카이블루 물결 위에 떠 있는 코랄색 종이배와 THE FLOW PROJECT, Let it flow. 문구" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="THE FLOW PROJECT | ISSUE 000" />
+  <meta name="twitter:description" content="우리에게서 멈추지 않도록. 하나님께 받은 은혜가 세상으로 흘러가기를." />
+  <meta name="twitter:image" content="https://wooridream-tau.vercel.app/flow-issue000-boat-v2.png" />
   <!-- Tailwind CSS -->
 
   <!-- Pretendard Font -->
@@ -524,6 +536,194 @@ header .mt-2\.5 { margin-top: 8px; }
   .ed9 .ask9 { margin-top: 22px; }
 }
 </style>
+
+<style id="polish2">
+/* ===== Final polish: 종이배 진행률 · EDITOR'S NOTE · 3/6/12/13/14 페이지 ===== */
+:root { --ease: cubic-bezier(.22,.72,.22,1); }
+.slide-track { transition: transform .5s var(--ease); }
+.sq, .lp { transition-duration: .65s; }
+.ed8 .sq, .ed9 .sq { transition-duration: .8s; }
+.nudge { animation-iteration-count: 3; }
+.cv-hint-arrow { animation-iteration-count: 3 !important; }
+
+/* --- 종이배 진행률 --- */
+#progressWrap { position: relative; height: 3px; margin: 15px 16px 7px; border-radius: 9999px; background: #D3E7F1; --p: 0; --bw: 22px; }
+#progressBar { position: absolute; left: 0; top: 0; height: 100%; border-radius: inherit; background: #DC5A3A;
+  width: calc(var(--bw) / 2 + (100% - var(--bw)) * var(--p)); transition: width .52s var(--ease); }
+#progressBoat { position: absolute; bottom: calc(100% - 1px); width: var(--bw); height: 12.3px; pointer-events: none;
+  left: calc(var(--bw) / 2 + (100% - var(--bw)) * var(--p)); margin-left: calc(var(--bw) / -2); transition: left .52s var(--ease); }
+#progressBoat svg { width: 100%; height: 100%; overflow: visible; }
+#progressWrap.no-tr #progressBar, #progressWrap.no-tr #progressBoat { transition: none; }
+
+/* --- 표지 Editorial Note → EDITOR'S NOTE 바텀시트 --- */
+.ed-wrap { position: absolute; inset: 0; z-index: 60; visibility: hidden; pointer-events: none; transition: visibility 0s linear .3s; }
+.ed-wrap.open { visibility: visible; pointer-events: auto; transition: visibility 0s; }
+.ed-back { position: absolute; inset: 0; background: rgba(24,70,88,.42); opacity: 0; transition: opacity .3s ease; }
+.ed-wrap.open .ed-back { opacity: 1; transition-duration: .4s; }
+.ed-sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 90%; display: flex; flex-direction: column;
+  background: #FFF9EE; border-radius: 28px 28px 0 0; box-shadow: 0 -18px 40px -18px rgba(29,91,115,.35);
+  padding-bottom: env(safe-area-inset-bottom); transform: translateY(100%); transition: transform .3s var(--ease); }
+.ed-wrap.open .ed-sheet { transform: translateY(var(--dy, 0px)); transition: transform .4s var(--ease); }
+.ed-sheet.dragging, .ed-wrap.open .ed-sheet.dragging { transition: none; }
+.ed-grip { width: 38px; height: 4px; border-radius: 4px; background: #E3D8C2; margin: 10px auto 0; flex: none; }
+.ed-close { position: absolute; top: 4px; right: 6px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 9999px; color: #4E7A8C; touch-action: manipulation; transition: background-color .15s ease; }
+.ed-close:active { background: rgba(29,91,115,.08); }
+.ed-close svg { width: 18px; height: 18px; }
+.ed-body { overflow-y: auto; overscroll-behavior: contain; padding: 22px 30px 8px; color: #18556a; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.ed-body::-webkit-scrollbar { display: none; }
+.ed-eyebrow { font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: .16em; color: #C24A28; text-transform: uppercase; margin-bottom: 18px; }
+.ed-body p { font-size: 16px; line-height: 1.85; letter-spacing: -.025em; margin: 0 0 18px; }
+.ed-body p.ed-lead { font-size: 17px; font-weight: 600; line-height: 1.7; }
+.ed-sign { text-align: right; font-weight: 600; font-size: 15px; color: #18556a; margin: 6px 0 0; }
+.ed-foot { flex: none; display: flex; justify-content: center; padding: 10px 0 18px; opacity: .85; }
+.ed-foot svg { width: 36px; height: 20px; }
+
+/* --- 3페이지: 대화 --- */
+.msg { opacity: 0; transform: translateY(8px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.slide.active .msg { opacity: 1; transform: none; transition-delay: var(--t, 0s); }
+.hl3 { background: linear-gradient(transparent 64%, #F8CDBA 64%) 0 0 / 0% 100% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 2px; transition: background-size .9s var(--ease); }
+.slide.active .hl3 { background-size: 100% 100%; transition-delay: calc(var(--t, 0s) + .45s); }
+.slide.seq-skip .msg, .slide.seq-skip .hl3, .slide.seq-skip .rh-i { transition-delay: 0s !important; transition-duration: .01s !important; }
+
+/* --- 6페이지 --- */
+.story .and6 { font-size: 15px; font-weight: 500; color: #537381; margin: 20px 0 8px; letter-spacing: -.02em; }
+.story .src6 { margin-top: 30px; font-size: 12px; line-height: 1.4; color: #4E7A8C; letter-spacing: .02em; }
+
+/* --- 12페이지: OUR RHYTHM --- */
+.rh-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 9999px; background: #E6F0F5; margin-bottom: 12px; }
+.rh-tab { position: relative; flex: 1; min-height: 44px; padding: 0 10px; border-radius: 9999px; font-size: 14px; font-weight: 600; letter-spacing: -.02em; color: #4E7A8C; touch-action: manipulation; transition: background-color .3s var(--ease), color .3s var(--ease), box-shadow .3s var(--ease), transform .15s ease; }
+.rh-tab:active { transform: scale(.98); }
+.rh-tab[aria-selected="true"] { background: #fff; color: #1D5B73; box-shadow: 0 6px 14px -8px rgba(29,91,115,.45); }
+.rh-new { position: absolute; top: 9px; right: 12px; width: 6px; height: 6px; border-radius: 50%; background: #DC5A3A; transition: opacity .3s ease; }
+.rh-tab.seen .rh-new { opacity: 0; }
+.rh-card { position: relative; border-radius: 28px; padding: 18px 20px 20px; background: #DDECF3; border: 1px solid rgba(29,91,115,.06); transition: background-color .6s var(--ease), border-color .6s var(--ease); color: #1D5B73; }
+.rh-card[data-mode="rest"] { background: #FFF6E6; border-color: rgba(190,150,90,.18); }
+.rh-dots { margin-bottom: 18px; }
+.rh-dot { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; background: #fff; transition: background-color .6s var(--ease), opacity .6s var(--ease); }
+.rh-card[data-mode="rest"] .rh-dot { background: #F1E3C9; }
+.rh-card[data-mode="rest"] .rh-dot.is-rest { background: #EE8060; }
+.rh-dots span.mo { display: block; text-align: center; margin-top: 3px; font: 500 10px/1 'DM Sans', sans-serif; color: #4E7A8C; font-variant-numeric: tabular-nums; }
+.rh-stage { display: grid; }
+.rh-panel { grid-area: 1 / 1; position: relative; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s; }
+.rh-panel.on { opacity: 1; visibility: visible; transition: opacity .45s var(--ease) .1s, visibility 0s; }
+.rh-i { opacity: 0; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; }
+.slide.active .rh-panel.on .rh-i { opacity: 1; transform: none; transition: opacity .55s var(--ease) var(--t, 0s), transform .55s var(--ease) var(--t, 0s); }
+.rh-h { font-weight: 800; letter-spacing: -.03em; line-height: 1.2; font-size: 26px; margin-bottom: 14px; }
+.rh-h.en { font-family: 'DM Sans', 'Pretendard Variable', sans-serif; letter-spacing: -.02em; }
+.rh-p { font-size: 16px; line-height: 1.72; letter-spacing: -.03em; color: #2B6A82; margin: 0 0 12px; }
+.rh-trio { margin: 4px 0 0; }
+.rh-trio .rh-i { display: block; font-size: 19px; font-weight: 700; line-height: 1.6; letter-spacing: -.035em; color: #1D5B73; }
+.rh-fin { margin-top: 20px; font-size: 17px; font-weight: 700; letter-spacing: -.035em; color: #C24A28; }
+.rh-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; padding: 0 2px; font-size: 13.5px; font-weight: 600; color: #C24A28; letter-spacing: -.02em; touch-action: manipulation; }
+.rh-comma { position: absolute; right: 0; top: -2px; width: 26px; height: 26px; opacity: .9; }
+
+/* --- 13페이지 --- */
+#voteResultMsg { min-height: 1.6em; }
+.vote-btn { min-height: 52px; }
+
+/* --- 14페이지: 엔딩 --- */
+.end-hint { display: flex; justify-content: center; margin-top: 4px; color: #4E7A8C; opacity: .55; }
+.end-hint svg { width: 18px; height: 18px; }
+.ending { margin-top: 30px; padding: 0 4px 36px; text-align: center; color: #18556a; }
+.end-wave { display: block; width: 100%; height: 34px; overflow: visible; }
+.end-wave path { stroke-dasharray: 420; stroke-dashoffset: 420; transition: stroke-dashoffset 1.4s var(--ease); }
+.ending.in .end-wave path { stroke-dashoffset: 0; }
+.end-boat { width: 52px; margin: 0 auto 22px; }
+.end-boat svg { width: 100%; height: auto; overflow: visible; }
+.end-i { opacity: 0; transform: translateY(8px); transition: opacity .25s ease, transform .25s ease; }
+.ending.in .end-i { opacity: 1; transform: none; transition: opacity .6s var(--ease) var(--t, 0s), transform .6s var(--ease) var(--t, 0s); }
+.end-thanks { font-size: 20px; font-weight: 700; letter-spacing: -.04em; margin-bottom: 14px; }
+.end-p { font-size: 16px; line-height: 1.78; letter-spacing: -.03em; color: #537381; margin: 0 0 14px; }
+.end-slogan { font: italic 400 32px/1.15 'Newsreader', Georgia, serif; color: #C24A28; margin-top: 30px; }
+.end-credit { margin-top: 22px; font: 600 11px/1.9 'DM Sans', sans-serif; letter-spacing: .18em; color: #4E7A8C; text-transform: uppercase; }
+#manualCopy { display: block; width: 100%; resize: none; }
+@media (prefers-reduced-motion: reduce) { .end-wave path { stroke-dashoffset: 0; } }
+</style>
+<style id="v2">
+/* ===== v2: 표지 에디토리얼 헤더 · 마음에 담기 · 의견 제출 ===== */
+[hidden] { display: none !important; }
+/* 표지: 좌 ISSUE 000 (발행 번호) / 우 Editorial Note (버튼). 제목과 같은 좌우 기준선(카드 패딩) 사용 */
+#coverSlide .cv-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 20px; }
+#coverSlide .cv-issue { font-size: 12px; font-weight: 600; letter-spacing: .1em; line-height: 1; color: #C24A28; text-transform: uppercase; white-space: nowrap; user-select: none; -webkit-user-select: none; pointer-events: none; }
+#coverSlide .cv-top .cv-note { position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin: -12px 0; padding: 0 0 0 14px; background: none; border: 0; border-radius: 10px; color: #1D5B73; cursor: pointer; white-space: nowrap; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: opacity .2s ease, color .2s ease; }
+#coverSlide .cv-note svg { width: 16px; height: 16px; flex: none; opacity: .9; }
+#coverSlide .cv-note span { font-style: italic; font-size: 15px; line-height: 1; letter-spacing: .005em; padding-bottom: 1px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .25s var(--ease); }
+#coverSlide .cv-note:hover span, #coverSlide .cv-note:focus-visible span { background-size: 100% 1px; }
+#coverSlide .cv-note:active { opacity: .55; }
+@media (max-width: 340px) { #coverSlide .cv-top { gap: 6px; } #coverSlide .cv-note { padding-left: 8px; gap: 6px; } #coverSlide .cv-note span { font-size: 14px; } }
+
+/* 하단 내비게이션: 터치 영역 44px, 좁은 화면에서도 충돌 없이 */
+footer .nav-btn, footer .keep-btn { min-height: 44px; white-space: nowrap; touch-action: manipulation; }
+footer .keep-btn { display: flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 9999px; font-size: 12px; font-weight: 600; color: #1D5B73; background: transparent; border: 0; transition: background-color .2s ease, color .2s ease, transform .15s ease; }
+footer .keep-btn:hover { background: rgba(29,91,115,.07); }
+footer .keep-btn .keep-ic { width: 16px; height: 16px; flex: none; fill: transparent; transition: fill .2s ease, color .2s ease; }
+footer .keep-btn.on { color: #C24A28; background: rgba(220,90,58,.1); }
+footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
+@keyframes keepPop { 0% { transform: scale(1); } 40% { transform: scale(1.1); } 100% { transform: scale(1); } }
+.keep-ic.heart-pop { animation: keepPop .3s cubic-bezier(.22,1,.36,1); }
+@media (max-width: 380px) {
+  footer .nav-btn { padding-left: 10px !important; padding-right: 12px !important; }
+  footer .keep-btn { padding: 0 9px; gap: 4px; }
+  footer > div { gap: 4px; }
+}
+#toast { bottom: calc(6.6rem + env(safe-area-inset-bottom)); max-width: calc(100% - 32px); }
+
+/* 목차 하트 */
+.toc-heart { display: inline-flex; align-items: center; flex: none; }
+.toc-heart svg { width: 13px; height: 13px; fill: #DC5A3A; stroke: #DC5A3A; stroke-width: 2; stroke-linejoin: round; }
+
+/* 14페이지 제출 카드 */
+.sb-card { padding: 18px 16px 18px; border-radius: 28px; background: #fff; border: 1px solid rgba(29,91,115,.1); box-shadow: 0 14px 30px -18px rgba(29,91,115,.3); display: flex; flex-direction: column; gap: 20px; }
+.sb-sec { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.sb-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sb-h { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; font-weight: 700; letter-spacing: -.02em; color: #1D5B73; }
+.sb-h svg { width: 15px; height: 15px; flex: none; color: #C24A28; }
+.sb-muted { font-size: 12.5px; line-height: 1.6; color: #5B8799; margin: 0; }
+.sb-link { min-height: 44px; margin: -10px -6px -10px 0; padding: 0 6px 0 12px; background: none; border: 0; font-size: 12px; font-weight: 600; color: #1D5B73; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(220,90,58,.6); }
+.sb-count { font: 500 11px 'DM Sans', sans-serif; font-variant-numeric: tabular-nums; color: #5B8799; }
+.sb-hearts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.sb-hearts li { display: flex; align-items: center; border-radius: 14px; background: rgba(220,90,58,.07); }
+.sb-go { flex: 1; min-width: 0; min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 4px 0 12px; background: none; border: 0; text-align: left; color: #1D5B73; font-size: 13.5px; font-weight: 600; letter-spacing: -.02em; }
+.sb-hn { display: inline-flex; align-items: center; gap: 5px; flex: none; font: 600 12px 'DM Sans', sans-serif; color: #C24A28; font-variant-numeric: tabular-nums; }
+.sb-hn svg { width: 12px; height: 12px; fill: #DC5A3A; stroke: #DC5A3A; stroke-width: 2; stroke-linejoin: round; }
+.sb-ht { min-width: 0; white-space: normal; line-height: 1.4; padding: 8px 0; }
+.sb-x { flex: none; width: 44px; min-height: 44px; display: grid; place-items: center; background: none; border: 0; color: #5B8799; }
+.sb-x svg { width: 14px; height: 14px; }
+.sb-go:active, .sb-x:active { opacity: .55; }
+.sb-vote { margin: 0; font-size: 14px; font-weight: 600; color: #1D5B73; line-height: 1.5; }
+.sb-vote.sb-muted { font-weight: 400; }
+.sb-vote-name { margin: 2px 0 0; font-size: 13px; color: #C24A28; font-weight: 600; word-break: break-all; }
+.sb-chips { display: flex; flex-direction: column; gap: 6px; }
+.sb-chip { min-height: 44px; padding: 0 14px; text-align: left; border-radius: 14px; border: 1px solid transparent; background: rgba(221,236,243,.6); color: #1D5B73; font-size: 13.5px; font-weight: 500; transition: background-color .2s ease, border-color .2s ease; }
+.sb-chip.on { border-color: #DC5A3A; background: rgba(248,205,186,.35); font-weight: 600; }
+.sb-input { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 14px; border: 1px solid transparent; background: rgba(221,236,243,.6); color: #1D5B73; line-height: 1.55; transition: border-color .2s ease; }
+.sb-input::placeholder { color: #5B8799; opacity: .85; }
+.sb-input:focus { outline: none; border-color: #DC5A3A; }
+.sb-area { resize: none; min-height: 120px; display: block; }
+.sb-notice { margin: 0; font-size: 11.5px; line-height: 1.7; color: #5B8799; text-align: center; }
+.sb-submit { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 54px; padding: 0 20px 0 10px; border: 0; border-radius: 9999px; background: #DC5A3A; color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 12px 24px -10px rgba(220,90,58,.75); transition: background-color .2s ease, transform .15s ease, opacity .2s ease; touch-action: manipulation; }
+.sb-submit:active:not(:disabled) { transform: scale(.985); }
+.sb-submit:disabled { cursor: default; }
+.sb-submit.is-sending { opacity: .85; }
+.sb-submit.is-sent { background: #1D5B73; box-shadow: none; }
+.sb-boat { width: 34px; height: 34px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none; }
+.sb-boat svg { width: 22px; height: 12.3px; overflow: visible; }
+.sb-submit.is-sending .sb-boat svg { animation: sbBob 1.4s ease-in-out infinite; }
+@keyframes sbBob { 0%,100% { transform: translateY(1px) rotate(-3deg); } 50% { transform: translateY(-1.5px) rotate(3deg); } }
+.sb-sub { margin: -12px 0 0; font-size: 11.5px; color: #5B8799; text-align: center; }
+.sb-fail { padding: 14px; border-radius: 18px; background: rgba(248,205,186,.28); border: 1px solid rgba(220,90,58,.25); display: flex; flex-direction: column; gap: 12px; }
+.sb-fail > p { margin: 0; font-size: 13.5px; line-height: 1.65; color: #1D5B73; font-weight: 600; text-align: center; }
+.sb-fail-btns { display: flex; gap: 8px; }
+.sb-btn { flex: 1; min-height: 44px; border-radius: 9999px; border: 1px solid rgba(29,91,115,.25); background: #fff; color: #1D5B73; font-size: 13px; font-weight: 600; }
+.sb-btn-main { background: #DC5A3A; border-color: #DC5A3A; color: #fff; }
+.sb-sent { text-align: center; padding: 6px 0 2px; }
+.sb-sent.enter { animation: sbIn .6s var(--ease) both; }
+@keyframes sbIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.sb-sent-t { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.45; letter-spacing: -.03em; color: #1D5B73; }
+.sb-sent-s { margin: 10px 0 0; font-size: 13px; color: #42768B; }
+.sb-sent-l { margin: 6px 0 0; font: italic 400 22px/1.2 'Newsreader', Georgia, serif; color: #C24A28; }
+@media (prefers-reduced-motion: reduce) { .keep-ic.heart-pop, .sb-sent.enter, .sb-submit.is-sending .sb-boat svg { animation: none; } }
+</style>
 </head>
 <body class="antialiased overflow-hidden sm:flex sm:items-center sm:justify-center sm:min-h-[100dvh]">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -570,8 +770,9 @@ header .mt-2\.5 { margin-top: 8px; }
             <span>14</span>
           </div>
         </div>
-        <div class="mt-2.5 mx-4 h-1 rounded-full bg-skySoft" role="progressbar" aria-label="읽은 정도" aria-valuemin="1" aria-valuemax="14" id="progressWrap" aria-valuenow="1">
-          <div id="progressBar" class="h-full rounded-full bg-accent transition-all duration-300 ease-out" style="width: 7.14%"></div>
+        <div class="no-tr" role="progressbar" aria-label="읽은 정도" aria-valuemin="1" aria-valuemax="14" id="progressWrap" aria-valuenow="1">
+          <div id="progressBar"></div>
+          <div id="progressBoat" aria-hidden="true"><svg viewBox="0 0 200 112"><use href="#flowBoat"/></svg></div>
         </div>
       </div>
     </header>
@@ -610,11 +811,12 @@ header .mt-2\.5 { margin-top: 8px; }
                 </g>
               </svg>
             </div>
-            <div class="cv-top cv-i relative flex items-center justify-between" style="--d:.05s">
-              <span class="font-display text-[11px] font-bold tracking-[0.14em] text-accent uppercase px-3 py-1.5 rounded-full bg-white shadow-sm">
-                Issue 000
-              </span>
-              <span class="font-editorial italic text-sm text-ink/70">Editorial Note</span>
+            <div class="cv-top cv-i relative" style="--d:.05s">
+              <span class="cv-issue font-display">Issue 000</span>
+              <button type="button" id="edBtn" class="cv-note" aria-haspopup="dialog" aria-label="Editorial Note 열기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                <span class="font-editorial">Editorial Note</span>
+              </button>
             </div>
             <div class="cv-copy relative">
               <h1 class="cv-i cv-title font-display font-bold tracking-[-0.03em] text-ink" style="--d:.18s">
@@ -659,28 +861,39 @@ header .mt-2\.5 { margin-top: 8px; }
         </section>
         <!-- [3] 다음 모임이 기다려진다면? -->
         <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="3 / 14">
-          <div class="reveal mb-8">
+          <div class="reveal mb-6">
             <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">03 · Imagination</span>
             <h2 class="text-[26px] font-bold leading-[1.32] tracking-[-0.02em] text-ink mt-2">
               다음 모임이<br />기다려진다면?
             </h2>
           </div>
           <div class="space-y-3">
-            <div class="seq flex justify-start" style="--t:.2s">
-              <div class="max-w-[82%] px-4 py-3.5 rounded-2xl rounded-tl-md bg-surface border border-borderLine text-[14px] text-ink">
-                “이런 걸 한번 해 볼까요?”
+            <div class="msg flex justify-start" style="--t:.3s">
+              <div class="max-w-[82%] px-4 py-3.5 rounded-2xl rounded-tl-md bg-surface border border-borderLine text-[15px] leading-[1.55] text-ink">
+                이런 걸 한번 해볼까요?
               </div>
             </div>
-            <div class="seq flex justify-end" style="--t:.7s">
-              <div class="max-w-[82%] px-4 py-3.5 rounded-2xl rounded-tr-md bg-ink text-white text-[14px] font-medium">
-                “저도 같이 해 볼래요!!”
+            <div class="msg flex justify-end" style="--t:.85s">
+              <div class="max-w-[82%] px-4 py-3.5 rounded-2xl rounded-tr-md bg-ink text-white text-[15px] leading-[1.55] font-medium">
+                좋은데요?<br />저도 같이 해볼래요!
+              </div>
+            </div>
+            <div class="msg flex justify-end" style="--t:1.4s">
+              <div class="max-w-[82%] px-4 py-3.5 rounded-2xl rounded-tr-md bg-surface border border-borderLine text-[15px] leading-[1.55] text-ink">
+                저는 이번 달은 참여가<br />좀 어려울 것 같아요.
+              </div>
+            </div>
+            <div class="msg flex justify-start" style="--t:1.95s">
+              <div class="max-w-[82%] px-4 py-3.5 rounded-2xl rounded-tl-md bg-accentSoft text-accentDark text-[15px] leading-[1.55] font-medium">
+                괜찮아요.<br />다음에 함께해요. :)
               </div>
             </div>
           </div>
-          <div class="seq mt-10 pt-6 border-t border-borderLine" style="--t:1.3s">
-            <p class="text-[16px] leading-[1.65] text-inkMuted">
-              서로의 작은 생각에<br />
-              <span class="text-ink font-semibold">마음을 보태는 팀</span>을 꿈꾼다.
+          <div class="msg mt-8 pt-6 border-t border-borderLine" style="--t:3.3s">
+            <p class="text-[17px] leading-[1.75] text-inkMuted">
+              하고 싶은 마음도,<br />
+              잠시 쉬어야 하는 마음도<br />
+              <span class="hl3 text-ink font-semibold" style="--t:3.3s">편하게 나눌 수 있는 팀.</span>
             </p>
           </div>
         </section>
@@ -728,8 +941,11 @@ header .mt-2\.5 { margin-top: 8px; }
           <div class="story"><div class="eyebrow sq" style="--t:0s">06 · Stewardship</div>
           <h2 class="sq" style="--t:.1s">청지기 정신</h2>
 <p class="sq" style="--t:.5s">하나님이 맡겨 주신 시간과 재능으로<br>서로를 섬기는 것.</p>
-<blockquote class="sq" style="--t:1.3s">“더 잘하고 싶은 내 마음 때문에<br>누군가 무리하고 있지는 않을까?”</blockquote>
-<p class="take sq" style="--t:2.6s">나부터 돌아보자.</p></div>
+<p class="and6 sq" style="--t:1.55s">그리고,</p>
+<p class="sq" style="--t:2.3s">함께하는 동역자의 시간과 재능도<br>소중히 여기는 것.</p>
+<blockquote class="sq" style="--t:3.6s">“더 잘하고 싶은 내 마음 때문에<br>누군가 무리하고 있지는 않을까?”</blockquote>
+<p class="take sq" style="--t:4.8s">나부터 돌아보자.</p>
+<p class="src6 sq" style="--t:5.8s">베드로전서 4:10</p></div>
         </section>
         <!-- [7] 포스터 한장 부탁드려요. -->
         <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="7 / 14">
@@ -894,76 +1110,73 @@ header .mt-2\.5 { margin-top: 8px; }
 <footer class="lp" style="--t:3.8s">그렇게, 우리의 작은 섬김이<br>누군가의 이야기로 이어지기를.<i>Let it flow.</i></footer></article>
 </div></div>
         </section>
-        <!-- [12] FLOW DAY -->
+        <!-- [12] OUR RHYTHM -->
         <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="12 / 14">
-          <div class="reveal mb-6">
-            <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">12 · Rhythm</span>
-            <h2 class="font-display text-[32px] font-bold tracking-[-0.02em] text-ink mt-2">
-              FLOW DAY
+          <div class="reveal mb-5">
+            <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">12 · Our Rhythm</span>
+            <h2 class="text-[24px] font-bold leading-[1.32] tracking-[-0.02em] text-ink mt-2">
+              함께하는 시간에도<br />쉼표가 필요하니까.
             </h2>
-            <p class="text-[14px] text-inkMuted mt-2 leading-[1.65]">
-              한 달에 한 번, 직접 만나<br />예배하고 이야기를 나눕니다.
-            </p>
           </div>
-          <!-- 12개월 리듬 시각화 -->
-          <div class="reveal d-1 mb-3 p-4 rounded-3xl bg-surface shadow-card border border-borderLine/60">
-            <div class="grid grid-cols-12 gap-1" aria-label="1년 12번의 FLOW DAY, 그중 두 번은 사역 없는 날">
+          <div class="reveal d-1 rh-tabs" role="tablist" aria-label="두 가지 모임">
+            <button type="button" role="tab" id="rhTab-flow" data-rh="flow" class="rh-tab seen" aria-selected="true" aria-controls="rhPanel-flow">FLOW DAY</button>
+            <button type="button" role="tab" id="rhTab-rest" data-rh="rest" class="rh-tab" aria-selected="false" tabindex="-1" aria-controls="rhPanel-rest">사역 없는 날<i class="rh-new" aria-hidden="true"></i></button>
+          </div>
+          <div class="reveal d-2 rh-card" id="rhCard" data-mode="flow">
+            <div class="grid grid-cols-12 gap-1 rh-dots" role="img" aria-label="1년 12번의 FLOW DAY, 그중 두 번은 사역 없는 날">
               <script>
                 document.write(Array.from({length: 12}, (_, i) => {
                   const rest = i === 5 || i === 11;
-                  return `<div class="flex flex-col items-center gap-1" style="--i:${i}">
-                    <span class="w-full aspect-square rounded-full ${rest ? 'bg-accent rest-dot' : 'bg-accentSoft border border-accent/15'}"></span>
-                    <span class="font-display text-[9px] tabular-nums ${rest ? 'text-accent font-semibold' : 'text-inkSubtle'}">${i + 1}</span>
-                  </div>`;
+                  return `<div style="--i:${i}"><span class="rh-dot${rest ? ' is-rest' : ''}"></span><span class="mo">${i + 1}</span></div>`;
                 }).join(''));
               </script>
             </div>
-            <div class="mt-3 flex items-center gap-3 text-[10px] text-inkSubtle">
-              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-accentSoft border border-accent/15"></span>FLOW DAY</span>
-              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-accent"></span>사역 없는 날</span>
+            <div class="rh-stage">
+              <div class="rh-panel on" id="rhPanel-flow" role="tabpanel" aria-labelledby="rhTab-flow">
+                <h3 class="rh-h en rh-i" style="--t:.05s">FLOW DAY</h3>
+                <p class="rh-p rh-i" style="--t:.4s">한 달에 한 번,<br />얼굴을 마주하고 예배합니다.</p>
+                <p class="rh-p rh-i" style="--t:.85s">요즘 어떻게 지내는지,<br />무엇을 위해 기도하면 좋을지.</p>
+                <p class="rh-p rh-i" style="--t:1.3s">그리고 함께할 이야기를 나눕니다.</p>
+                <button type="button" class="rh-more rh-i" style="--t:1.8s" data-rh-go="rest">사역 없는 날도 있어요 &nbsp;→</button>
+              </div>
+              <div class="rh-panel" id="rhPanel-rest" role="tabpanel" aria-labelledby="rhTab-rest" inert>
+                <svg class="rh-comma" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="#EE8060"/><path d="M13 11 C13.2 16 11 19 7 21" stroke="#EE8060" stroke-width="3" stroke-linecap="round"/></svg>
+                <h3 class="rh-h rh-i" style="--t:.05s">사역 없는 날</h3>
+                <p class="rh-p rh-i" style="--t:.4s">상반기에 한 번, 하반기에 한 번.</p>
+                <p class="rh-p rh-i" style="--t:.8s">회의도, 기획도, 과제도 없이.</p>
+                <p class="rh-trio"><span class="rh-i" style="--t:1.3s">함께 예배하고</span><span class="rh-i" style="--t:1.65s">밥 먹고</span><span class="rh-i" style="--t:2s">걷습니다.</span></p>
+                <p class="rh-fin rh-i" style="--t:2.9s">그것만으로 충분한 날.</p>
+              </div>
             </div>
           </div>
-          <div class="reveal d-2 rest-card p-6 rounded-3xl bg-surface shadow-card border border-borderLine/60">
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-accent bg-accentSoft px-2.5 py-1 rounded-full mb-4">
-              사역 없는 날 ♡
-            </span>
-            <p class="text-[15px] font-semibold text-ink">
-              상반기 한 번, 하반기 한 번.
-            </p>
-            <p class="text-[14px] text-inkMuted mt-2 leading-[1.65]">
-              그달 모임엔 회의도 과제도 없이<br />
-              <span class="text-ink font-medium">함께 예배하고 밥 먹고 걸어요.</span>
-            </p>
-          </div>
         </section>
-        <!-- [13] 아직 완성되지 않은 이야기 (투표) -->
+        <!-- [13] 아직 완성되지 않은 이야기 -->
         <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="13 / 14">
           <div class="reveal mb-5">
             <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">13 · Unfinished</span>
             <h2 class="text-[24px] font-bold leading-[1.3] tracking-[-0.02em] text-ink mt-2">
-              아직 완성되지 않은 이야기
+              아직 완성되지<br />않은 이야기
             </h2>
-            <p class="text-[13px] text-inkMuted mt-2.5 leading-[1.65]">
-              FLOW는 제가 제안한 이름입니다.<br />
-              지금의 홍보팀을 유지해도, 새 이름을 지어도 좋습니다.<br />
-              <span class="text-ink font-semibold">팀 이름은 함께 정해요.</span>
+            <p class="text-[14px] text-inkMuted mt-3 leading-[1.7]">
+              여기까지는 제가 그려 본 그림입니다.<br />
+              <span class="block mt-2">FLOW라는 이름도,<br />우리가 함께할 방식도.</span>
+              <span class="block mt-2 text-ink font-semibold">여러분의 생각을 만나면<br />얼마든지 달라질 수 있어요.</span>
             </p>
           </div>
-          <div class="reveal d-1 p-4 rounded-3xl bg-surface shadow-card border border-borderLine/60 space-y-2" role="radiogroup" aria-label="팀 이름에 대한 내 생각">
-            <div class="flex items-center justify-between px-1 pb-1">
-              <span class="text-[12px] font-semibold text-ink">내 생각 가볍게 고르기</span>
-              <span class="text-[10px] font-display text-inkSubtle uppercase tracking-wider">Quick Vote</span>
+          <div class="reveal d-1 p-4 rounded-3xl bg-surface shadow-card border border-borderLine/60 space-y-2" role="radiogroup" aria-label="여러분의 생각은 어떠세요?">
+            <div class="px-1 pb-1">
+              <span class="text-[14px] font-semibold text-ink">여러분의 생각은 어떠세요?</span>
             </div>
             <button type="button" role="radio" aria-checked="false" onclick="castVote('flow')" id="vote-flow" class="vote-btn w-full text-left px-4 py-3.5 rounded-2xl bg-skySoft/50 border border-transparent hover:border-accent/40 transition flex items-center justify-between active:scale-[0.99]">
-              <span class="text-[13px] font-medium text-ink">FLOW 좋아요</span>
+              <span class="text-[14px] font-medium text-ink">FLOW 좋아요.</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check vote-check w-4 h-4 text-accent hidden"><path d="M20 6 9 17l-5-5"></path></svg>
             </button>
             <button type="button" role="radio" aria-checked="false" onclick="castVote('keep')" id="vote-keep" class="vote-btn w-full text-left px-4 py-3.5 rounded-2xl bg-skySoft/50 border border-transparent hover:border-accent/40 transition flex items-center justify-between active:scale-[0.99]">
-              <span class="text-[13px] font-medium text-ink">기존 홍보팀 유지</span>
+              <span class="text-[14px] font-medium text-ink">지금의 홍보팀이 좋아요.</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check vote-check w-4 h-4 text-accent hidden"><path d="M20 6 9 17l-5-5"></path></svg>
             </button>
             <button type="button" role="radio" aria-checked="false" onclick="castVote('new')" id="vote-new" class="vote-btn w-full text-left px-4 py-3.5 rounded-2xl bg-skySoft/50 border border-transparent hover:border-accent/40 transition flex items-center justify-between active:scale-[0.99]">
-              <span class="text-[13px] font-medium text-ink">다른 이름 제안</span>
+              <span class="text-[14px] font-medium text-ink">다른 이름을 제안하고 싶어요.</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check vote-check w-4 h-4 text-accent hidden"><path d="M20 6 9 17l-5-5"></path></svg>
             </button>
             <!-- '다른 이름 제안' 선택 시 이름 입력칸 -->
@@ -974,64 +1187,83 @@ header .mt-2\.5 { margin-top: 8px; }
                   class="w-full px-4 py-3 rounded-xl bg-skySoft/70 border border-transparent text-[13px] text-ink placeholder:text-inkSubtle focus:outline-none focus:border-accent transition" />
               </div>
             </div>
-            <p id="voteResultMsg" class="hidden pt-2 text-[11px] text-center text-accent font-medium">
-              선택이 저장됐어요. 마지막 페이지에서 카톡에 바로 복사할 수 있어요.
-            </p>
+            <button type="button" role="radio" aria-checked="false" onclick="castVote('undecided')" id="vote-undecided" class="vote-btn w-full text-left px-4 py-3.5 rounded-2xl bg-skySoft/50 border border-transparent hover:border-accent/40 transition flex items-center justify-between active:scale-[0.99]">
+              <span class="text-[14px] font-medium text-ink">조금 더 생각해 보고 싶어요.</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" class="lucide lucide-check vote-check w-4 h-4 text-accent hidden"><path d="M20 6 9 17l-5-5"></path></svg>
+            </button>
+            <p id="voteResultMsg" class="hidden pt-2 text-[12px] text-center text-accent font-medium"></p>
           </div>
         </section>
-        <!-- [14] 마지막 페이지는 여러분의 몫입니다 -->
-        <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="14 / 14">
+        <!-- [14] TO BE CONTINUED -->
+        <section id="outroSlide" class="slide s14 w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-start" aria-roledescription="slide" aria-label="14 / 14">
           <div class="reveal mb-5">
-            <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">14 · Outro</span>
+            <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">14 · To Be Continued</span>
             <h2 class="text-[24px] font-bold leading-[1.32] tracking-[-0.02em] text-ink mt-2">
               마지막 페이지는<br />여러분의 몫입니다.
             </h2>
-            <p class="text-[13px] text-inkMuted mt-2.5 leading-[1.65]">
-              우리는 어떤 팀으로 기억되면 좋을까요?<br />
-              먼저 궁금한 점을 나눠 주세요. 질의응답 후 카톡에서 만나요!<br />
-              그리고 처음의 그 질문, “잘 지내고 계세요?”에도 한 줄 답해 주세요.
+            <p class="text-[14px] text-inkMuted mt-3 leading-[1.7]">
+              우리는 어떤 팀으로<br />기억되면 좋을까요?
+            </p>
+            <p class="text-[13px] text-inkMuted mt-2 leading-[1.7]">
+              궁금한 점이나 떠오르는 생각을<br />편하게 나눠 주세요.
             </p>
           </div>
-          <div class="reveal d-1 p-4 rounded-3xl bg-surface shadow-card border border-borderLine/60 space-y-3">
-            <div class="flex items-center justify-between">
-              <label for="replyInput" class="block text-[12px] font-semibold text-ink">한 줄 생각이나 질문 남기기</label>
-              <span id="charCount" class="font-display text-[10px] tabular-nums text-inkSubtle">0 / 200</span>
-            </div>
-            <textarea
-              id="replyInput"
-              rows="3"
-              maxlength="200"
-              placeholder="예) FLOW DAY 사역 없는 날이 기대돼요!"
-              class="w-full p-3.5 rounded-xl bg-skySoft/70 border border-transparent text-[13px] text-ink placeholder:text-inkSubtle focus:outline-none focus:border-accent resize-none transition"
-            ></textarea>
-            <!-- 보낼 메시지 미리보기 -->
-            <div class="rounded-xl bg-[#FEE500]/20 border border-[#FEE500]/60 p-3">
-              <div class="flex items-center gap-1.5 mb-1.5 text-[10px] font-semibold text-ink/60">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-circle" class="lucide lucide-message-circle w-3 h-3"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
-                <span>보낼 메시지 미리보기</span>
+          <div class="reveal d-1 sb-card" id="submitCard">
+            <!-- A. 마음에 담은 이야기 -->
+            <section class="sb-sec" aria-labelledby="sbH1">
+              <h3 class="sb-h" id="sbH1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg><span>마음에 담은 이야기</span></h3>
+              <ul id="sbHeartList" class="sb-hearts"></ul>
+              <p id="sbHeartEmpty" class="sb-muted">읽다가 마음에 남은 페이지는 아래 하트로 담아 둘 수 있어요.</p>
+            </section>
+            <!-- B. 팀 이름에 대한 생각 -->
+            <section class="sb-sec" aria-labelledby="sbH2">
+              <div class="sb-row"><h3 class="sb-h" id="sbH2"><span>팀 이름에 대한 생각</span></h3><button type="button" id="sbVoteBtn" class="sb-link">변경하기</button></div>
+              <div id="sbVoteView">
+                <p id="sbVoteText" class="sb-vote"></p>
+                <p id="sbVoteName" class="sb-vote-name" hidden></p>
               </div>
-              <pre id="previewText" class="whitespace-pre-wrap break-words font-sans text-[12px] text-ink leading-[1.6]"></pre>
+              <div id="sbVoteEdit" class="sb-chips" role="radiogroup" aria-label="팀 이름에 대한 생각" hidden>
+                <button type="button" role="radio" aria-checked="false" data-v="flow" class="sb-chip">FLOW 좋아요.</button>
+                <button type="button" role="radio" aria-checked="false" data-v="keep" class="sb-chip">지금의 홍보팀이 좋아요.</button>
+                <button type="button" role="radio" aria-checked="false" data-v="new" class="sb-chip">다른 이름을 제안하고 싶어요.</button>
+                <label for="sbNewName" class="sr-only">제안하고 싶은 팀 이름</label>
+                <input id="sbNewName" type="text" maxlength="30" autocomplete="off" placeholder="제안하고 싶은 이름을 적어 주세요" class="sb-input" hidden />
+                <button type="button" role="radio" aria-checked="false" data-v="undecided" class="sb-chip">조금 더 생각해 보고 싶어요.</button>
+              </div>
+            </section>
+            <!-- C. 하고 싶은 이야기 -->
+            <section class="sb-sec">
+              <div class="sb-row"><label for="replyInput" class="sb-h"><span>하고 싶은 이야기</span></label><span id="charCount" class="sb-count">0 / 500</span></div>
+              <textarea id="replyInput" rows="5" maxlength="500" placeholder="기대되는 일도, 걱정되는 일도,&#10;작은 아이디어도 좋아요." class="sb-input sb-area"></textarea>
+            </section>
+            <!-- D. 이름 -->
+            <section class="sb-sec">
+              <label for="nameInput" class="sb-h"><span>이름 (선택)</span></label>
+              <input id="nameInput" type="text" maxlength="30" autocomplete="off" autocapitalize="off" enterkeyhint="done" placeholder="이름을 남기지 않으셔도 괜찮아요." class="sb-input" />
+            </section>
+            <!-- E. 안내 / F. 제출 -->
+            <p class="sb-notice">남겨주신 이야기는 홍보팀 운영을 위한<br />의견 수렴에만 사용합니다.<br />팀장만 확인할 수 있으며, 이름은 선택사항입니다.</p>
+            <p class="sb-notice" id="sbPrivacyExtra" hidden></p>
+            <button type="button" id="submitBtn" class="sb-submit" onclick="submitOpinion()">
+              <span class="sb-boat" aria-hidden="true"><svg viewBox="0 0 200 112"><use href="#flowBoat"/></svg></span>
+              <span id="submitLabel">종이배 띄우기</span>
+            </button>
+            <p class="sb-sub" id="sbSubHint">누르면 팀장에게 의견이 전달됩니다.</p>
+            <div id="sbFail" class="sb-fail" role="alert" hidden>
+              <p>아직 마음을 전달하지 못했어요.<br />잠시 후 다시 시도해 주세요.</p>
+              <div class="sb-fail-btns">
+                <button type="button" class="sb-btn sb-btn-main" onclick="submitOpinion()">다시 시도하기</button>
+                <button type="button" class="sb-btn" onclick="copyForKakao()">답변 복사하기</button>
+              </div>
+              <div id="manualCopyBox" class="hidden">
+                <label for="manualCopy" class="sb-muted">자동 복사가 안 됐어요. 아래 글을 길게 눌러 복사해 주세요.</label>
+                <textarea id="manualCopy" readonly rows="4" class="sb-input sb-area"></textarea>
+              </div>
             </div>
-            <div class="flex gap-2">
-              <button
-                type="button"
-                id="copyBtn"
-                onclick="copyForKakao()"
-                class="flex-1 py-4 rounded-full bg-accent text-white text-[13px] font-semibold flex items-center justify-center gap-2 shadow-[0_12px_24px_-10px_rgba(220,90,58,0.75)] hover:bg-accentDark transition active:scale-[0.99]"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="copy" class="lucide lucide-copy cp-ic w-4 h-4 stroke-[1.75]"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
-                <svg class="cp-check w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg>
-                <span>카톡 답변 복사하기</span>
-              </button>
-              <button
-                type="button"
-                id="shareBtn"
-                onclick="shareReply()"
-                class="hidden px-4 rounded-full bg-skySoft border border-transparent text-inkMuted hover:text-ink hover:border-accent/40 transition active:scale-[0.97]"
-                aria-label="다른 앱으로 공유하기"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="share-2" class="lucide lucide-share-2 w-4 h-4 stroke-[1.75]"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line></svg>
-              </button>
+            <div id="sbSent" class="sb-sent" role="status" hidden>
+              <p class="sb-sent-t">여러분의 마음이<br />잘 도착했어요.</p>
+              <p class="sb-sent-s">함께해 주셔서 감사합니다.</p>
+              <p class="sb-sent-l">Let it flow.</p>
             </div>
           </div>
           <div class="reveal d-2 mt-5 flex items-center justify-center gap-4">
@@ -1043,30 +1275,61 @@ header .mt-2\.5 { margin-top: 8px; }
               내 선택 지우기
             </button>
           </div>
+          <div class="end-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+          <!-- 에디토리얼 엔딩 -->
+          <div class="ending" id="ending">
+            <svg class="end-wave" viewBox="0 0 320 34" preserveAspectRatio="none" fill="none" stroke-linecap="round" aria-hidden="true">
+              <path d="M-10 18 q42 -12 84 0 t84 0 t84 0 t84 0" stroke="#9DC7DA" stroke-width="1.3" opacity=".8"/>
+              <path d="M-10 27 q42 -9 84 0 t84 0 t84 0 t84 0" stroke="#C4E0EC" stroke-width="1.1" opacity=".7"/>
+            </svg>
+            <div class="end-boat end-i" style="--t:.1s" aria-hidden="true"><svg viewBox="0 0 200 112"><use href="#flowBoat"/></svg></div>
+            <p class="end-thanks end-i" style="--t:.5s">함께해 주셔서 감사합니다.</p>
+            <p class="end-p end-i" style="--t:1s">우리가 얼마나 많은 일을 해낼지는<br />아직 모르겠습니다.</p>
+            <p class="end-p end-i" style="--t:1.5s">다만, 이 시간을 통해<br />서로가 조금 더 하나님을 사랑하고<br />서로를 사랑하게 되기를 소망합니다.</p>
+            <p class="end-slogan end-i" style="--t:2.4s">Let it flow.</p>
+            <p class="end-credit end-i" style="--t:3s">THE FLOW PROJECT<br />ISSUE 000 · 2027</p>
+          </div>
         </section>
       </div>
     </main>
     <!-- 하단 내비게이션 -->
     <footer class="pointer-events-none absolute bottom-0 inset-x-0 z-30 px-4 pt-3 bg-gradient-to-t from-canvas via-canvas/90 to-transparent" style="padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));">
       <div class="pointer-events-auto flex items-center justify-between gap-2 p-1.5 rounded-full bg-surface/95 backdrop-blur-md border border-borderLine/70 shadow-[0_14px_34px_-12px_rgba(29,91,115,0.35)]">
-        <button type="button" id="prevBtn" onclick="prevSlide()" class="flex items-center gap-1 px-4 py-2.5 rounded-full text-[12px] font-semibold text-inkMuted hover:text-ink hover:bg-skySoft disabled:opacity-30 disabled:pointer-events-none transition active:scale-95">
+        <button type="button" id="prevBtn" onclick="prevSlide()" class="nav-btn flex items-center gap-1 px-4 py-2.5 rounded-full text-[12px] font-semibold text-inkMuted hover:text-ink hover:bg-skySoft disabled:opacity-30 disabled:pointer-events-none transition active:scale-95">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-left" class="lucide lucide-chevron-left w-4 h-4 stroke-[1.75]"><path d="m15 18-6-6 6-6"></path></svg>
           <span>이전</span>
         </button>
         <div class="relative">
-          <button type="button" id="likeBtn" onclick="addLike()" class="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[12px] font-semibold text-inkMuted hover:text-accent hover:bg-accentSoft/60 transition active:scale-95" aria-label="이 페이지 공감하기">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart" id="likeIcon" class="lucide lucide-heart w-4 h-4 stroke-[1.75] transition-colors"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
-            <span class="like-lb">공감</span><span id="likeCount" class="font-display tabular-nums"></span>
+          <button type="button" id="likeBtn" onclick="toggleHeart()" class="keep-btn" aria-pressed="false" aria-label="이 페이지를 마음에 담기">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="likeIcon" class="keep-ic" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+            <span id="likeLabel">마음에 담기</span>
           </button>
         </div>
-        <button type="button" id="nextBtn" onclick="nextSlide()" class="flex items-center gap-1 px-5 py-2.5 rounded-full text-[12px] font-semibold bg-accent text-white hover:bg-accentDark disabled:opacity-30 disabled:pointer-events-none transition active:scale-95">
+        <button type="button" id="nextBtn" onclick="nextSlide()" class="nav-btn nav-next flex items-center gap-1 px-5 py-2.5 rounded-full text-[12px] font-semibold bg-accent text-white hover:bg-accentDark disabled:opacity-30 disabled:pointer-events-none transition active:scale-95">
           <span id="nextLabel">다음</span>
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" class="lucide lucide-chevron-right w-4 h-4 stroke-[1.75]"><path d="m9 18 6-6-6-6"></path></svg>
         </button>
       </div>
     </footer>
+    <!-- EDITOR'S NOTE 바텀시트 -->
+    <div id="edWrap" class="ed-wrap" aria-hidden="true">
+      <div class="ed-back" id="edBack"></div>
+      <div class="ed-sheet" id="edSheet" role="dialog" aria-modal="true" aria-labelledby="edTitle">
+        <div class="ed-grip" aria-hidden="true"></div>
+        <button type="button" class="ed-close" id="edClose" aria-label="에디터스 노트 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        <div class="ed-body" id="edBody">
+          <div class="ed-eyebrow" id="edTitle">EDITOR'S NOTE</div>
+          <p class="ed-lead">사실, 이 이야기를 준비하면서<br>가장 많이 고민했던 건<br>무엇을 할 것인가보다<br>어떻게 함께할 것인가였습니다.</p>
+          <p>잘하고 싶은 마음이 앞서<br>혹시 여러분을 힘들게 하지는 않을까.</p>
+          <p>그래서 저도 여러분과 함께<br>천천히 배워 가려고 합니다.</p>
+          <p>부족한 저와 함께해 주셔서 감사합니다.</p>
+          <p class="ed-sign">허광용 드림.</p>
+        </div>
+        <div class="ed-foot" aria-hidden="true"><svg viewBox="0 0 200 112"><use href="#flowBoat"/></svg></div>
+      </div>
+    </div>
     <!-- 토스트 -->
-    <div id="toast" role="status" aria-live="polite" class="toast pointer-events-none absolute left-1/2 bottom-24 z-40 px-4 py-2.5 rounded-xl bg-ink text-white text-[12px] font-medium shadow-lg whitespace-nowrap"></div>
+    <div id="toast" role="status" aria-live="polite" class="toast pointer-events-none absolute left-1/2 z-40 px-4 py-2.5 rounded-xl bg-ink text-white text-[12px] font-medium shadow-lg whitespace-nowrap"></div>
     <!-- 목차 드로어 -->
     <div id="tocOverlay" class="absolute inset-0 z-50 bg-ink/30 backdrop-blur-[2px] hidden opacity-0 transition-opacity duration-200" onclick="closeToc()">
       <div id="tocDrawer" role="dialog" aria-modal="true" aria-label="목차" class="absolute top-0 left-0 h-full w-72 max-w-[82vw] bg-surface border-r border-borderLine shadow-2xl p-5 flex flex-col transform -translate-x-full transition-transform duration-200" onclick="event.stopPropagation()">
@@ -1098,9 +1361,9 @@ header .mt-2\.5 { margin-top: 8px; }
       '우리에게서 멈추지 않도록.',
       'FLOW 3 WAYS',
       '1년 뒤에 듣고 싶은 말',
-      'FLOW DAY',
+      '함께하는 시간에도 쉼표가 필요하니까',
       '아직 완성되지 않은 이야기',
-      '마지막 페이지는 여러분의 몫'
+      '마지막 페이지는 여러분의 몫입니다'
     ];
     // ---------- 안전한 저장소 (사생활 보호 모드 등에서 오류 방지) ----------
     const store = {
@@ -1115,7 +1378,20 @@ header .mt-2\.5 { margin-top: 8px; }
         try { localStorage.removeItem(key); } catch (e) {}
       }
     };
-    const likeCounts = store.get('flow_likes', {});
+    // 운영자 설정: 개인정보 처리·보관기간 안내 문구를 여기에 입력하면 제출 버튼 위에 함께 표시됩니다. (확정 전에는 비워 두세요)
+    const FLOW_CONFIG = { privacyExtra: '' };
+    const SUBMIT_URL = '/api/submit';
+    const MAGAZINE_VERSION = 'ISSUE 000 · 2027';
+    // 마음에 담기: 페이지 인덱스(0~13)의 집합. 예전 '공감' 데이터(flow_likes)는 지우지 않고, 처음 한 번만 변환합니다.
+    const likeCounts = store.get('flow_likes', {});          // (구) 공감 횟수 — 호환을 위해 읽기만 함
+    const hearts = new Set();
+    (function loadHearts() {
+      const saved = store.get('flow_hearts', null);
+      const ok = (n) => Number.isInteger(n) && n >= 0 && n < 14;
+      if (Array.isArray(saved)) { saved.filter(ok).forEach(n => hearts.add(n)); return; }
+      Object.keys(likeCounts || {}).forEach(k => { if (Number(likeCounts[k]) >= 1 && ok(Number(k))) hearts.add(Number(k)); });
+      if (hearts.size) store.set('flow_hearts', [...hearts].sort((a, b) => a - b));
+    })();
     let selectedVote = store.get('flow_vote', null);
     let newName = store.get('flow_new_name', '');
     let replyDraft = store.get('flow_reply', '');
@@ -1130,9 +1406,12 @@ header .mt-2\.5 { margin-top: 8px; }
     const nextBtn = document.getElementById('nextBtn');
     const nextLabel = document.getElementById('nextLabel');
     const likeIcon = document.getElementById('likeIcon');
-    const likeCount = document.getElementById('likeCount');
+    const likeBtn = document.getElementById('likeBtn');
+    const likeLabel = document.getElementById('likeLabel');
+    const nameInput = document.getElementById('nameInput');
     const replyInput = document.getElementById('replyInput');
     const newNameInput = document.getElementById('newNameInput');
+    const sbNewName = document.getElementById('sbNewName');
     function init() {
       /* Lucide SVGs embedded for mobile readers. */
       document.getElementById('cvHint').addEventListener('click', flyFromCover);
@@ -1147,9 +1426,15 @@ header .mt-2\.5 { margin-top: 8px; }
       }
       replyInput.value = replyDraft;
       newNameInput.value = newName;
+      sbNewName.value = newName;
       replyInput.addEventListener('input', () => { store.set('flow_reply', replyInput.value); updatePreview(); });
-      newNameInput.addEventListener('input', () => { newName = newNameInput.value; store.set('flow_new_name', newName); updatePreview(); });
-      if (navigator.share) document.getElementById('shareBtn').classList.remove('hidden');
+      newNameInput.addEventListener('input', () => { setNewName(newNameInput.value); });
+      sbNewName.addEventListener('input', () => { setNewName(sbNewName.value); });
+      if (FLOW_CONFIG.privacyExtra) { const x = document.getElementById('sbPrivacyExtra'); x.textContent = FLOW_CONFIG.privacyExtra; x.hidden = false; }
+      document.getElementById('sbVoteBtn').addEventListener('click', toggleVoteEdit);
+      document.querySelectorAll('#sbVoteEdit [data-v]').forEach(b => b.addEventListener('click', () => castVote(b.dataset.v)));
+      document.getElementById('sbHeartList').addEventListener('click', onHeartListClick);
+      renderSubmit();
       updateUI(true);
       restoreVoteUI();
       updatePreview();
@@ -1165,7 +1450,7 @@ header .mt-2\.5 { margin-top: 8px; }
             <button type="button" data-toc="${idx}" onclick="goToSlide(${idx}); closeToc();" class="toc-item w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-3 hover:bg-skySoft transition">
               <span class="font-display text-[11px] font-semibold text-accent tabular-nums">${num}</span>
               <span class="toc-title text-ink truncate flex-1">${title}</span>
-              <span class="toc-heart hidden items-center gap-0.5 text-[10px] text-accent font-display tabular-nums"></span>
+              <span class="toc-heart" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span class="sr-only">마음에 담은 페이지</span></span>
             </button>
           </li>`;
       }).join('');
@@ -1177,20 +1462,19 @@ header .mt-2\.5 { margin-top: 8px; }
         btn.classList.toggle('bg-accentSoft', isCurrent);
         btn.setAttribute('aria-current', isCurrent ? 'page' : 'false');
         btn.querySelector('.toc-title').classList.toggle('font-semibold', isCurrent);
-        const heart = btn.querySelector('.toc-heart');
-        const c = likeCounts[i] || 0;
-        heart.textContent = c ? `♥ ${c}` : '';
-        heart.classList.toggle('hidden', !c);
-        heart.classList.toggle('flex', !!c);
+        const on = hearts.has(i);
+        btn.querySelector('.toc-heart').hidden = !on;
+        btn.setAttribute('aria-label', `${String(i + 1).padStart(2, '0')} ${tocTitles[i]}${on ? ', 마음에 담음' : ''}`);
       });
     }
     function goToSlide(index) {
+      if (edOpen) return;
       if (index < 0 || index >= totalSlides) return;
       currentSlide = index;
       updateUI();
     }
-    function nextSlide() { if (Date.now() < navLockUntil) return; if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1); }
-    function prevSlide() { if (Date.now() < navLockUntil) return; if (currentSlide > 0) goToSlide(currentSlide - 1); }
+    function nextSlide() { if (edOpen) return; if (Date.now() < navLockUntil) return; if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1); }
+    function prevSlide() { if (edOpen) return; if (Date.now() < navLockUntil) return; if (currentSlide > 0) goToSlide(currentSlide - 1); }
     function updateUI(initial) {
       slider.style.transform = `translateX(-${currentSlide * 100}%)`;
       slides.forEach((s, i) => {
@@ -1202,7 +1486,7 @@ header .mt-2\.5 { margin-top: 8px; }
         if (active) s.scrollTop = 0; else s.classList.remove('seq-skip');
       });
       currentPageText.textContent = String(currentSlide + 1).padStart(2, '0');
-      progressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+      progressWrap.style.setProperty('--p', (currentSlide / (totalSlides - 1)).toFixed(4));
       progressWrap.setAttribute('aria-valuenow', currentSlide + 1);
       prevBtn.disabled = currentSlide === 0;
       nextBtn.disabled = currentSlide === totalSlides - 1;
@@ -1211,37 +1495,34 @@ header .mt-2\.5 { margin-top: 8px; }
       refreshToc();
       cvOnPage(currentSlide === 0);
       ltOnPage(currentSlide === 10);
+      endOnPage(currentSlide === 13);
       wayOnPage(currentSlide === 9);
       if (currentSlide > 0) store.set('flow_last_slide', currentSlide);
       if (!initial || location.hash) {
         try { history.replaceState(null, '', currentSlide === 0 ? location.pathname + location.search : `#${currentSlide + 1}`); } catch (e) {}
       }
     }
-    // ---------- 공감 하트 ----------
-    function addLike() {
-      likeCounts[currentSlide] = (likeCounts[currentSlide] || 0) + 1;
-      store.set('flow_likes', likeCounts);
+    // ---------- 마음에 담기 (페이지별 북마크) ----------
+    function toggleHeart(index) {
+      const i = Number.isInteger(index) ? index : currentSlide;
+      const on = !hearts.has(i);
+      if (on) hearts.add(i); else hearts.delete(i);
+      store.set('flow_hearts', [...hearts].sort((a, b) => a - b));
       updateLikeUI();
       refreshToc();
       updatePreview();
-      likeIcon.classList.remove('heart-pop');
-      void likeIcon.offsetWidth;
-      likeIcon.classList.add('heart-pop');
-      const h = document.createElement('span');
-      h.className = 'float-heart';
-      h.textContent = '♥';
-      h.setAttribute('aria-hidden', 'true');
-      document.getElementById('likeBtn').parentElement.appendChild(h);
-      setTimeout(() => h.remove(), 900);
-      if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+      if (on && i === currentSlide) {
+        likeIcon.classList.remove('heart-pop'); void likeIcon.getBoundingClientRect(); likeIcon.classList.add('heart-pop');
+        if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+      }
+      showToast(on ? '이 이야기를 마음에 담았어요.' : '마음에 담기에서 제외했어요.', false, 1800);
     }
     function updateLikeUI() {
-      const count = likeCounts[currentSlide] || 0;
-      likeCount.textContent = count || '';
-      likeIcon.classList.toggle('fill-accent', count > 0);
-      likeIcon.classList.toggle('text-accent', count > 0);
-      likeCount.classList.toggle('text-accent', count > 0);
-      likeCount.classList.toggle('font-semibold', count > 0);
+      const on = hearts.has(currentSlide);
+      likeBtn.classList.toggle('on', on);
+      likeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      likeBtn.setAttribute('aria-label', on ? '이 페이지를 마음에 담았어요. 누르면 해제돼요' : '이 페이지를 마음에 담기');
+      likeLabel.textContent = on ? '담았어요' : '마음에 담기';
     }
     // ---------- 10페이지 FLOW 3 WAYS (Expanding Cards) ----------
     const wayOrder = ['works', 'support', 'lab'];
@@ -1400,19 +1681,26 @@ header .mt-2\.5 { margin-top: 8px; }
     // 초기 상태
     renderWay();
     // ---------- 13페이지 투표 ----------
-    const voteLabels = { flow: 'FLOW 좋아요', keep: '기존 홍보팀 유지', new: '다른 이름 제안' };
+    const voteLabels = { flow: 'FLOW 좋아요', keep: '지금의 홍보팀이 좋아요', new: '다른 이름을 제안하고 싶어요', undecided: '조금 더 생각해 보고 싶어요' };
+    if (selectedVote && !voteLabels[selectedVote]) selectedVote = null;   // 알 수 없는 저장값은 화면에서만 무시 (저장소는 건드리지 않음)
+    function setNewName(v) {
+      newName = v; store.set('flow_new_name', newName);
+      if (newNameInput.value !== v) newNameInput.value = v;
+      if (sbNewName.value !== v) sbNewName.value = v;
+      updatePreview();
+    }
     function castVote(option) {
       selectedVote = option;
       store.set('flow_vote', option);
       restoreVoteUI();
       updatePreview();
-      if (option === 'new') setTimeout(() => { newNameInput.focus({ preventScroll: true }); keepInView(newNameInput); }, 300);
+      if (option === 'new') setTimeout(() => { const el = voteEditOpen && outroSlide.classList.contains('active') ? sbNewName : newNameInput; el.focus({ preventScroll: true }); keepInView(el); }, 300);
     }
     // 모바일 키보드에 입력창이 가려지지 않도록
     function keepInView(el) {
       setTimeout(() => { const sl=el.closest(".slide.active"); if(!sl || document.activeElement!==el)return; const r=el.getBoundingClientRect(), sr=sl.getBoundingClientRect(); const bottom=Math.min(sr.bottom-10,window.visualViewport?.height||innerHeight); if(r.bottom>bottom || r.top<sr.top) sl.scrollTop+=r.top-sr.top-20; }, 320);
     }
-    [replyInput, newNameInput].forEach(el => {
+    [replyInput, newNameInput, sbNewName, nameInput].forEach(el => {
       el.addEventListener('focus', () => keepInView(el));
       el.addEventListener('blur', () => { setTimeout(() => { if (!/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) window.scrollTo(0, 0); }, 100); });
     });
@@ -1427,7 +1715,9 @@ header .mt-2\.5 { margin-top: 8px; }
         btn.querySelector('.vote-check').classList.add('hidden');
       });
       document.getElementById('newNamePanel').classList.toggle('open', selectedVote === 'new');
-      document.getElementById('voteResultMsg').classList.toggle('hidden', !selectedVote);
+      const vm = document.getElementById('voteResultMsg');
+      vm.textContent = selectedVote === 'undecided' ? '천천히 생각해 보셔도 괜찮아요.' : '선택은 마지막 페이지에서 의견과 함께 전달할 수 있어요.';
+      vm.classList.toggle('hidden', !selectedVote);
       if (!selectedVote) return;
       const btn = document.getElementById(`vote-${selectedVote}`);
       if (!btn) return;
@@ -1435,27 +1725,63 @@ header .mt-2\.5 { margin-top: 8px; }
       btn.setAttribute('aria-checked', 'true');
       btn.querySelector('.vote-check').classList.remove('hidden');
     }
-    // ---------- 14페이지 메시지 ----------
+    // ---------- 14페이지: 마음에 담은 이야기 · 팀 이름 · 의견 제출 ----------
+    let voteEditOpen = false;
+    function toggleVoteEdit() { voteEditOpen = !voteEditOpen; renderVoteBox(); }
+    function renderVoteBox() {
+      const vText = document.getElementById('sbVoteText'), vName = document.getElementById('sbVoteName');
+      const edit = document.getElementById('sbVoteEdit'), view = document.getElementById('sbVoteView'), btn = document.getElementById('sbVoteBtn');
+      const has = !!selectedVote;
+      vText.textContent = has ? voteLabels[selectedVote] + '.' : '아직 고르지 않았어요. 천천히 생각해도 괜찮아요.';
+      vText.classList.toggle('sb-muted', !has);
+      const nm = selectedVote === 'new' ? newName.trim() : '';
+      vName.textContent = nm ? `“${nm}”` : ''; vName.hidden = !nm;
+      view.hidden = voteEditOpen; edit.hidden = !voteEditOpen;
+      btn.textContent = voteEditOpen ? '완료' : (has ? '변경하기' : '선택하기');
+      btn.setAttribute('aria-expanded', voteEditOpen ? 'true' : 'false');
+      edit.querySelectorAll('[data-v]').forEach(b => { const on = b.dataset.v === selectedVote; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+      sbNewName.hidden = selectedVote !== 'new';
+    }
+    function renderHeartList() {
+      const list = document.getElementById('sbHeartList'), empty = document.getElementById('sbHeartEmpty');
+      const items = [...hearts].sort((a, b) => a - b);
+      list.hidden = !items.length; empty.hidden = !!items.length;
+      const esc = (t) => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      list.innerHTML = items.map(i => {
+        const n = String(i + 1).padStart(2, '0');
+        return `<li><button type="button" class="sb-go" data-go="${i}"><span class="sb-hn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>${n}</span><span class="sb-ht">${esc(tocTitles[i])}</span></button><button type="button" class="sb-x" data-rm="${i}" aria-label="${n} ${esc(tocTitles[i])} 마음에 담기에서 제외"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></li>`;
+      }).join('');
+    }
+    function onHeartListClick(e) {
+      const go = e.target.closest('[data-go]'), rm = e.target.closest('[data-rm]');
+      if (rm) { toggleHeart(Number(rm.dataset.rm)); return; }
+      if (go) goToSlide(Number(go.dataset.go));
+    }
+    function buildPayload() {
+      return {
+        id: submitId,
+        name: nameInput.value.trim(),
+        vote: selectedVote || '',
+        newName: selectedVote === 'new' ? newName.trim() : '',
+        hearts: [...hearts].sort((a, b) => a - b).map(i => i + 1),
+        message: replyInput.value.trim(),
+        version: MAGAZINE_VERSION
+      };
+    }
+    // 실패 시 보조: 직접 붙여넣을 수 있는 텍스트
     function buildReplyText() {
-      const note = replyInput.value.trim();
-      const lines = ['[THE FLOW PROJECT 노트 답장]'];
-      if (selectedVote) {
-        let v = voteLabels[selectedVote];
-        if (selectedVote === 'new' && newName.trim()) v += ` → "${newName.trim()}"`;
-        lines.push(`- 팀 이름 생각: ${v}`);
-      }
-      const hearted = Object.entries(likeCounts).filter(([, c]) => c > 0);
-      const totalHearts = hearted.reduce((a, [, c]) => a + c, 0);
-      if (totalHearts > 0) {
-        const top = hearted.sort((a, b) => b[1] - a[1])[0];
-        lines.push(`- 공감 하트: ${totalHearts}개 (가장 마음에 남은 페이지: ${tocTitles[top[0]]})`);
-      }
-      lines.push(note ? `- 한 줄 생각/질문: ${note}` : '- 잘 읽었어요! 함께 이야기 나눠요.');
+      const p = buildPayload();
+      const lines = ['[THE FLOW PROJECT 노트 답장]', `- 이름: ${p.name || '이름 미기재'}`];
+      if (p.vote) lines.push(`- 팀 이름 생각: ${voteLabels[p.vote]}${p.newName ? ` → "${p.newName}"` : ''}`);
+      if (p.hearts.length) lines.push('- 마음에 담은 이야기:\n' + p.hearts.map(n => `  ${String(n).padStart(2, '0')} ${tocTitles[n - 1]}`).join('\n'));
+      lines.push(p.message ? `- 하고 싶은 이야기: ${p.message}` : '- 잘 읽었어요! 함께 이야기 나눠요.');
       return lines.join('\n');
     }
     function updatePreview() {
-      document.getElementById('previewText').textContent = buildReplyText();
-      document.getElementById('charCount').textContent = `${replyInput.value.length} / 200`;
+      document.getElementById('charCount').textContent = `${replyInput.value.length} / 500`;
+      renderHeartList();
+      renderVoteBox();
+      const mc = document.getElementById('manualCopy'); if (mc && mc.offsetParent) mc.value = buildReplyText();
     }
     async function copyText(text) {
       try {
@@ -1477,21 +1803,62 @@ header .mt-2\.5 { margin-top: 8px; }
       document.body.removeChild(ta);
       return ok;
     }
-    let outroBusy = false;
     async function copyForKakao() {
       const ok = await copyText(buildReplyText());
-      if (!ok) {   // 실패: 성공 연출 없이 수동 복사 안내 (미리보기를 선택해 둠)
-        try { const r = document.createRange(); r.selectNodeContents(document.getElementById('previewText')); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (e) {}
-        showToast('복사가 안 됐어요. 미리보기를 길게 눌러 복사해 주세요.');
+      if (!ok) { showManualCopy(); showToast('복사가 안 됐어요. 아래 글을 길게 눌러 복사해 주세요.'); return; }
+      hideManualCopy();
+      showToast('답변을 복사했어요.\n카톡방에 붙여넣어 주세요.', true);
+    }
+    // ---------- 의견 제출 (실제 저장 성공 응답을 받은 뒤에만 성공 처리) ----------
+    function newSubmitId() {
+      const a = new Uint8Array(16);
+      if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for (let i = 0; i < 16; i++) a[i] = Math.random() * 256;
+      return 'f' + Array.from(a, b => b.toString(16).padStart(2, '0')).join('');
+    }
+    let submitState = store.get('flow_sent', false) ? 'sent' : 'idle';      // idle | sending | failed | sent
+    let submitId = store.get('flow_submit_id', null);
+    function renderSubmit() {
+      const st = submitState, b = document.getElementById('submitBtn');
+      b.disabled = st === 'sending' || st === 'sent';
+      b.classList.toggle('is-sending', st === 'sending');
+      b.classList.toggle('is-sent', st === 'sent');
+      b.setAttribute('aria-busy', st === 'sending' ? 'true' : 'false');
+      document.getElementById('submitLabel').textContent = st === 'sending' ? '마음을 담고 있어요…' : st === 'sent' ? '마음이 전달됐어요' : '종이배 띄우기';
+      document.getElementById('sbFail').hidden = st !== 'failed';
+      document.getElementById('sbSubHint').hidden = st === 'sent';
+      const sent = document.getElementById('sbSent');
+      sent.hidden = st !== 'sent';
+    }
+    async function submitOpinion() {
+      if (submitState === 'sending' || submitState === 'sent') return;
+      if (!submitId) { submitId = newSubmitId(); store.set('flow_submit_id', submitId); }   // 재시도해도 같은 ID → 서버가 중복 저장하지 않음
+      const payload = buildPayload();
+      if (!payload.message && !payload.vote && !payload.hearts.length) {
+        showToast('남기실 이야기가 아직 없어요.\n한 줄만 적어도 충분해요.', true);
         return;
       }
-      const btn = document.getElementById('copyBtn');
-      showToast('마음을 담아 주셔서 고마워요.\n카톡방에 붙여넣어 주세요.\n\nLet it flow.', true);
-      if (outroBusy) return;
-      outroBusy = true;
-      btn.classList.add('cp-ok');
-      setTimeout(() => { btn.classList.remove('cp-ok'); }, 1800);
-      outroFly(btn, () => { outroBusy = false; const b = document.querySelector('button[onclick="backToCover()"]'); if (b) b.classList.add('nudge-on'); });
+      submitState = 'sending'; renderSubmit(); hideManualCopy();
+      let ok = false;
+      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+      try {
+        const res = await fetch(SUBMIT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctl.signal, cache: 'no-store' });
+        const json = await res.json().catch(() => null);
+        ok = !!(res.ok && json && json.ok === true);
+      } catch (e) { ok = false; }
+      clearTimeout(to);
+      if (!ok) {
+        submitState = 'failed'; renderSubmit();
+        const f = document.getElementById('sbFail'); f.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
+        return;
+      }
+      document.getElementById('toast').classList.remove('show');
+      submitState = 'sent'; store.set('flow_sent', true); store.remove('flow_submit_id'); submitId = null;
+      renderSubmit();
+      const sent = document.getElementById('sbSent');
+      sent.classList.remove('enter');
+      const showSent = () => { void sent.offsetWidth; sent.classList.add('enter'); sent.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' }); };
+      if (reduceMotion()) showSent();
+      else { outroFly(document.getElementById('submitBtn'), () => {}); setTimeout(showSent, 650); }
     }
     // 첫 페이지의 종이배가 다시 등장: 버튼 위 잔물결 → 오른쪽으로 부드럽게 흘러감 (약 1초)
     function outroFly(btn, done) {
@@ -1524,9 +1891,6 @@ header .mt-2\.5 { margin-top: 8px; }
       g.setAttribute('opacity', 0);
       requestAnimationFrame(tick);
     }
-    async function shareReply() {
-      try { await navigator.share({ text: buildReplyText() }); } catch (e) {}
-    }
     // ---------- 11페이지 편지: 잠시 뒤 저절로 열리고, 탭하면 바로 열림 ----------
     const ltSlideEl = document.querySelector('.ed11'), ltBtn = document.getElementById('ltEnvBtn');
     let ltOpened = false, ltTimer = 0;
@@ -1547,16 +1911,17 @@ header .mt-2\.5 { margin-top: 8px; }
       goToSlide(0);
     }
     function resetAll() {
-      ['flow_likes', 'flow_vote', 'flow_new_name', 'flow_reply', 'flow_last_slide'].forEach(k => store.remove(k));
+      ['flow_likes', 'flow_hearts', 'flow_vote', 'flow_new_name', 'flow_reply', 'flow_last_slide', 'flow_sent', 'flow_submit_id'].forEach(k => store.remove(k));
       Object.keys(likeCounts).forEach(k => delete likeCounts[k]);
+      hearts.clear(); submitState = 'idle'; submitId = null; voteEditOpen = false;
       selectedVote = null; newName = ''; resumeIndex = 0;
-      replyInput.value = ''; newNameInput.value = '';
+      replyInput.value = ''; newNameInput.value = ''; sbNewName.value = ''; nameInput.value = '';
       document.getElementById('startLabel').textContent = '첫 페이지 열기';
-      restoreVoteUI(); updateLikeUI(); refreshToc(); updatePreview();
-      showToast('선택과 하트를 모두 지웠어요.');
+      restoreVoteUI(); updateLikeUI(); refreshToc(); updatePreview(); hideManualCopy(); renderSubmit();
+      showToast('선택과 마음에 담은 이야기를 모두 지웠어요.');
     }
     let toastTimer;
-    function showToast(msg, multi) {
+    function showToast(msg, multi, ms) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.whiteSpace = multi ? 'pre-line' : 'nowrap';
@@ -1564,7 +1929,7 @@ header .mt-2\.5 { margin-top: 8px; }
       t.style.lineHeight = multi ? '1.6' : '';
       t.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), multi ? 4200 : 2600);
+      toastTimer = setTimeout(() => t.classList.remove('show'), ms || (multi ? 3600 : 2400));
     }
     // ---------- 목차 ----------
     const tocOverlay = document.getElementById('tocOverlay');
@@ -1592,8 +1957,9 @@ header .mt-2\.5 { margin-top: 8px; }
     // ---------- 스와이프 (손가락을 따라 움직임) ----------
     // 순차 등장 중 화면을 한 번 터치하면 남은 연출을 바로 완성
     slider.addEventListener('click', (e) => {
+      if (e.target.closest('button,a,input,textarea,label,[role="tab"]')) return;
       const sl = e.target.closest('.slide');
-      if (sl && sl.classList.contains('active') && sl.querySelector('.seq,.sq,.lp')) sl.classList.add('seq-skip');
+      if (sl && sl.classList.contains('active') && sl.querySelector('.seq,.sq,.lp,.msg,.rh-i')) sl.classList.add('seq-skip');
     });
     function setupSwipe() {
       const viewport = document.getElementById('viewport');
@@ -1643,15 +2009,123 @@ header .mt-2\.5 { margin-top: 8px; }
       window.addEventListener('keydown', (e) => {
         const tag = document.activeElement && document.activeElement.tagName;
         if (tag === 'TEXTAREA' || tag === 'INPUT') return;
-        if (e.key === 'Escape') { closeToc(); return; }
+        if (e.key === 'Escape') { if (edOpen) { closeEditor(); return; } closeToc(); return; }
+        if (edOpen) return;
         if (isTocOpen()) return;
+        const act = document.activeElement;
+        if (act && act.getAttribute && act.getAttribute('role') === 'tab' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+          e.preventDefault(); setRhythm(act.dataset.rh === 'flow' ? 'rest' : 'flow', true); return;
+        }
         if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
         if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
         if (e.key === 'Home') goToSlide(0);
         if (e.key === 'End') goToSlide(totalSlides - 1);
       });
     }
+
+    // ---------- 1페이지 EDITOR'S NOTE (바텀시트) ----------
+    let edOpen = false, edLastFocus = null;
+    const edWrap = document.getElementById('edWrap'), edSheet = document.getElementById('edSheet'), edBody = document.getElementById('edBody');
+    const edBg = ['#app > header', '#viewport', '#app > footer'];
+    function openEditor() {
+      if (edOpen) return;
+      edOpen = true; edLastFocus = document.activeElement;
+      edBg.forEach(q => { const el = document.querySelector(q); if (el) el.inert = true; });
+      edWrap.setAttribute('aria-hidden', 'false');
+      edBody.scrollTop = 0;
+      edSheet.style.removeProperty('--dy');
+      void edWrap.offsetWidth;
+      edWrap.classList.add('open');
+      setTimeout(() => { if (edOpen) document.getElementById('edClose').focus({ preventScroll: true }); }, 60);
+    }
+    function closeEditor() {
+      if (!edOpen) return;
+      edOpen = false;
+      edWrap.classList.remove('open');
+      edSheet.classList.remove('dragging');
+      edSheet.style.removeProperty('--dy');
+      edWrap.setAttribute('aria-hidden', 'true');
+      edBg.forEach(q => { const el = document.querySelector(q); if (el) el.inert = false; });
+      const f = edLastFocus && edLastFocus !== document.body && document.contains(edLastFocus) ? edLastFocus : document.getElementById('edBtn');
+      try { f.focus({ preventScroll: true }); } catch (e) {}
+    }
+    function setupSheet() {
+      document.getElementById('edBtn').addEventListener('click', openEditor);
+      document.getElementById('edClose').addEventListener('click', closeEditor);
+      document.getElementById('edBack').addEventListener('click', closeEditor);
+      let sy = 0, dy = 0, drag = false, tracking = false;
+      edSheet.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) { tracking = false; return; }
+        sy = e.touches[0].clientY; dy = 0; drag = false;
+        tracking = true;
+      }, { passive: true });
+      edSheet.addEventListener('touchmove', (e) => {
+        if (!tracking) return;
+        const d = e.touches[0].clientY - sy;
+        if (!drag) {
+          if (d > 6 && edBody.scrollTop <= 0) { drag = true; edSheet.classList.add('dragging'); }
+          else if (Math.abs(d) > 6) { tracking = false; return; }
+        }
+        if (drag) { dy = Math.max(0, d); edSheet.style.setProperty('--dy', dy + 'px'); if (e.cancelable) e.preventDefault(); }
+      }, { passive: false });
+      const end = () => {
+        if (!tracking) return;
+        tracking = false;
+        if (!drag) return;
+        drag = false; edSheet.classList.remove('dragging');
+        if (dy > Math.min(110, edSheet.clientHeight * .25)) closeEditor(); else edSheet.style.removeProperty('--dy');
+      };
+      edSheet.addEventListener('touchend', end, { passive: true });
+      edSheet.addEventListener('touchcancel', end, { passive: true });
+    }
+
+    // ---------- 12페이지 OUR RHYTHM : 두 모임 전환 ----------
+    function setRhythm(mode, focusTab) {
+      const card = document.getElementById('rhCard');
+      if (!card) return;
+      card.dataset.mode = mode;
+      const sl = card.closest('.slide'); if (sl) sl.classList.remove('seq-skip');
+      ['flow', 'rest'].forEach(k => {
+        const on = k === mode, tab = document.getElementById('rhTab-' + k), p = document.getElementById('rhPanel-' + k);
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.tabIndex = on ? 0 : -1;
+        if (on) tab.classList.add('seen');
+        p.classList.toggle('on', on);
+        p.inert = !on;
+      });
+      if (focusTab) document.getElementById('rhTab-' + mode).focus({ preventScroll: true });
+    }
+    function setupRhythm() {
+      document.querySelectorAll('[data-rh]').forEach(b => b.addEventListener('click', () => setRhythm(b.dataset.rh)));
+      document.querySelectorAll('[data-rh-go]').forEach(b => b.addEventListener('click', () => setRhythm(b.dataset.rhGo)));
+    }
+
+    // ---------- 14페이지 엔딩: 스크롤로 내려오면 차분히 등장 ----------
+    const endEl = document.getElementById('ending'), outroSlide = document.getElementById('outroSlide');
+    let endRaf = 0;
+    function endCheck() {
+      endRaf = 0;
+      if (!outroSlide.classList.contains('active') || endEl.classList.contains('in')) return;
+      if (endEl.getBoundingClientRect().top < outroSlide.getBoundingClientRect().bottom - 90) endEl.classList.add('in');
+    }
+    function endQueue() { if (!endRaf) endRaf = requestAnimationFrame(endCheck); }
+    function endOnPage(active) {
+      if (!active) { endEl.classList.remove('in'); return; }
+      setTimeout(endQueue, 520);
+    }
+    outroSlide.addEventListener('scroll', endQueue, { passive: true });
+    window.addEventListener('resize', endQueue);
+    function showManualCopy() {
+      const box = document.getElementById('manualCopyBox'), ta = document.getElementById('manualCopy');
+      box.classList.remove('hidden'); ta.value = buildReplyText();
+      try { ta.focus({ preventScroll: true }); ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+      box.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
+    }
+    function hideManualCopy() { document.getElementById('manualCopyBox').classList.add('hidden'); }
+
+    setupSheet(); setupRhythm();
     init();
+    requestAnimationFrame(() => requestAnimationFrame(() => progressWrap.classList.remove('no-tr')));
   </script>
 </body>
 </html>
