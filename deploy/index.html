@@ -26,6 +26,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
   <script>
     tailwind.config = {
+      future: { hoverOnlyWhenSupported: true },
       theme: {
         extend: {
           colors: {
@@ -67,6 +68,17 @@
     body { user-select: none; -webkit-user-select: none; }
     /* iOS에서 입력창이 막히지 않도록 입력 요소는 선택 허용 */
     textarea, input { user-select: text; -webkit-user-select: text; }
+
+    /* ---- 모바일 보정 ---- */
+    /* iOS Safari: 16px 미만 입력창은 포커스 시 화면이 확대됨 */
+    textarea, input[type="text"] { font-size: 16px !important; }
+    /* dvh 미지원 구형 브라우저 대비 (순서 중요: 뒤의 dvh가 지원되면 덮어씀) */
+    @media (max-width: 639px) {
+      #app { height: 100vh; height: 100dvh; }
+    }
+    #viewport { touch-action: pan-y; }
+    .slide { overscroll-behavior: contain; padding-bottom: calc(8.5rem + env(safe-area-inset-bottom)) !important; }
+    .slide-track { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 
     :focus-visible { outline: 2px solid #DC5A3A; outline-offset: 2px; border-radius: 10px; }
 
@@ -2329,6 +2341,13 @@
         const atEdge = (currentSlide === 0 && dx > 0) || (currentSlide === totalSlides - 1 && dx < 0);
         const offset = atEdge ? dx * 0.3 : dx;
         slider.style.transform = `translateX(calc(-${currentSlide * 100}% + ${offset}px))`;
+      }, { passive: true });
+
+      viewport.addEventListener('touchcancel', () => {
+        if (!tracking) return;
+        tracking = false; dx = 0;
+        slider.classList.remove('dragging');
+        updateUI();
       }, { passive: true });
 
       viewport.addEventListener('touchend', () => {
