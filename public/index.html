@@ -661,9 +661,32 @@ header .mt-2\.5 { margin-top: 8px; }
 .slide.active .hl3 { background-size: 100% 100%; transition-delay: calc(var(--t, 0s) + .45s); }
 .slide.seq-skip .msg, .slide.seq-skip .hl3, .slide.seq-skip .rh-i { transition-delay: 0s !important; transition-duration: .01s !important; }
 
-/* --- 6페이지 --- */
-.story .and6 { font-size: 15px; font-weight: 500; color: #537381; margin: 20px 0 8px; letter-spacing: -.02em; }
-.story .src6 { margin-top: 30px; font-size: 12px; line-height: 1.4; color: #4E7A8C; letter-spacing: .02em; }
+/* --- 6페이지: 우리에게 맡겨진 것들 (조용히 건네는 이야기) --- */
+.ed6 .story { --a6: #D0583A; }
+.ed6 .story p { word-break: keep-all; overflow-wrap: normal; }
+.ed6 .ln { display: block; white-space: nowrap; color: inherit; }
+.ed6 .sq { transition: opacity .75s var(--ease), transform .75s var(--ease); }
+.ed6 h2 { margin-bottom: 26px; }
+.ed6 .s6-gifts p { margin: 0 0 22px; line-height: 1.7; }
+.ed6 .hl6 { font-style: normal; font-weight: 700; color: inherit; transition: color .9s var(--ease); }
+.slide.active.ed6 .hl6 { color: var(--a6); transition-delay: calc(var(--t, 0s) + .5s); }
+.ed6 .s6-belief { margin: 30px 0 0; line-height: 1.75; color: #3d6c7d; }
+.ed6 .s6-q { margin: 62px 0 0; font-size: clamp(23px, 6.9vw, 28px); font-weight: 700; letter-spacing: -.04em; line-height: 1.42; color: #12495c; }
+.ed6 .s6-last { margin: 62px 0 0; line-height: 1.75; }
+.ed6 .s6-sig { margin: 52px 0 0; font-size: 17px; font-weight: 700; letter-spacing: -.01em; color: #12495c; line-height: 1.3; }
+.ed6 .s6-src { margin: 4px 0 0; font: 500 11.5px/1.5 'DM Sans', sans-serif; letter-spacing: .06em; color: #4E7A8C; }
+.slide.seq-skip.ed6 .hl6 { transition-delay: 0s !important; transition-duration: .01s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ed6 .sq { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .ed6 .hl6 { color: var(--a6); transition: none !important; }
+}
+@media (max-width: 340px) { .ed6 .s6-q { margin-top: 52px; } .ed6 .s6-last { margin-top: 52px; } }
+
+/* 목차: 프롤로그 항목 (번호 없음) */
+.toc-pro-wrap { padding: 12px 0 2px; border-bottom: 1px solid rgba(29,91,115,.12); margin-bottom: 2px; font-size: 13px; }
+.toc-pro-ic { width: 22px; flex: none; display: inline-flex; justify-content: center; color: #C24A28; }
+.toc-pro-ic svg { width: 15px; height: 15px; }
+.toc-pro:focus-visible { outline: 2px solid #C24A28; outline-offset: 1px; }
 
 /* --- 12페이지: OUR RHYTHM --- */
 .rh-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 9999px; background: #E6F0F5; margin-bottom: 12px; }
@@ -718,15 +741,9 @@ header .mt-2\.5 { margin-top: 8px; }
 <style id="v2">
 /* ===== v2: 표지 에디토리얼 헤더 · 마음에 담기 · 의견 제출 ===== */
 [hidden] { display: none !important; }
-/* 표지: 좌 ISSUE 000 (발행 번호) / 우 Editorial Note (버튼). 제목과 같은 좌우 기준선(카드 패딩) 사용 */
+/* 표지: 좌 ISSUE 000 (발행 번호). 우측은 비워 둔 여백. 제목과 같은 좌우 기준선(카드 패딩) 사용 */
 #coverSlide .cv-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 20px; }
 #coverSlide .cv-issue { font-size: 12px; font-weight: 600; letter-spacing: .1em; line-height: 1; color: #C24A28; text-transform: uppercase; white-space: nowrap; user-select: none; -webkit-user-select: none; pointer-events: none; }
-#coverSlide .cv-top .cv-note { position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin: -12px 0; padding: 0 0 0 14px; background: none; border: 0; border-radius: 10px; color: #1D5B73; cursor: pointer; white-space: nowrap; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: opacity .2s ease, color .2s ease; }
-#coverSlide .cv-note svg { width: 16px; height: 16px; flex: none; opacity: .9; }
-#coverSlide .cv-note span { font-style: italic; font-size: 15px; line-height: 1; letter-spacing: .005em; padding-bottom: 1px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .25s var(--ease); }
-#coverSlide .cv-note:hover span, #coverSlide .cv-note:focus-visible span { background-size: 100% 1px; }
-#coverSlide .cv-note:active { opacity: .55; }
-@media (max-width: 340px) { #coverSlide .cv-top { gap: 6px; } #coverSlide .cv-note { padding-left: 8px; gap: 6px; } #coverSlide .cv-note span { font-size: 14px; } }
 
 /* 하단 내비게이션: 터치 영역 44px, 좁은 화면에서도 충돌 없이 */
 footer .nav-btn, footer .keep-btn { min-height: 44px; white-space: nowrap; touch-action: manipulation; }
@@ -897,10 +914,6 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
             </div>
             <div class="cv-top cv-i relative" style="--d:.05s">
               <span class="cv-issue font-display">Issue 000</span>
-              <button type="button" id="edBtn" class="cv-note" aria-haspopup="dialog" aria-label="Editorial Note 열기">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-                <span class="font-editorial">Editorial Note</span>
-              </button>
             </div>
             <div class="cv-copy relative">
               <h1 class="cv-i cv-title font-display font-bold tracking-[-0.03em] text-ink" style="--d:.18s">
@@ -1023,14 +1036,20 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
         </section>
         <!-- [6] 청지기 정신 -->
         <section class="slide quiet ed6" aria-roledescription="slide" aria-label="6 / 14">
-          <div class="story"><div class="eyebrow sq" style="--t:0s">06 · Stewardship</div>
-          <h2 class="sq" style="--t:.1s">청지기 정신</h2>
-<p class="sq" style="--t:.5s">하나님이 맡겨 주신 시간과 재능으로<br>서로를 섬기는 것.</p>
-<p class="and6 sq" style="--t:1.55s">그리고,</p>
-<p class="sq" style="--t:2.3s">함께하는 동역자의 시간과 재능도<br>소중히 여기는 것.</p>
-<blockquote class="sq" style="--t:3.6s">“더 잘하고 싶은 내 마음 때문에<br>누군가 무리하고 있지는 않을까?”</blockquote>
-<p class="take sq" style="--t:4.8s">나부터 돌아보자.</p>
-<p class="src6 sq" style="--t:5.8s">베드로전서 4:10</p></div>
+          <div class="story">
+            <div class="eyebrow sq" style="--t:0s">06 · Stewardship</div>
+            <h2 class="sq" style="--t:.1s">우리에게 맡겨진 것들</h2>
+            <div class="s6-gifts">
+              <p class="sq" data-s6 style="--t:.7s"><span class="ln">누군가에게는</span><span class="ln">마음을 담아내는 <em class="hl6">글</em>이,</span></p>
+              <p class="sq" data-s6 style="--t:1.4s"><span class="ln">누군가에게는</span><span class="ln">이야기를 그려내는 <em class="hl6">재능</em>이,</span></p>
+              <p class="sq" data-s6 style="--t:2.1s"><span class="ln">또 누군가에게는</span><span class="ln">다른 사람의 마음을 알아차리는</span><span class="ln"><em class="hl6">섬세함</em>이 있습니다.</span></p>
+            </div>
+            <p class="s6-belief sq" data-s6 style="--t:3.2s"><span class="ln">우리가 가진 저마다의 것들을</span><span class="ln">하나님께서 맡겨 주셨다고 믿습니다.</span></p>
+            <p class="s6-q sq" data-s6 style="--t:4.3s"><span class="ln">그렇다면,</span><span class="ln">이것으로 누구를</span><span class="ln">섬길 수 있을까요?</span></p>
+            <p class="s6-last sq" data-s6 style="--t:5.4s"><span class="ln">그 질문에서</span><span class="ln">우리의 일이 시작되면 좋겠습니다.</span></p>
+            <p class="s6-sig sq" data-s6 style="--t:5.8s">청지기 정신</p>
+            <p class="s6-src sq" data-s6 style="--t:6.1s">Stewardship · 베드로전서 4:10</p>
+          </div>
         </section>
         <!-- [7] 포스터 한장 부탁드려요. -->
         <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="7 / 14">
@@ -1460,6 +1479,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" class="lucide lucide-x w-4 h-4"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
           </button>
         </div>
+        <div class="toc-pro-wrap"><button type="button" id="tocPrologue" class="toc-pro w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-3 hover:bg-skySoft transition" aria-haspopup="dialog"><span class="toc-pro-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span class="text-ink flex-1 truncate">프롤로그 · 시작하며</span></button></div>
         <ul id="tocList" class="flex-1 overflow-y-auto py-3 space-y-0.5 text-[13px]" style="scrollbar-width:none"></ul>
       </div>
     </div>
@@ -1473,7 +1493,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       '다음 모임이 기다려진다면?',
       '기도는?',
       '우리는 먼저 공동체입니다',
-      '청지기 정신',
+      '우리에게 맡겨진 것들',
       '포스터 한장 부탁드려요',
       '포스터 한 장이 어디까지 갈 수 있을까요?',
       '우리에게서 멈추지 않도록.',
@@ -1627,6 +1647,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       cvOnPage(currentSlide === 0);
       ltOnPage(currentSlide === 10);
       s3OnPage(currentSlide === 2);
+      s6OnPage(currentSlide === 5);
       endOnPage(currentSlide === 13);
       wayOnPage(currentSlide === 9);
       if (currentSlide > 0) store.set('flow_last_slide', currentSlide);
@@ -2081,6 +2102,55 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       if (e.target.closest('button,a,input,textarea') || s3.done || s3.user) return;
       s3Cancel(false); s3.timer = setTimeout(s3Run, 60);
     });
+    // ---------- 6페이지: 새로 나타난 문단이 하단 내비게이션에 가려질 때만 필요한 만큼 부드럽게 스크롤 ----------
+    const s6Slide = document.querySelector('.ed6'), s6Items = [...s6Slide.querySelectorAll('[data-s6]')];
+    const s6 = { timers: [], raf: 0, user: false, ty: 0, tx: 0 };
+    function s6Cancel(markUser) {
+      s6.timers.forEach(clearTimeout); s6.timers = [];
+      cancelAnimationFrame(s6.raf); s6.raf = 0;
+      if (markUser) s6.user = true;
+    }
+    function s6Needed(el) {
+      const nav = document.querySelector('#app > footer > div');
+      const limit = (nav ? nav.getBoundingClientRect().top : s6Slide.getBoundingClientRect().bottom) - 40;
+      const bottom = el.getBoundingClientRect().bottom;
+      const maxScroll = s6Slide.scrollHeight - s6Slide.clientHeight;
+      return Math.max(0, Math.min(bottom - limit, maxScroll - s6Slide.scrollTop));
+    }
+    function s6Step(el) {
+      if (s6.user || !s6Slide.classList.contains('active')) return;
+      const dist = s6Needed(el);
+      if (dist < 2) return;
+      cancelAnimationFrame(s6.raf);
+      const from = s6Slide.scrollTop, t0 = performance.now(), dur = 700;
+      const tick = (now) => {
+        if (s6.user || !s6Slide.classList.contains('active')) { s6.raf = 0; return; }
+        const k = Math.min(1, (now - t0) / dur);
+        s6Slide.scrollTop = from + dist * s3Ease(k);
+        if (k < 1) s6.raf = requestAnimationFrame(tick); else s6.raf = 0;
+      };
+      s6.raf = requestAnimationFrame(tick);
+    }
+    function s6OnPage(active) {
+      s6Cancel(false); s6.user = false;
+      if (!active || reduceMotion()) return;
+      s6Items.forEach(el => {
+        const at = parseFloat(el.style.getPropertyValue('--t')) * 1000;
+        if (at >= 3000) s6.timers.push(setTimeout(() => s6Step(el), at + 60));   // 앞의 짧은 문단들은 화면 안에 있으므로 이후 문단부터 확인
+      });
+    }
+    s6Slide.addEventListener('touchstart', (e) => { s6.ty = e.touches[0].clientY; s6.tx = e.touches[0].clientX; }, { passive: true });
+    s6Slide.addEventListener('touchmove', (e) => {
+      const dy = e.touches[0].clientY - s6.ty, dx = e.touches[0].clientX - s6.tx;
+      if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) s6Cancel(true);
+    }, { passive: true });
+    s6Slide.addEventListener('wheel', () => s6Cancel(true), { passive: true });
+    s6Slide.addEventListener('keydown', (e) => { if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)) s6Cancel(true); });
+    // 화면을 눌러 연출을 건너뛴 경우: 모두 나타난 뒤 마지막 줄이 보이도록 한 번만 확인
+    s6Slide.addEventListener('click', (e) => {
+      if (e.target.closest('button,a,input,textarea') || s6.user || !s6Slide.classList.contains('active')) return;
+      s6Cancel(false); s6.timers.push(setTimeout(() => s6Step(s6Items[s6Items.length - 1]), 80));
+    });
     // ---------- 11페이지 편지: 봉투 연출 → 편지지 → 스크롤로 한 문단씩 ----------
     const ltSlideEl = document.getElementById('ltSlide'), ltBtn = document.getElementById('ltEnvBtn');
     let ltOpened = false, ltScroll = 0, ltTimers = [], ltIO = null;
@@ -2316,14 +2386,20 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       }
       prEl.classList.remove('open');
       prEl.setAttribute('aria-hidden', 'true');
-      const f = reread && prLastFocus && document.contains(prLastFocus) ? prLastFocus : document.getElementById('edBtn');
-      try { if (reread) f.focus({ preventScroll: true }); } catch (e) {}
+      const f = reread && prLastFocus && document.contains(prLastFocus) ? prLastFocus : null;
+      try { if (reread && f) f.focus({ preventScroll: true }); } catch (e) {}
       setTimeout(() => { prBusy = false; }, 520);
     }
-    function openEditor() { openPrologue('reread'); }          // 표지 우측 상단 Editorial Note
+    function openTocPrologue() {
+      if (edOpen) return;
+      closeToc();
+      openPrologue('reread');
+      prLastFocus = document.getElementById('openTocBtn');   // 닫으면 목차 버튼으로 돌아오고, 읽던 페이지는 그대로
+    }
+    function openEditor() { openPrologue('reread'); }          // 목차 '프롤로그 · 시작하며'
     function closeEditor() { closePrologue(false); }
     function setupSheet() {
-      document.getElementById('edBtn').addEventListener('click', openEditor);
+      document.getElementById('tocPrologue').addEventListener('click', openTocPrologue);
       document.getElementById('prSkip').addEventListener('click', () => closePrologue(false));
       document.getElementById('prStart').addEventListener('click', () => closePrologue(true));
     }
