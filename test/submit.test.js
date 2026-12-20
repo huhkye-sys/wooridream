@@ -11,7 +11,7 @@ const ID = 'abcdefghijklmnop1234';
 const ok = (o) => validate({ id: ID, ...o });
 
 test('서버 페이지 목록이 index.html 목차와 동일', () => {
-  const html = fs.readFileSync(path.join(__dirname, '../deploy/index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(__dirname, '../public/index.html'), 'utf8');
   const m = html.match(/const tocTitles = \[([\s\S]*?)\];/)[1];
   const titles = [...m.matchAll(/'([^']*)'/g)].map(x => x[1]);
   assert.deepStrictEqual(titles, PAGE_TITLES);
