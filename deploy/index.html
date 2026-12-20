@@ -421,10 +421,9 @@
     @media (max-height: 700px) { .lt-h2 { font-size: 26px; } }
 
     /* ---------- 1페이지 표지 (cv- 전용) ---------- */
-    #coverSlide .cv-i { animation: cvUp .75s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--d, 0s); }
-    #coverSlide .cv-title { animation-name: cvTitleUp; animation-duration: .95s; }
-    @keyframes cvUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-    @keyframes cvTitleUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+    /* 표지는 처음부터 완성된 모습: 문구는 아주 짧게만 다듬어 등장 (종이비행기는 애니메이션 없음) */
+    #coverSlide .cv-i { animation: cvUp .4s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--d, 0s) * .3); }
+    @keyframes cvUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
     #coverSlide .cv-card { padding-bottom: 12px; }
     #coverSlide .cv-copy { margin-top: clamp(14px, 3.4dvh, 30px); pointer-events: none; z-index: 2; }
@@ -477,7 +476,7 @@
     /* ---------- 2페이지 : 키워드 → 안부 (q- 전용) ---------- */
     #qSlide .q-grid { display: grid; }
     #qSlide .q-ask, #qSlide .q-msg { grid-area: 1 / 1; }
-    #qSlide .q-ask { transition: opacity 1.2s ease; }
+    #qSlide .q-ask { transition: opacity .9s ease; }
     #qSlide[data-q="fade"] .q-ask { opacity: 0; pointer-events: none; }
     #qSlide[data-q="msg"] .q-ask { opacity: 0; visibility: hidden; pointer-events: none; transition: none; }
     #qSlide .q-msg { align-self: center; visibility: hidden; }
@@ -492,12 +491,15 @@
     #qSlide .q-sub { font-size: 15px; line-height: 1.6; color: #42768B; margin-top: 10px; }
 
     #qSlide .kw-cloud { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 10px; margin-top: clamp(16px, 3.2dvh, 28px); padding: 0 4px; }
-    #qSlide .kw { display: inline-block; transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)); transition: filter 1.1s ease, opacity 1.1s ease, transform .25s ease; }
-    #qSlide .kw:has(.kw-b:active) { transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)) scale(.94); }
+    #qSlide .kw { display: inline-block; position: relative; pointer-events: none;
+      padding: 18px 14px; margin: -18px -14px;   /* 그림자까지 마스크 영역에 포함 */
+      transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)) scale(var(--s, 1)); transition: transform .12s ease; }
+    #qSlide .kw:has(.kw-b:active), #qSlide .kw.press { --s: .94; }
     #qSlide .kw-b {
       position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 17px;
       border-radius: 9999px; border: 1px solid #CFE2EB; background: #EAF4F9; color: #42768B;
       font-size: 15.5px; font-weight: 600; letter-spacing: -.02em; touch-action: manipulation; cursor: pointer;
+      transition: background-color .1s ease, border-color .1s ease;
       box-shadow: 0 10px 20px -12px rgba(29,91,115,.42), 0 2px 4px -2px rgba(29,91,115,.12), inset 0 1px 0 rgba(255,255,255,.85);
       opacity: 0; transform: scale(.78); pointer-events: none;
     }
@@ -518,11 +520,23 @@
       30% { transform: translate(calc(var(--x, 0px) + 6px), calc(var(--y, 0px) - 5px)) rotate(calc(var(--r, 0deg) + 3deg)); }
       60% { transform: translate(calc(var(--x, 0px) - 3px), var(--y, 0px)) rotate(calc(var(--r, 0deg) - 2deg)); }
     }
-    #qSlide .kw.struck { filter: saturate(.2); opacity: .6; }
+    /* 터치 순간: 눌림 + 옅은 코랄 배경 */
+    #qSlide .kw.press .kw-b, #qSlide .kw.erasing .kw-b { background: #FBD6C6; border-color: rgba(220,90,58,.5); color: #B4421F; }
     #qSlide .kw-t { position: relative; display: inline-block; white-space: nowrap; }
-    #qSlide .kw-s { position: absolute; left: -4%; width: 108%; top: 50%; height: 12px; margin-top: -6px; overflow: visible; pointer-events: none; }
-    #qSlide .kw-s path { fill: none; stroke: #EE6A45; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .55s cubic-bezier(.4,.1,.3,1), opacity .05s; }
-    #qSlide .kw.struck .kw-s path { stroke-dashoffset: 0; opacity: 1; }
+    /* 색연필로 그은 듯한 취소선 2줄 (JS가 dashoffset을 직접 구동) */
+    #qSlide .kw-s { position: absolute; left: -7%; width: 114%; top: 50%; height: 22px; margin-top: -11px; overflow: visible; pointer-events: none; }
+    #qSlide .kw-s path { fill: none; stroke: #E4573A; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    /* 실제 지우기: 불규칙한 경계의 마스크가 왼쪽 → 오른쪽으로 쓸고 지나감 */
+    #qSlide .kw.erasing {
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='100' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M152 0 L146 12 L153 24 L145 37 L152 49 L147 62 L154 75 L146 88 L151 100 H300 V0 Z'/%3E%3C/svg%3E");
+              mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='100' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M152 0 L146 12 L153 24 L145 37 L152 49 L147 62 L154 75 L146 88 L151 100 H300 V0 Z'/%3E%3C/svg%3E");
+      -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+      -webkit-mask-size: 300% 100%; mask-size: 300% 100%;
+      -webkit-mask-position: var(--mp, 0px) 0; mask-position: var(--mp, 0px) 0;
+    }
+    #qSlide .kw.gone { visibility: hidden; }   /* 자리는 그대로 비워 둠 */
+    #qAsk { position: relative; }
+    .q-crumb { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none; will-change: transform, opacity; }
 
     #qSlide .q-hint { margin-top: clamp(14px, 2.6dvh, 24px); text-align: center; font-size: 13px; color: #5B8799; opacity: 0; transition: opacity .8s ease; }
     #qSlide .q-hint.on { opacity: 1; }
@@ -541,6 +555,71 @@
     @media (hover:hover) { #qSlide .q-replay:hover { color: #1D5B73; } }
     #qSlide .q-replay-ic { font-size: 15px; display: inline-block; transition: transform .5s ease; }
     #qSlide .q-replay:active .q-replay-ic { transform: rotate(-200deg); }
+
+
+    /* ================= 페이지별 인터랙션 보강 ================= */
+    /* 비활성 페이지의 반복 애니메이션은 멈춤 */
+    .slide:not(.active) *, .slide:not(.active) *::before, .slide:not(.active) *::after { animation-play-state: paused !important; }
+
+    /* 순차 등장 (.seq + --t 지연). 화면을 터치하면 .seq-skip 으로 즉시 완성 */
+    .seq { opacity: 0; transform: translateY(8px); transition: opacity .4s cubic-bezier(.22,1,.36,1), transform .4s cubic-bezier(.22,1,.36,1); }
+    .slide.active .seq { opacity: 1; transform: none; transition-delay: var(--t, 0s); }
+    .slide.seq-skip .seq, .slide.seq-skip .seq * { transition-delay: 0s !important; transition-duration: .01s !important; }
+    .slide.seq-skip .poster::before { transition-delay: 0s !important; transition-duration: .01s !important; }
+
+    /* 5페이지: 가장 차분하게 (6px, 짧게) */
+    .calm .reveal { transform: translateY(6px); transition-duration: .4s; }
+
+    /* 4페이지: 손으로 그린 원 */
+    .pray-w { position: relative; display: inline-block; }
+    .pray-circle { position: absolute; left: -16%; top: -30%; width: 132%; height: 160%; overflow: visible; pointer-events: none; }
+    .pray-circle path { fill: none; stroke: #EE8060; stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .slide.active .pray-circle path { stroke-dashoffset: 0; transition: stroke-dashoffset .6s cubic-bezier(.4,.1,.3,1) .9s; }
+
+    /* 6페이지: 마지막 문장 밑줄 */
+    .steward-ul { display: inline-block; padding-bottom: 4px; background: linear-gradient(#EE8060, #EE8060) 0 100% / 0% 2px no-repeat; }
+    .slide.active .steward-ul { background-size: 100% 2px; transition: background-size .7s cubic-bezier(.4,.1,.3,1) 1s; }
+
+    /* 7페이지: 포스터 포인트 컬러가 채워짐 */
+    .poster { position: relative; z-index: 0; overflow: hidden; border-radius: 18px; padding: 12px 14px; margin-top: 10px; }
+    .poster::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #FDE7DE; transform: scaleX(0); transform-origin: 0 50%; transition: transform .7s cubic-bezier(.4,.1,.3,1); }
+    .slide.active .poster::before { transform: scaleX(1); transition-delay: calc(var(--t, 0s) + .15s); }
+    .poster-copy { font-size: 18px; font-weight: 700; line-height: 1.5; letter-spacing: -.02em; }
+
+    /* 8페이지: 서서히 선명해지는 인용문 */
+    .breath-card { position: relative; overflow: hidden; }
+    .breath-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, rgba(248,205,186,.55), rgba(248,205,186,0) 70%); opacity: 0; transition: opacity 1.1s ease .2s; pointer-events: none; }
+    .slide.active .breath-card::before { opacity: 1; }
+    .breath-card > * { position: relative; }
+    .breath-q { opacity: 0; transform: translateY(4px); transition: opacity .85s ease, transform .85s ease; }
+    .slide.active .breath-q { opacity: 1; transform: none; transition-delay: .4s; }
+
+    /* 9페이지: 흐름 → FLOW */
+    .fl-em { background: linear-gradient(rgba(238,128,96,.32), rgba(238,128,96,.32)) 0 90% / 0% 42% no-repeat; transition: background-size .6s ease; border-radius: 2px; }
+    .slide.active .fl-em { background-size: 100% 42%; transition-delay: calc(var(--t, 0s) + .25s); }
+    .fl-curves { display: block; width: 100%; height: 46px; margin: -4px 0 2px; overflow: visible; }
+    .fl-curves path { fill: none; stroke-width: 1.6; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .slide.active .fl-curves path { stroke-dashoffset: 0; transition: stroke-dashoffset .55s cubic-bezier(.4,.1,.3,1) var(--t, 0s); }
+
+    /* 12페이지: 사역 없는 날 은은한 온기 (한 번) */
+    .rest-card { transition: background-color .9s ease; }
+    .slide.active .rest-card { background-color: #FFF7F1; transition-delay: .5s; }
+    @keyframes restOnce { 0%,100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+    .slide.active .rest-dot { animation: restOnce .8s ease .7s 1 both; }
+
+    /* 13페이지: 선택 피드백 */
+    .vote-btn { transition: transform .12s ease, background-color .25s ease, border-color .25s ease; }
+    .vote-btn:active { transform: scale(.97); }
+    .vote-btn[aria-checked="true"] { border-color: #DC5A3A; background-color: rgba(253,231,222,.7); }
+    @keyframes ckIn { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: none; } }
+    .vote-btn[aria-checked="true"] .vote-check { animation: ckIn .28s cubic-bezier(.22,1,.36,1) both; }
+    #previewText { user-select: text; -webkit-user-select: text; }
+
+    /* 14페이지: 복사 성공 연출 */
+    .cp-check { display: none; }
+    .cp-ok .cp-check { display: block; animation: ckIn .25s ease both; }
+    .cp-ok .cp-ic { display: none; }
+    .outro-fly { position: absolute; inset: 0; z-index: 45; pointer-events: none; overflow: visible; }
 
     @media (prefers-reduced-motion: reduce) {
       #coverSlide .cv-i { animation-delay: 0s !important; }
@@ -634,7 +713,7 @@
                   <path id="cvPathB" d="" mask="url(#cvMaskB)"/>
                 </g>
                 <!-- 종이비행기 : 꼬리 중심이 (0,0), 기수는 +x 방향 -->
-                <g id="cvFly" opacity="0">
+                <g id="cvFly" opacity="1">
                   <g class="cv-bob">
                     <g transform="translate(-20 -4)">
                       <polygon points="178,-12 12,-54 34,2 0,30 38,40" fill="rgba(29,91,115,.20)" filter="url(#cvBlur)" transform="translate(10 30)"/>
@@ -712,7 +791,7 @@
                 <span class="kw kw-g" style="--r:-1.4deg;--y:0px;--x:8px;--fd:7s;--fdl:1.1s"><button type="button" class="kw-b"><span class="kw-t">그리고…<svg class="kw-s" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 6.5 C 22 4, 42 9, 62 6 S 90 5.5, 98 7"/></svg></span></button></span>
               </div>
 
-              <p id="qHint" class="q-hint">하나씩 눌러보세요.</p>
+              <p id="qHint" class="q-hint">잠시, 하나씩 지워볼까요?</p>
             </div>
 
             <!-- 반전: 안부 메시지 (같은 화면 안에서 등장) -->
@@ -742,19 +821,19 @@
           </div>
 
           <div class="space-y-3">
-            <div class="reveal d-1 flex justify-start">
+            <div class="seq flex justify-start" style="--t:.2s">
               <div class="max-w-[82%] px-4 py-3.5 rounded-2xl rounded-tl-md bg-surface border border-borderLine text-[14px] text-ink">
                 “이런 걸 한번 해 볼까요?”
               </div>
             </div>
-            <div class="reveal d-2 flex justify-end">
+            <div class="seq flex justify-end" style="--t:.7s">
               <div class="max-w-[82%] px-4 py-3.5 rounded-2xl rounded-tr-md bg-ink text-white text-[14px] font-medium">
                 “저도 같이 해 볼래요!!”
               </div>
             </div>
           </div>
 
-          <div class="reveal d-3 mt-10 pt-6 border-t border-borderLine">
+          <div class="seq mt-10 pt-6 border-t border-borderLine" style="--t:1.3s">
             <p class="text-[16px] leading-[1.65] text-inkMuted">
               서로의 작은 생각에<br />
               <span class="text-ink font-semibold">마음을 보태는 팀</span>을 꿈꾼다.
@@ -773,7 +852,7 @@
 
           <div class="reveal d-1 my-10">
             <h2 class="text-[44px] font-bold tracking-[-0.03em] text-ink leading-none">
-              기도는?
+              <span class="pray-w">기도는?<svg class="pray-circle" viewBox="0 0 160 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M23.8 20.2 C28.4 18.9 41.1 13.8 51.2 11.9 C61.4 10.0 73.7 8.3 84.7 8.6 C95.6 8.9 107.3 11.2 117.0 13.5 C126.7 15.9 136.9 19.1 143.2 22.9 C149.4 26.8 153.4 32.0 154.4 36.7 C155.4 41.4 153.0 46.5 149.2 51.0 C145.3 55.4 139.4 60.3 131.3 63.4 C123.1 66.6 111.1 68.7 100.2 70.0 C89.2 71.3 76.4 72.2 65.4 71.3 C54.3 70.4 42.9 67.8 33.9 64.8 C25.0 61.9 17.0 57.8 11.9 53.5 C6.7 49.3 3.3 44.0 3.1 39.2 C2.9 34.3 5.2 28.7 10.7 24.4 C16.2 20.2 32.0 15.6 36.2 13.8"/></svg></span>
             </h2>
             <div class="w-10 h-[1.5px] bg-accent mt-5"></div>
           </div>
@@ -787,7 +866,7 @@
         </section>
 
         <!-- [5] 우리는 먼저 공동체입니다. -->
-        <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="5 / 14">
+        <section class="slide calm w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="5 / 14">
           <div class="reveal mb-7">
             <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">05 · Community</span>
             <h2 class="text-[26px] font-bold leading-[1.3] tracking-[-0.02em] text-ink mt-2">
@@ -839,7 +918,7 @@
               “더 잘하고 싶은 내 마음 때문에<br />누군가 무리하고 있지는 않을까?”
             </p>
             <div class="w-8 h-[1px] bg-white/30 my-4"></div>
-            <p class="relative text-[14px] font-semibold text-white">나부터 돌아보자.</p>
+            <p class="relative text-[14px] font-semibold text-white"><span class="steward-ul">나부터 돌아보자.</span></p>
           </div>
         </section>
 
@@ -852,31 +931,31 @@
             </h2>
           </div>
 
-          <div class="reveal d-1 p-5 rounded-3xl bg-surface shadow-card border border-borderLine/60 space-y-3">
-            <div class="flex flex-col items-start">
+          <div id="attSlideBox" class="reveal d-1 p-5 rounded-3xl bg-surface shadow-card border border-borderLine/60 space-y-3">
+            <div class="seq flex flex-col items-start" style="--t:.35s">
               <span class="text-[10px] text-inkSubtle mb-1 ml-1">요청</span>
               <div class="px-4 py-2.5 rounded-2xl rounded-tl-sm bg-skySoft/70 border border-transparent text-[13px] text-ink">
                 포스터 한장 부탁드려요.
               </div>
             </div>
 
-            <div class="flex flex-col items-end">
+            <div class="seq flex flex-col items-end" style="--t:.8s">
               <span class="text-[10px] text-inkSubtle mb-1 mr-1">질문</span>
               <div class="px-4 py-2.5 rounded-2xl rounded-tr-sm bg-accentSoft text-accentDark text-[13px] font-medium">
                 “어떤 분이 오시면 좋겠어요?”
               </div>
             </div>
 
-            <div class="flex flex-col items-start">
+            <div class="seq flex flex-col items-start" style="--t:1.25s">
               <span class="text-[10px] text-inkSubtle mb-1 ml-1">대답</span>
               <div class="px-4 py-2.5 rounded-2xl rounded-tl-sm bg-skySoft/70 border border-transparent text-[13px] text-ink">
                 “혼자 오기 망설이는 분들이요.”
               </div>
             </div>
 
-            <div class="reveal d-3 pt-3 border-t border-borderLine mt-2">
+            <div class="seq poster" style="--t:1.7s">
               <span class="text-[10px] font-display font-semibold tracking-[0.12em] text-accent uppercase">Copy on Poster</span>
-              <p class="text-[16px] font-semibold text-ink mt-1 leading-[1.5]">
+              <p class="poster-copy text-ink mt-1">
                 혼자 오셔도 괜찮아요.<br />입구에서 맞이할게요. ♡
               </p>
             </div>
@@ -892,11 +971,11 @@
             </h2>
           </div>
 
-          <div class="reveal d-1 p-6 rounded-3xl bg-surface shadow-card border border-borderLine/60 text-center">
+          <div class="reveal d-1 breath-card p-6 rounded-3xl bg-surface shadow-card border border-borderLine/60 text-center">
             <div class="mx-auto mb-3 w-9 h-9 rounded-full bg-accentSoft text-accent flex items-center justify-center">
               <i data-lucide="quote" class="w-4 h-4 stroke-[1.75]"></i>
             </div>
-            <p class="text-[16px] font-medium text-ink leading-[1.65]">
+            <p class="breath-q text-[16px] font-medium text-ink leading-[1.65]">
               “처음 온 날,<br />누군가 내 이름을 불러 주었어요.”
             </p>
           </div>
@@ -914,23 +993,30 @@
             <h2 class="text-[20px] font-semibold text-ink mt-2">흐르고</h2>
           </div>
 
-          <div class="reveal d-1 space-y-2.5 text-[15px] text-inkMuted mb-8 pl-1">
-            <p class="drift-1"><span class="text-ink font-semibold">은혜</span>가 흐르고</p>
-            <p class="drift-2 pl-3"><span class="text-ink font-semibold">생각</span>이 흐르고</p>
-            <p class="drift-3 pl-6"><span class="text-ink font-semibold">이야기</span>가 흐르고</p>
-            <p class="drift-4 pl-9"><span class="text-ink font-semibold">사랑</span>이 흐르고...</p>
+          <div class="space-y-2.5 text-[15px] text-inkMuted mb-6 pl-1">
+            <p class="seq" style="--t:.1s"><span class="fl-em text-ink font-semibold" style="--t:.1s">은혜</span>가 흐르고</p>
+            <p class="seq pl-3" style="--t:.3s"><span class="fl-em text-ink font-semibold" style="--t:.3s">생각</span>이 흐르고</p>
+            <p class="seq pl-6" style="--t:.5s"><span class="fl-em text-ink font-semibold" style="--t:.5s">이야기</span>가 흐르고</p>
+            <p class="seq pl-9" style="--t:.7s"><span class="fl-em text-ink font-semibold" style="--t:.7s">사랑</span>이 흐르고...</p>
           </div>
 
-          <div class="reveal d-2 py-7 border-y border-borderLine text-center">
+          <svg class="fl-curves" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" stroke="#EE8060" style="--t:.85s" d="M40 0 C40 26 130 20 150 46"/>
+            <path pathLength="1" stroke="#AED2E3" style="--t:.93s" d="M110 0 C110 24 140 24 150 46"/>
+            <path pathLength="1" stroke="#DC5A3A" style="--t:1.01s" d="M190 0 C190 24 160 24 150 46"/>
+            <path pathLength="1" stroke="#42768B" style="--t:1.09s" d="M260 0 C260 26 170 20 150 46"/>
+          </svg>
+
+          <div class="seq py-6 border-y border-borderLine text-center" style="--t:1.35s">
             <div class="font-display text-[48px] font-bold tracking-[0.12em] text-ink leading-none">
               FLOW
             </div>
-            <p class="font-editorial italic text-[17px] text-accent mt-2">
+            <p class="seq font-editorial italic text-[17px] text-accent mt-2" style="--t:1.75s">
               Let it flow.
             </p>
           </div>
 
-          <p class="reveal d-3 text-center text-[13px] text-inkMuted mt-6">
+          <p class="seq text-center text-[13px] text-inkMuted mt-5" style="--t:2.05s">
             이런 이름은 어떨까? ☆
           </p>
         </section>
@@ -1136,7 +1222,7 @@
                 document.write(Array.from({length: 12}, (_, i) => {
                   const rest = i === 5 || i === 11;
                   return `<div class="flex flex-col items-center gap-1">
-                    <span class="w-full aspect-square rounded-full ${rest ? 'bg-accent' : 'bg-accentSoft border border-accent/15'}"></span>
+                    <span class="w-full aspect-square rounded-full ${rest ? 'bg-accent rest-dot' : 'bg-accentSoft border border-accent/15'}"></span>
                     <span class="font-display text-[9px] tabular-nums ${rest ? 'text-accent font-semibold' : 'text-inkSubtle'}">${i + 1}</span>
                   </div>`;
                 }).join(''));
@@ -1148,7 +1234,7 @@
             </div>
           </div>
 
-          <div class="reveal d-2 p-6 rounded-3xl bg-surface shadow-card border border-borderLine/60">
+          <div class="reveal d-2 rest-card p-6 rounded-3xl bg-surface shadow-card border border-borderLine/60">
             <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-accent bg-accentSoft px-2.5 py-1 rounded-full mb-4">
               사역 없는 날 ♡
             </span>
@@ -1250,10 +1336,12 @@
             <div class="flex gap-2">
               <button
                 type="button"
+                id="copyBtn"
                 onclick="copyForKakao()"
                 class="flex-1 py-4 rounded-full bg-accent text-white text-[13px] font-semibold flex items-center justify-center gap-2 shadow-[0_12px_24px_-10px_rgba(220,90,58,0.75)] hover:bg-accentDark transition active:scale-[0.99]"
               >
-                <i data-lucide="copy" class="w-4 h-4 stroke-[1.75]"></i>
+                <i data-lucide="copy" class="cp-ic w-4 h-4 stroke-[1.75]"></i>
+                <svg class="cp-check w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"/></svg>
                 <span>카톡 답변 복사하기</span>
               </button>
               <button
@@ -1382,7 +1470,6 @@
 
     function init() {
       if (window.lucide) lucide.createIcons();
-      cvSetup();
       document.getElementById('cvHint').addEventListener('click', flyFromCover);
       cvSvg.querySelector('.cv-hit').addEventListener('click', flyFromCover);
       buildToc();
@@ -1456,7 +1543,7 @@
         // 보이지 않는 페이지는 탭 이동/스크린리더에서 제외
         s.inert = !active;
         s.setAttribute('aria-hidden', active ? 'false' : 'true');
-        if (active) s.scrollTop = 0;
+        if (active) s.scrollTop = 0; else s.classList.remove('seq-skip');
       });
 
       currentPageText.textContent = String(currentSlide + 1).padStart(2, '0');
@@ -1566,6 +1653,7 @@
       clearTimeout(cv.timer); cv.timer = 0;
     }
     function cvFinal() {          // 정착 상태 (애니메이션 없이)
+      if (!cv.end) cvSetup();
       const e = cv.end;
       cvReveal(cvMaskA, cv.LA, cv.LA);
       cvReveal(cvMaskB, cv.LB, 0);
@@ -1584,26 +1672,9 @@
       cv.raf = requestAnimationFrame(tick);
     }
 
-    function cvIntro() {
-      cvCancel();
-      cvSlide.classList.remove('cv-armed', 'cv-live');
-      cvReveal(cvMaskA, cv.LA, 0); cvReveal(cvMaskB, cv.LB, 0);
-      cvFly.setAttribute('opacity', 0);
-      if (reduceMotion()) { cvFinal(); cv.introDone = true; return; }
-      cv.state = 'intro';
-      cv.timer = setTimeout(() => {          // 문구들이 등장한 뒤 종이비행기 비행 시작
-        cv.timer = 0;
-        cvTween(1150, (t) => {
-          const k = cvEase.out(t), len = cv.LA * k, p = cvAt(cvPathA, len, cv.LA);
-          cvReveal(cvMaskA, cv.LA, len);
-          cvPlace(p.x, p.y, p.deg, .82 + .18 * k, Math.min(1, t * 8));
-        }, () => { cvFinal(); cv.introDone = true; });
-      }, 800);
-    }
-
     function cvLaunch(target) {
       if (cv.state === 'launch' || cv.state === 'gone' || Date.now() < navLockUntil) return false;
-      if (cv.state === 'intro' || cv.state === 'init') { cvCancel(); cvFinal(); cv.introDone = true; }
+      if (currentSlide !== 0) return false;
       cv.state = 'launch';
       cvSlide.classList.remove('cv-armed', 'cv-live');
       navLockUntil = Date.now() + 850;
@@ -1621,7 +1692,7 @@
           const ox = -bx * 14 * (1 - k), oy = -by * 14 * (1 - k);
           cvPlace(p.x + ox, p.y + oy, p.deg - 2 * (1 - k), .96 + .7 * k, t > .8 ? 1 - (t - .8) / .2 : 1);
           if (!went && t > .3) { went = true; goToSlide(target); }
-        }, () => { cv.state = 'gone'; cvFly.setAttribute('opacity', 0); });
+        }, () => { if (currentSlide === 0) cvFinal(); else { cv.state = 'gone'; cvFly.setAttribute('opacity', 0); } });
       });
       return true;
     }
@@ -1631,12 +1702,13 @@
     }
     function flyFromCover() { cvLaunch(1); }
 
+    cvSetup(); cvFinal(); cv.introDone = true;   // 첫 화면부터 비행기는 최종 위치에 있음
+
+    // 비행기는 처음부터(그리고 돌아왔을 때도) 이미 도착한 상태. 입장 애니메이션 없음.
     function cvOnPage(active) {
       if (active) {
-        if (cv.state === 'gone') { cvFinal(); cvFly.style.animation = 'cvUp .6s ease both'; setTimeout(() => { cvFly.style.animation = ''; }, 650); }
-        else if (!cv.introDone && cv.state !== 'intro') cvIntro();
-      } else if (cv.state === 'intro') {
-        cvCancel(); cvFinal(); cv.introDone = true;
+        if (cv.state === 'launch') return;           // 발사 중에는 건드리지 않음
+        cvCancel(); cvFinal();
       }
     }
 
@@ -1647,7 +1719,8 @@
     const qHint = document.getElementById('qHint');
     const qChips = Array.from(qSlide.querySelectorAll('.kw'));
     const qTimers = new Set();
-    let qState = 'off';   // off | in | idle | touched | ending | msg
+    let qState = 'off';   // off | in | idle | touched | second | ending | msg
+    let qFinishing = false;
 
     function qLater(fn, ms) {
       const t = setTimeout(() => { qTimers.delete(t); fn(); }, ms);
@@ -1656,20 +1729,105 @@
     }
     function qClear() { qTimers.forEach(clearTimeout); qTimers.clear(); }
     function qSetView(v) { qSlide.dataset.q = v; }
-    function qStrike(chip) { chip.classList.remove('nudge'); chip.classList.add('struck'); }
 
+    // 취소선 2줄: 손으로 그은 듯 미세하게 흔들리는 path (키워드마다 다르게)
+    const qRnd = (a, b) => a + Math.random() * (b - a);
+    function qWobble(y, rev) {
+      const xs = rev ? [98, 78, 58, 36, 2] : [2, 22, 42, 64, 98];
+      const j = () => (y + qRnd(-2.4, 2.4)).toFixed(1);
+      return `M${xs[0]} ${j()} C${xs[1]} ${j()}, ${xs[2]} ${j()}, ${xs[2] - (rev ? 4 : -4)} ${j()} S${xs[3]} ${j()}, ${xs[4]} ${j()}`;
+    }
+    qChips.forEach(c => {
+      const svg = c.querySelector('.kw-s');
+      svg.setAttribute('viewBox', '0 0 100 22');
+      svg.innerHTML = `<path pathLength="1" d="${qWobble(7.5, false)}"/><path pathLength="1" d="${qWobble(14.5, true)}"/>`;
+      c._paths = svg.querySelectorAll('path');
+      c._raf = 0;
+    });
+
+    function qChipReset(c) {
+      cancelAnimationFrame(c._raf); c._raf = 0;
+      c.classList.remove('on', 'press', 'erasing', 'gone', 'nudge');
+      c.style.removeProperty('--mp');
+      c.dataset.e = '';
+      c._paths.forEach(p => { p.style.strokeDashoffset = 1; });
+      const b = c.querySelector('.kw-b'); b.disabled = false; b.removeAttribute('aria-hidden');
+    }
     function qReset() {
       qClear();
-      qChips.forEach(c => c.classList.remove('on', 'struck', 'nudge'));
+      qChips.forEach(qChipReset);
+      qSlide.querySelectorAll('.q-crumb').forEach(n => n.remove());
+      qFinishing = false;
       qHint.classList.remove('on');
       qAsk.inert = false; qMsg.inert = true;
       qSetView('pre');
     }
-    function qArmAuto(ms) {
-      qLater(qEnd, ms);
-      qLater(() => {           // 아직 아무것도 안 눌렀다면 첫 키워드가 살짝 움직여 터치를 유도
-        if (qState === 'idle') qChips[0].classList.add('nudge');
-      }, Math.max(0, ms - 3000));
+
+    // 지우개 가루: 2~4px, 브랜드 컬러, 3~5개
+    function qCrumbs(chip) {
+      if (reduceMotion() || !chip.animate) return;
+      const host = qAsk.getBoundingClientRect(), r = chip.getBoundingClientRect();
+      const colors = ['#EE8060', '#F8CDBA', '#AED2E3', '#DC5A3A', '#F8CDBA'];
+      const n = 3 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < n; i++) {
+        const d = document.createElement('span');
+        const sz = 2 + Math.round(Math.random() * 2);
+        d.className = 'q-crumb';
+        d.style.cssText = `width:${sz}px;height:${sz}px;background:${colors[i % colors.length]}`;
+        const x = r.left - host.left + r.width * (.55 + Math.random() * .4), y = r.top - host.top + r.height * (.45 + Math.random() * .4);
+        qAsk.appendChild(d);
+        const an = d.animate([
+          { transform: `translate(${x}px,${y}px)`, opacity: 1 },
+          { transform: `translate(${x + qRnd(-10, 14)}px,${y + qRnd(10, 22)}px)`, opacity: 0 }
+        ], { duration: 520 + Math.random() * 160, easing: 'cubic-bezier(.3,.1,.5,1)', fill: 'forwards' });
+        an.onfinish = () => d.remove();
+      }
+    }
+
+    // 한 개 지우기: 눌림(0~100) → 취소선 2줄(100~350) → 왼쪽에서 오른쪽으로 지워짐(350~700)
+    // opts.fast = 도미노로 지워지는 키워드는 조금 더 빠르게
+    function qErase(chip, opts, done) {
+      if (chip.dataset.e) return;
+      chip.dataset.e = 'busy';
+      const btn = chip.querySelector('.kw-b');
+      btn.disabled = true; btn.setAttribute('aria-hidden', 'true');
+      document.getElementById('qLive').textContent = `${chip.querySelector('.kw-t').textContent} 지웠어요`;
+      const fast = opts && opts.fast;
+      const T = fast ? { p: 60, s1: 170, s2: 230, e: 470 } : { p: 100, s1: 220, s2: 350, e: 700 };
+      const finish = () => {
+        chip.classList.remove('press', 'erasing'); chip.classList.add('gone');
+        chip.dataset.e = 'done'; chip._raf = 0;
+        done && done();
+      };
+      chip.classList.add('press');
+      if (reduceMotion()) { finish(); return; }
+      const w = chip.offsetWidth, pad = 14;
+      const eEase = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      const t0 = performance.now();
+      const tick = (now) => {
+        const t = now - t0;
+        if (t >= T.p) chip.classList.remove('press');
+        const k1 = Math.max(0, Math.min(1, (t - T.p) / (T.s1 - T.p)));
+        const k2 = Math.max(0, Math.min(1, (t - T.s1) / (T.s2 - T.s1)));
+        chip._paths[0].style.strokeDashoffset = 1 - k1;
+        chip._paths[1].style.strokeDashoffset = 1 - k2;
+        if (t >= T.s2) {
+          if (!chip.classList.contains('erasing')) { chip.classList.add('erasing'); }
+          const k = Math.min(1, (t - T.s2) / (T.e - T.s2));
+          const edge = (pad - 8) + (w - pad * 2 + 16) * eEase(k);   // 경계선 위치(px)
+          chip.style.setProperty('--mp', `${(edge - 1.5 * w).toFixed(1)}px`);
+          if (k >= 1) { qCrumbs(chip); finish(); return; }
+        }
+        chip._raf = requestAnimationFrame(tick);
+      };
+      chip._raf = requestAnimationFrame(tick);
+    }
+
+    function qArmAuto() {
+      qLater(() => {           // 키워드 등장 후 3초: 터치 힌트
+        if (qState === 'idle') { const c = qChips.find(x => !x.dataset.e); if (c) c.classList.add('nudge'); }
+      }, 3000);
+      qLater(() => { if (qState === 'idle') qEnd(); }, 7000);   // 약 7초 뒤 자동 지우기
     }
     function qEnter() {
       qReset();
@@ -1686,25 +1844,29 @@
       const done = rm ? 0 : 700 + last * 100 + 450 + 600;
       qLater(() => qHint.classList.add('on'), rm ? 0 : done - 100);
       qLater(() => {
-        if (qState === 'in') { qState = 'idle'; qArmAuto(6000); }
+        if (qState === 'in') { qState = 'idle'; qArmAuto(); }
       }, done);
     }
     qChips.forEach(c => {
       c.querySelector('.kw-b').addEventListener('click', () => qTap(c));
     });
     function qTap(chip) {
-      if (chip.classList.contains('struck')) return;
+      if (chip.dataset.e) return;                    // 이미 지웠거나 지우는 중
+      const rm = reduceMotion();
       if (qState === 'in' || qState === 'idle') {
-        qClear();                         // 자동 전환 타이머 초기화
+        qClear();                                    // 자동 타이머 취소
         qState = 'touched';
-        qStrike(chip);
         qHint.classList.remove('on');
-        qLater(qEnd, 5000);               // 이후 조작이 없으면 약 5초 뒤 자동 진행
-        // 아직 등장 중인 키워드도 모두 보이도록 보장
-        qChips.forEach(c => c.classList.add('on'));
+        qChips.forEach(c => c.classList.add('on'));  // 등장 중이던 키워드도 모두 보이게
+        chip.classList.remove('nudge');
+        qErase(chip, null, () => {                   // 첫 키워드를 지운 뒤 5초간 조작이 없을 때만 자동 진행
+          if (qState === 'touched') qLater(qEnd, rm ? 0 : 5000);
+        });
       } else if (qState === 'touched') {
-        qStrike(chip);
-        qEnd();
+        qClear();
+        qState = 'second';
+        chip.classList.remove('nudge');
+        qErase(chip, null, () => qLater(qEnd, rm ? 0 : 400));   // 두 번째가 끝나고 400ms 머문 뒤 나머지 도미노
       }
     }
     function qEnd() {
@@ -1713,17 +1875,22 @@
       qState = 'ending';
       qHint.classList.remove('on');
       const rm = reduceMotion();
-      const gap = rm ? 0 : 140;
       qChips.forEach(c => c.classList.add('on'));
-      const rest = qChips.filter(c => !c.classList.contains('struck'));
-      rest.forEach((c, i) => qLater(() => qStrike(c), 200 + i * gap));
-      const struckDone = 200 + rest.length * gap + (rm ? 0 : 650);
-      qLater(() => qSetView('fade'), struckDone);                // 키워드·질문이 천천히 희미해짐
-      qLater(() => {                                             // 약 0.5초의 의도적인 여백 뒤 안부 메시지
+      const rest = qChips.filter(c => !c.dataset.e);
+      rest.forEach((c, i) => qLater(() => qErase(c, { fast: true }, qCheckDone), rm ? 0 : i * 130));
+      qCheckDone();
+    }
+    function qCheckDone() {
+      if (qState !== 'ending' || qFinishing) return;
+      if (!qChips.every(c => c.dataset.e === 'done')) return;
+      qFinishing = true;
+      const rm = reduceMotion();
+      qLater(() => qSetView('fade'), rm ? 0 : 500);              // 모두 사라진 뒤 약 0.5초 여백
+      qLater(() => {
         qAsk.inert = true; qMsg.inert = false;
         qSetView('msg'); qState = 'msg';
         document.getElementById('qLive').textContent = '다들, 잘 지내고 계세요? 무엇을 함께할지 고민하다가 함께할 여러분의 안부가 궁금해졌어요.';
-      }, struckDone + (rm ? 0 : 1200 + 500));
+      }, rm ? 0 : 500 + 900 + 200);
     }
     function qReplay() {
       document.getElementById('qLive').textContent = '';
@@ -1944,8 +2111,21 @@
       store.set('flow_vote', option);
       restoreVoteUI();
       updatePreview();
-      if (option === 'new') setTimeout(() => newNameInput.focus({ preventScroll: true }), 250);
+      if (option === 'new') setTimeout(() => { newNameInput.focus({ preventScroll: true }); keepInView(newNameInput); }, 300);
     }
+
+    // 모바일 키보드에 입력창이 가려지지 않도록
+    function keepInView(el) {
+      setTimeout(() => { try { el.scrollIntoView({ block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' }); } catch (e) {} }, 320);
+    }
+    [replyInput, newNameInput].forEach(el => {
+      el.addEventListener('focus', () => keepInView(el));
+      el.addEventListener('blur', () => { setTimeout(() => { if (!/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) window.scrollTo(0, 0); }, 100); });
+    });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', () => {
+      const a = document.activeElement;
+      if (a && /INPUT|TEXTAREA/.test(a.tagName)) keepInView(a);
+    });
 
     function restoreVoteUI() {
       document.querySelectorAll('.vote-btn').forEach(btn => {
@@ -2008,9 +2188,60 @@
       return ok;
     }
 
+    let outroBusy = false;
     async function copyForKakao() {
       const ok = await copyText(buildReplyText());
-      showToast(ok ? '복사되었어요. 단톡방에 붙여넣어 주세요!' : '복사가 안 됐어요. 미리보기를 길게 눌러 복사해 주세요.');
+      if (!ok) {   // 실패: 성공 연출 없이 수동 복사 안내 (미리보기를 선택해 둠)
+        try { const r = document.createRange(); r.selectNodeContents(document.getElementById('previewText')); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (e) {}
+        showToast('복사가 안 됐어요. 미리보기를 길게 눌러 복사해 주세요.');
+        return;
+      }
+      const btn = document.getElementById('copyBtn');
+      showToast('마음을 담아 주셔서 고마워요.\n카톡방에 붙여넣어 주세요.\n\nLet it flow.', true);
+      if (outroBusy) return;
+      outroBusy = true;
+      btn.classList.add('cp-ok');
+      setTimeout(() => { btn.classList.remove('cp-ok'); }, 1800);
+      outroFly(btn, () => { outroBusy = false; });
+    }
+
+    // 첫 페이지의 종이비행기가 다시 출발: 버튼 → 오른쪽 위, 짧은 점선 경로가 나타났다 사라짐 (약 1초)
+    function outroFly(btn, done) {
+      if (reduceMotion()) { done(); return; }
+      const app = document.getElementById('app'), ar = app.getBoundingClientRect(), br = btn.getBoundingClientRect();
+      const W = ar.width, H = ar.height;
+      const sx = br.left - ar.left + br.width * .5, sy = br.top - ar.top + br.height * .5;
+      const ex = W + 70, ey = Math.max(-70, sy - 330);
+      const NS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'outro-fly'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('aria-hidden', 'true');
+      const d = `M${sx} ${sy} C${sx + (ex - sx) * .35} ${sy - 10} ${sx + (ex - sx) * .7} ${sy - (sy - ey) * .35} ${ex} ${ey}`;
+      svg.innerHTML = `<defs><mask id="ofM" maskUnits="userSpaceOnUse" x="-100" y="-100" width="${W + 200}" height="${H + 200}"><path id="ofMP" d="${d}" stroke="#fff" stroke-width="8" fill="none"/></mask></defs>
+        <path id="ofP" d="${d}" mask="url(#ofM)" fill="none" stroke="#EE8060" stroke-opacity=".75" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 7"/>
+        <g id="ofG"><g transform="translate(-20 -4) scale(.25)">
+          <polygon points="178,-12 12,-54 34,2" fill="#FF9675"/><polygon points="178,-12 34,2 0,30" fill="#F47752"/>
+          <polygon points="178,-12 0,30 38,40" fill="#E45B35"/><polygon points="34,2 0,30 38,40" fill="#BC4526"/></g></g>`;
+      app.appendChild(svg);
+      const path = svg.querySelector('#ofP'), mp = svg.querySelector('#ofMP'), g = svg.querySelector('#ofG');
+      const L = path.getTotalLength(); mp.style.strokeDasharray = L; mp.style.strokeDashoffset = L;
+      const t0 = performance.now(), TOTAL = 950, BACK = 100;
+      const tick = (now) => {
+        const t = now - t0;
+        if (t >= TOTAL) { svg.remove(); done(); return; }
+        const k = Math.max(0, Math.min(1, (t - BACK) / (TOTAL - BACK - 120)));
+        const e = k * k * (1.4 - .4 * k);           // 가속
+        const len = L * Math.min(1, e);
+        const p = path.getPointAtLength(len), q = path.getPointAtLength(Math.min(L, len + 3));
+        const ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+        const back = t < BACK ? Math.sin((t / BACK) * Math.PI) * 5 : 0;
+        g.setAttribute('transform', `translate(${(p.x - back).toFixed(1)} ${p.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+        g.setAttribute('opacity', t < 60 ? t / 60 : 1);
+        mp.style.strokeDashoffset = L - len;
+        svg.style.opacity = t > TOTAL - 250 ? Math.max(0, (TOTAL - t) / 250) : 1;
+        requestAnimationFrame(tick);
+      };
+      g.setAttribute('opacity', 0);
+      requestAnimationFrame(tick);
     }
 
     async function shareReply() {
@@ -2028,12 +2259,15 @@
     }
 
     let toastTimer;
-    function showToast(msg) {
+    function showToast(msg, multi) {
       const t = document.getElementById('toast');
       t.textContent = msg;
+      t.style.whiteSpace = multi ? 'pre-line' : 'nowrap';
+      t.style.textAlign = multi ? 'center' : '';
+      t.style.lineHeight = multi ? '1.6' : '';
       t.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+      toastTimer = setTimeout(() => t.classList.remove('show'), multi ? 4200 : 2600);
     }
 
     // ---------- 목차 ----------
@@ -2063,6 +2297,12 @@
     }
 
     // ---------- 스와이프 (손가락을 따라 움직임) ----------
+    // 순차 등장 중 화면을 한 번 터치하면 남은 연출을 바로 완성
+    slider.addEventListener('click', (e) => {
+      const sl = e.target.closest('.slide');
+      if (sl && sl.classList.contains('active') && sl.querySelector('.seq')) sl.classList.add('seq-skip');
+    });
+
     function setupSwipe() {
       const viewport = document.getElementById('viewport');
       let startX = 0, startY = 0, dx = 0, tracking = false, decided = false, horizontal = false;
