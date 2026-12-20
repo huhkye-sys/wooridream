@@ -80,6 +80,59 @@
     .slide { overscroll-behavior: contain; padding-bottom: calc(8.5rem + env(safe-area-inset-bottom)) !important; }
     .slide-track { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 
+
+    /* ===== 인터랙션 업그레이드 (2·4·6·9·11페이지) ===== */
+    /* P4: 꾹 눌러 기도 */
+    .pray-w { cursor: pointer; touch-action: none; -webkit-touch-callout: none; transition: transform .12s linear; transform: scale(calc(1 + var(--p, 0) * .08)); transform-origin: 30% 60%; }
+    #prayLine { filter: blur(calc((1 - var(--p, 0)) * 7px)); opacity: calc(.3 + var(--p, 0) * .7); will-change: filter, opacity; }
+    #prayLine.done { filter: none; opacity: 1; transition: filter .4s ease; }
+    .pray-glow { position: absolute; left: 50%; top: 52%; width: 150%; aspect-ratio: 1; margin: 0; transform: translate(-50%, -50%) scale(calc(.3 + var(--p, 0) * 1.1)); border-radius: 50%; pointer-events: none; z-index: -1;
+      background: radial-gradient(circle, rgba(248,205,186,.85), rgba(248,205,186,0) 68%); opacity: calc(var(--p, 0) * 1); }
+    .pray-hint { font-size: 12px; font-weight: 600; color: #5B8799; letter-spacing: -.01em; display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; }
+    .pray-hint i { width: 8px; height: 8px; border-radius: 50%; background: #DC5A3A; animation: prayPulse 1.6s ease-in-out infinite; }
+    .pray-hint.done i { animation: none; opacity: .5; }
+    @keyframes prayPulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.9); opacity: .25; } }
+
+    /* P6: 밀어서 돌아보기 */
+    .stw { position: relative; height: 56px; border-radius: 9999px; background: #DDECF3; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .stw-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, #F8CDBA, #EE8060); border-radius: 9999px; }
+    .stw-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-left: 40px; font-size: 13px; font-weight: 600; color: #42768B; letter-spacing: -.01em; pointer-events: none; transition: opacity .2s; }
+    .stw-label::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,.7) 50%, transparent 65%); transform: translateX(-100%); animation: stwShine 2.6s ease-in-out infinite; }
+    @keyframes stwShine { 0%, 30% { transform: translateX(-100%); } 80%, 100% { transform: translateX(100%); } }
+    .stw-h { position: absolute; left: 5px; top: 5px; width: 46px; height: 46px; border-radius: 50%; background: #fff; color: #DC5A3A; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px -4px rgba(29,91,115,.45); font-size: 18px; font-weight: 700; cursor: grab; touch-action: none; }
+    .stw.snap .stw-h, .stw.snap .stw-fill { transition: transform .35s cubic-bezier(.22,1,.36,1), width .35s cubic-bezier(.22,1,.36,1); }
+    .stw.done .stw-label { color: #fff; padding-left: 0; }
+    .stw.done .stw-label::after { display: none; }
+    .stw.done .stw-h { background: #DC5A3A; color: #fff; }
+    .stw-card .stw-q { transition: opacity .6s ease, transform .6s ease; }
+    .stw-card.stw-on .stw-q { opacity: .45; transform: scale(.98); }
+    .stw-card .stw-me { display: inline-block; transition: transform .6s cubic-bezier(.34,1.6,.5,1), color .4s ease; transform-origin: left center; }
+    .stw-card.stw-on .stw-me { transform: scale(1.18); color: #F8CDBA; }
+
+    /* P9: 단어를 눌러 FLOW 채우기 */
+    .fl-em[data-fl] { cursor: pointer; padding: 3px 4px; margin: -3px -4px; touch-action: manipulation; }
+    .fl-em.on { background-size: 100% 100% !important; color: #B4421F; transition-delay: 0s !important; animation: flPop .5s cubic-bezier(.34,1.8,.5,1); }
+    @keyframes flPop { 0% { transform: scale(1); } 40% { transform: scale(1.25) rotate(-3deg); } 100% { transform: scale(1); } }
+    .fl-drop { position: absolute; width: 9px; height: 9px; border-radius: 50%; pointer-events: none; z-index: 5; }
+    .fl-word { background: linear-gradient(90deg, #EE8060, #DC5A3A) 0 0 / calc(var(--n, 0) * 25%) 100% no-repeat, #1D5B73;
+      -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; transition: background-size .7s cubic-bezier(.22,1,.36,1); display: inline-block; }
+    .fl-word.full { animation: flWave 1s ease both; }
+    @keyframes flWave { 0% { transform: scale(1); letter-spacing: .12em; } 40% { transform: scale(1.1); letter-spacing: .2em; } 100% { transform: scale(1); letter-spacing: .12em; } }
+    .fl-hint { text-align: center; font-size: 12px; color: #5B8799; font-weight: 600; margin-top: 10px; min-height: 18px; transition: color .3s; }
+    .fl-hint.full { color: #DC5A3A; }
+
+    /* P2: 마음 날씨 체크인 */
+    #qSlide .q-mood { display: flex; gap: 8px; margin-top: clamp(16px, 3dvh, 26px); }
+    #qSlide .q-mood button { flex: 1; min-height: 62px; border-radius: 18px; background: rgba(255,255,255,.7); border: 1.5px solid transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 22px; touch-action: manipulation; transition: transform .35s cubic-bezier(.34,1.7,.5,1), background-color .25s, border-color .25s; }
+    #qSlide .q-mood button span { font-size: 10.5px; font-weight: 600; color: #42768B; letter-spacing: -.01em; }
+    #qSlide .q-mood button:active { transform: scale(.92); }
+    #qSlide .q-mood button.on { background: #FDE7DE; border-color: #EE8060; transform: translateY(-4px) scale(1.06); }
+    #qSlide .q-mood-msg { min-height: 20px; margin-top: 10px; font-size: 13px; color: #DC5A3A; font-weight: 600; letter-spacing: -.01em; }
+
+    /* P11: 봉투 기울기 + 봉인 파티클 */
+    .lt-env { transition: transform .25s ease-out; will-change: transform; }
+    .lt-spark { position: absolute; left: 50%; top: 58%; width: 7px; height: 7px; border-radius: 50%; pointer-events: none; z-index: 10; }
+
     :focus-visible { outline: 2px solid #DC5A3A; outline-offset: 2px; border-radius: 10px; }
 
     .slide-track {
@@ -815,7 +868,14 @@
                 <span class="q-ul">잘 지내고 계세요?<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8 C 38 3, 70 12, 105 7 S 168 4, 197 8"/></svg></span>
               </h2>
               <p class="m-i q-body" style="--d:3.2s">무엇을 함께할지 고민하다가<br />함께할 여러분의 안부가 궁금해졌어요.</p>
-              <button type="button" id="qReplay" class="m-i q-replay" style="--d:4s" onclick="qReplay()">
+              <div class="m-i q-mood" style="--d:4s" role="group" aria-label="요즘 마음 날씨">
+                <button type="button" data-mood="맑음">☀️<span>맑음</span></button>
+                <button type="button" data-mood="구름">⛅<span>구름 조금</span></button>
+                <button type="button" data-mood="비">🌧️<span>비</span></button>
+                <button type="button" data-mood="폭풍">⛈️<span>폭풍</span></button>
+              </div>
+              <p id="qMoodMsg" class="q-mood-msg" aria-live="polite"></p>
+              <button type="button" id="qReplay" class="m-i q-replay" style="--d:5s" onclick="qReplay()">
                 <span>다시 보기</span><span aria-hidden="true" class="q-replay-ic">↻</span>
               </button>
             </div>
@@ -864,16 +924,17 @@
 
           <div class="reveal d-1 my-10">
             <h2 class="text-[44px] font-bold tracking-[-0.03em] text-ink leading-none">
-              <span class="pray-w">기도는?<svg class="pray-circle" viewBox="0 0 160 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M23.8 20.2 C28.4 18.9 41.1 13.8 51.2 11.9 C61.4 10.0 73.7 8.3 84.7 8.6 C95.6 8.9 107.3 11.2 117.0 13.5 C126.7 15.9 136.9 19.1 143.2 22.9 C149.4 26.8 153.4 32.0 154.4 36.7 C155.4 41.4 153.0 46.5 149.2 51.0 C145.3 55.4 139.4 60.3 131.3 63.4 C123.1 66.6 111.1 68.7 100.2 70.0 C89.2 71.3 76.4 72.2 65.4 71.3 C54.3 70.4 42.9 67.8 33.9 64.8 C25.0 61.9 17.0 57.8 11.9 53.5 C6.7 49.3 3.3 44.0 3.1 39.2 C2.9 34.3 5.2 28.7 10.7 24.4 C16.2 20.2 32.0 15.6 36.2 13.8"/></svg></span>
+              <span class="pray-w" id="prayW" role="button" tabindex="0" aria-label="꾹 눌러서 기도하기"><span class="pray-glow" aria-hidden="true"></span>기도는?<svg class="pray-circle" viewBox="0 0 160 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M23.8 20.2 C28.4 18.9 41.1 13.8 51.2 11.9 C61.4 10.0 73.7 8.3 84.7 8.6 C95.6 8.9 107.3 11.2 117.0 13.5 C126.7 15.9 136.9 19.1 143.2 22.9 C149.4 26.8 153.4 32.0 154.4 36.7 C155.4 41.4 153.0 46.5 149.2 51.0 C145.3 55.4 139.4 60.3 131.3 63.4 C123.1 66.6 111.1 68.7 100.2 70.0 C89.2 71.3 76.4 72.2 65.4 71.3 C54.3 70.4 42.9 67.8 33.9 64.8 C25.0 61.9 17.0 57.8 11.9 53.5 C6.7 49.3 3.3 44.0 3.1 39.2 C2.9 34.3 5.2 28.7 10.7 24.4 C16.2 20.2 32.0 15.6 36.2 13.8"/></svg></span>
             </h2>
             <div class="w-10 h-[1.5px] bg-accent mt-5"></div>
           </div>
 
           <div class="reveal d-2">
-            <p class="text-[17px] leading-[1.65] text-ink tracking-[-0.01em]">
+            <p id="prayLine" class="text-[17px] leading-[1.65] text-ink tracking-[-0.01em]">
               아무리 훌륭한 기획과 전략도<br />
               <span class="font-semibold text-accent">기도를 대신할 수 없다.</span>
             </p>
+            <p id="prayHint" class="pray-hint"><i aria-hidden="true"></i><span>“기도는?”을 꾹 눌러 보세요</span></p>
           </div>
         </section>
 
@@ -924,13 +985,20 @@
             </p>
           </div>
 
-          <div class="reveal d-1 p-6 rounded-2xl bg-ink text-white relative overflow-hidden">
+          <div id="stwCard" class="stw-card reveal d-1 p-6 rounded-2xl bg-ink text-white relative overflow-hidden">
             <i data-lucide="quote" class="absolute -right-2 -top-2 w-20 h-20 text-white/[0.06] stroke-[1.25]" aria-hidden="true"></i>
-            <p class="relative text-[16px] leading-[1.65] font-medium tracking-[-0.01em] text-slate-100">
+            <p class="stw-q relative text-[16px] leading-[1.65] font-medium tracking-[-0.01em] text-slate-100">
               “더 잘하고 싶은 내 마음 때문에<br />누군가 무리하고 있지는 않을까?”
             </p>
             <div class="w-8 h-[1px] bg-white/30 my-4"></div>
-            <p class="relative text-[14px] font-semibold text-white"><span class="steward-ul">나부터 돌아보자.</span></p>
+            <p class="relative text-[14px] font-semibold text-white"><span class="steward-ul stw-me">나부터 돌아보자.</span></p>
+          </div>
+          <div class="reveal d-2 mt-5">
+            <div id="stw" class="stw" role="button" tabindex="0" aria-label="오른쪽으로 밀어서 나부터 돌아보기">
+              <div class="stw-fill"></div>
+              <div class="stw-label"><span id="stwLabel">밀어서 나부터 돌아보기</span></div>
+              <div class="stw-h" id="stwH" aria-hidden="true">→</div>
+            </div>
           </div>
         </section>
 
@@ -1006,10 +1074,10 @@
           </div>
 
           <div class="space-y-2.5 text-[15px] text-inkMuted mb-6 pl-1">
-            <p class="seq" style="--t:.1s"><span class="fl-em text-ink font-semibold" style="--t:.1s">은혜</span>가 흐르고</p>
-            <p class="seq pl-3" style="--t:.3s"><span class="fl-em text-ink font-semibold" style="--t:.3s">생각</span>이 흐르고</p>
-            <p class="seq pl-6" style="--t:.5s"><span class="fl-em text-ink font-semibold" style="--t:.5s">이야기</span>가 흐르고</p>
-            <p class="seq pl-9" style="--t:.7s"><span class="fl-em text-ink font-semibold" style="--t:.7s">사랑</span>이 흐르고...</p>
+            <p class="seq" style="--t:.1s"><span class="fl-em text-ink font-semibold" data-fl role="button" tabindex="0" style="--t:.1s">은혜</span>가 흐르고</p>
+            <p class="seq pl-3" style="--t:.3s"><span class="fl-em text-ink font-semibold" data-fl role="button" tabindex="0" style="--t:.3s">생각</span>이 흐르고</p>
+            <p class="seq pl-6" style="--t:.5s"><span class="fl-em text-ink font-semibold" data-fl role="button" tabindex="0" style="--t:.5s">이야기</span>가 흐르고</p>
+            <p class="seq pl-9" style="--t:.7s"><span class="fl-em text-ink font-semibold" data-fl role="button" tabindex="0" style="--t:.7s">사랑</span>이 흐르고...</p>
           </div>
 
           <svg class="fl-curves" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true">
@@ -1020,10 +1088,8 @@
           </svg>
 
           <div class="seq py-6 border-y border-borderLine text-center" style="--t:1.35s">
-            <div class="font-display text-[48px] font-bold tracking-[0.12em] text-ink leading-none">
-              FLOW
-            </div>
-            <p class="seq font-editorial italic text-[17px] text-accent mt-2" style="--t:1.75s">
+            <div id="flWord" class="fl-word font-display text-[48px] font-bold tracking-[0.12em] leading-none">FLOW</div>
+            <p id="flLet" class="seq font-editorial italic text-[17px] text-accent mt-2" style="--t:1.75s">
               Let it flow.
             </p>
           </div>
@@ -1031,6 +1097,7 @@
           <p class="seq text-center text-[13px] text-inkMuted mt-5" style="--t:2.05s">
             이런 이름은 어떨까? ☆
           </p>
+          <p id="flHint" class="fl-hint">흐르는 단어를 눌러 FLOW를 채워 보세요</p>
         </section>
 
         <!-- [10] FLOW 3 WAYS -->
@@ -1772,6 +1839,7 @@
       qFinishing = false;
       qHint.classList.remove('on');
       qAsk.inert = false; qMsg.inert = true;
+      qMoodClear();
       qSetView('pre');
     }
 
@@ -2066,6 +2134,7 @@
       ltClearIdle();
       ltClearTimers();
       if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+      ltSparks();
       if (reduceMotion()) { ltSetOpen(false); return; }
       ltSlide.dataset.lt = 'opening';
       ltSlide.classList.add('s1');                              // 봉인 스티커
@@ -2374,6 +2443,128 @@
         if (e.key === 'Home') goToSlide(0);
         if (e.key === 'End') goToSlide(totalSlides - 1);
       });
+    }
+
+
+    // ===== 인터랙션 업그레이드 =====
+    const vib = (n) => { if (navigator.vibrate) { try { navigator.vibrate(n); } catch (e) {} } };
+    // 슬라이더/홀드 제스처가 페이지 스와이프와 충돌하지 않도록
+    const stopSwipe = (el) => ['touchstart', 'touchmove'].forEach(ev => el.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+
+    // P4 · 꾹 눌러 기도
+    (function () {
+      const w = document.getElementById('prayW'), line = document.getElementById('prayLine'), hint = document.getElementById('prayHint');
+      const sl = w.closest('.slide');
+      let p = 0, holding = false, raf = 0, last = 0, done = false;
+      const HOLD = 1400;
+      function set() { sl.style.setProperty('--p', p.toFixed(3)); w.style.setProperty('--p', p.toFixed(3)); line.style.setProperty('--p', p.toFixed(3)); }
+      function tick(t) {
+        const dt = Math.min(64, t - last); last = t;
+        if (holding) p = Math.min(1, p + dt / HOLD); else if (!done) p = Math.max(0, p - dt / 500);
+        set();
+        if (p >= 1 && !done) {
+          done = true; line.classList.add('done'); hint.classList.add('done');
+          hint.querySelector('span').textContent = '기도가 먼저입니다.'; vib([10, 40, 14]);
+        }
+        raf = (holding || (p > 0 && !done)) ? requestAnimationFrame(tick) : 0;
+      }
+      function start(e) { e.preventDefault && e.preventDefault(); holding = true; last = performance.now(); if (!raf) raf = requestAnimationFrame(tick); vib(4); }
+      function end() { holding = false; if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+      w.addEventListener('pointerdown', start);
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => w.addEventListener(ev, end));
+      w.addEventListener('contextmenu', e => e.preventDefault());
+      w.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p = 1; holding = false; set(); done = false; if (!raf) raf = requestAnimationFrame(tick); } });
+      stopSwipe(w);
+    })();
+
+    // P6 · 밀어서 돌아보기
+    (function () {
+      const box = document.getElementById('stw'), h = document.getElementById('stwH'), fill = box.querySelector('.stw-fill');
+      const card = document.getElementById('stwCard'), label = document.getElementById('stwLabel');
+      let sx = 0, x = 0, max = 0, drag = false, done = false;
+      const pos = (v) => { x = Math.max(0, Math.min(max, v)); h.style.transform = `translateX(${x}px)`; fill.style.width = (x + 51) + 'px'; };
+      function finish() {
+        done = true; box.classList.add('done', 'snap'); pos(max); fill.style.width = '100%';
+        card.classList.add('stw-on'); label.textContent = '나부터, 천천히 ✓'; h.textContent = '✓'; vib([8, 30, 12]);
+        box.setAttribute('aria-label', '완료');
+      }
+      h.addEventListener('pointerdown', e => {
+        if (done) return; max = box.clientWidth - 56; drag = true; sx = e.clientX - x; box.classList.remove('snap');
+        h.setPointerCapture(e.pointerId); vib(3);
+      });
+      h.addEventListener('pointermove', e => { if (drag) pos(e.clientX - sx); });
+      const up = () => { if (!drag) return; drag = false; if (x > max * .85) finish(); else { box.classList.add('snap'); pos(0); } };
+      h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+      box.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !done) { e.preventDefault(); max = box.clientWidth - 56; finish(); } });
+      stopSwipe(box);
+    })();
+
+    // P9 · 단어를 눌러 FLOW 채우기
+    (function () {
+      const words = document.querySelectorAll('.fl-em[data-fl]'), fw = document.getElementById('flWord');
+      const hint = document.getElementById('flHint'), colors = ['#EE8060', '#AED2E3', '#DC5A3A', '#42768B'];
+      let n = 0;
+      function tap(el) {
+        if (el.classList.contains('on')) return;
+        el.classList.add('on'); n++; fw.style.setProperty('--n', n); vib(8);
+        // 단어에서 FLOW로 흘러가는 물방울
+        const host = fw.closest('.slide'), a = el.getBoundingClientRect(), b = fw.getBoundingClientRect(), hr = host.getBoundingClientRect();
+        if (!reduceMotion() && host.animate) {
+          const d = document.createElement('span'); d.className = 'fl-drop'; d.style.background = colors[n - 1];
+          const sx = a.left + a.width / 2 - hr.left, sy = a.top + a.height / 2 - hr.top + host.scrollTop;
+          const ex = b.left + b.width * (n * .22) - hr.left, ey = b.top + b.height / 2 - hr.top + host.scrollTop;
+          d.style.left = '0'; d.style.top = '0'; host.appendChild(d);
+          d.animate([{ transform: `translate(${sx}px,${sy}px) scale(1)`, opacity: 1 }, { transform: `translate(${sx + (ex - sx) * .15}px,${sy + (ey - sy) * .6}px) scale(1.2)`, opacity: 1, offset: .55 }, { transform: `translate(${ex}px,${ey}px) scale(.3)`, opacity: .2 }], { duration: 650, easing: 'cubic-bezier(.5,0,.4,1)' }).onfinish = () => d.remove();
+        }
+        if (n === words.length) setTimeout(() => {
+          fw.classList.add('full'); hint.classList.add('full'); hint.textContent = '다 흘렀어요. Let it flow.'; vib([10, 40, 16]);
+        }, 650);
+        else hint.textContent = `${n} / ${words.length}`;
+      }
+      words.forEach(el => {
+        el.addEventListener('click', () => tap(el));
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(el); } });
+      });
+      // 시각적 위치 기준을 위해 슬라이드를 relative로
+      fw.closest('.slide').style.position = 'relative';
+    })();
+
+    // P2 · 마음 날씨 체크인
+    const qMoodBtns = document.querySelectorAll('#qSlide .q-mood button'), qMoodMsg = document.getElementById('qMoodMsg');
+    const qMoodReply = { '맑음': '맑은 마음, 반가워요 ☀️', '구름': '구름 사이로도 해는 떠 있어요 ⛅', '비': '비 오는 날엔 함께 우산을 써요 ☔', '폭풍': '많이 힘들었군요. 곁에 있을게요 🤍' };
+    qMoodBtns.forEach(b => b.addEventListener('click', () => {
+      qMoodBtns.forEach(x => x.classList.toggle('on', x === b));
+      qMoodMsg.textContent = qMoodReply[b.dataset.mood]; vib(8);
+    }));
+    function qMoodClear() { qMoodBtns.forEach(x => x.classList.remove('on')); qMoodMsg.textContent = ''; }
+
+    // P11 · 봉투 기울기 + 봉인 파티클
+    (function () {
+      const env = document.getElementById('ltEnv'), sl = document.getElementById('letterSlide');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      function tilt(e) {
+        if (sl.dataset.lt !== 'in' && sl.dataset.lt !== 'idle' && ltState !== 'closed') return;
+        if (ltState !== 'closed') return;
+        const r = env.getBoundingClientRect();
+        const nx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 1.2)));
+        const ny = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 1.2)));
+        env.style.transform = `perspective(700px) rotateY(${nx * 14}deg) rotateX(${-ny * 12}deg)`;
+      }
+      const reset = () => { env.style.transform = ''; };
+      sl.addEventListener('pointermove', tilt, { passive: true });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => sl.addEventListener(ev, reset, { passive: true }));
+    })();
+    function ltSparks() {
+      const env = document.getElementById('ltEnv');
+      env.style.transform = '';
+      if (reduceMotion() || !env.animate) return;
+      const cols = ['#DC5A3A', '#EE8060', '#F8CDBA', '#AED2E3', '#FFFBF0'];
+      for (let i = 0; i < 14; i++) {
+        const s = document.createElement('span'); s.className = 'lt-spark'; s.style.background = cols[i % cols.length];
+        env.appendChild(s);
+        const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 70;
+        s.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d - 20}px)) scale(.2)`, opacity: 0 }], { duration: 700 + Math.random() * 300, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => s.remove();
+      }
     }
 
     window.addEventListener('load', init);
