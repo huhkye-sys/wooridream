@@ -569,14 +569,16 @@ header .mt-2\.5 { margin-top: 8px; }
 .ed-close { position: absolute; top: 4px; right: 6px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 9999px; color: #4E7A8C; touch-action: manipulation; transition: background-color .15s ease; }
 .ed-close:active { background: rgba(29,91,115,.08); }
 .ed-close svg { width: 18px; height: 18px; }
-.ed-body { overflow-y: auto; overscroll-behavior: contain; padding: 22px 30px 8px; color: #18556a; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.ed-body { overflow-y: auto; overscroll-behavior: contain; padding: 26px 32px calc(40px + env(safe-area-inset-bottom)); color: #18556a; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .ed-body::-webkit-scrollbar { display: none; }
-.ed-eyebrow { font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: .16em; color: #C24A28; text-transform: uppercase; margin-bottom: 18px; }
-.ed-body p { font-size: 16px; line-height: 1.85; letter-spacing: -.025em; margin: 0 0 18px; }
-.ed-body p.ed-lead { font-size: 17px; font-weight: 600; line-height: 1.7; }
-.ed-sign { text-align: right; font-weight: 600; font-size: 15px; color: #18556a; margin: 6px 0 0; }
-.ed-foot { flex: none; display: flex; justify-content: center; padding: 10px 0 18px; opacity: .85; }
-.ed-foot svg { width: 36px; height: 20px; }
+.ed-eyebrow { font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: .16em; color: #C24A28; text-transform: uppercase; margin-bottom: 22px; padding-right: 44px; }
+.ed-body p { font-size: 16.5px; line-height: 1.85; letter-spacing: -.02em; margin: 0 0 24px; word-break: keep-all; font-weight: 400; }
+.ed-body p.ed-lead { font-size: 23px; font-weight: 700; line-height: 1.45; letter-spacing: -.035em; margin-bottom: 28px; color: #1D5B73; }
+.ed-body p.ed-em { font-weight: 600; color: #134a5e; }
+.ed-body p.ed-key { font-size: 25px; font-weight: 700; line-height: 1.45; letter-spacing: -.035em; color: #C24A28; margin: 34px 0 30px; }
+.ed-signrow { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 14px; }
+.ed-sign { font-weight: 600; font-size: 16px; letter-spacing: -.02em; color: #18556a; }
+.ed-boat { width: 38px; height: 21px; flex: none; overflow: visible; }
 
 /* --- 3페이지: 대화 --- */
 .msg { opacity: 0; transform: translateY(8px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
@@ -1319,13 +1321,18 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
         <button type="button" class="ed-close" id="edClose" aria-label="에디터스 노트 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
         <div class="ed-body" id="edBody">
           <div class="ed-eyebrow" id="edTitle">EDITOR'S NOTE</div>
-          <p class="ed-lead">사실, 이 이야기를 준비하면서<br>가장 많이 고민했던 건<br>무엇을 할 것인가보다<br>어떻게 함께할 것인가였습니다.</p>
-          <p>잘하고 싶은 마음이 앞서<br>혹시 여러분을 힘들게 하지는 않을까.</p>
-          <p>그래서 저도 여러분과 함께<br>천천히 배워 가려고 합니다.</p>
-          <p>부족한 저와 함께해 주셔서 감사합니다.</p>
-          <p class="ed-sign">허광용 드림.</p>
+          <p class="ed-lead">하고 싶은 일이<br>많아졌습니다.</p>
+          <p>그런데, 마음이 앞설수록<br>자꾸 저 자신에게 묻게 됩니다.</p>
+          <p class="ed-em">하나님을 위한 열심이<br>나의 열심이 되어 버리지는 않을까.</p>
+          <p>잘하고 싶은 마음 때문에<br>누군가 무리하게 되지는 않을까.</p>
+          <p>그래서 기도하며,<br>여러분의 이야기를 들으며<br>한 걸음씩 시작하려 합니다.</p>
+          <p>서로의 일상을 존중하고<br>작은 생각에 마음을 보태며<br>함께하는 시간이 기다려지는 공동체.</p>
+          <p>그리고 하나님께 받은 은혜가<br>우리에게서 멈추지 않고<br>누군가에게 흘러가기를 소망합니다.</p>
+          <p>아직 완성되지 않은 이야기입니다.</p>
+          <p class="ed-key">우리, 함께<br>써 내려가요.</p>
+          <p>동역하게 되어 참 감사합니다.</p>
+          <div class="ed-signrow"><span class="ed-sign">허광용 드림.</span><svg class="ed-boat" viewBox="0 0 200 112" aria-hidden="true"><use href="#flowBoat"/></svg></div>
         </div>
-        <div class="ed-foot" aria-hidden="true"><svg viewBox="0 0 200 112"><use href="#flowBoat"/></svg></div>
       </div>
     </div>
     <!-- 토스트 -->
