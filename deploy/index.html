@@ -469,6 +469,61 @@ header .mt-2\.5 { margin-top: 8px; }
 @keyframes cvRip { from { transform: scale(.45); opacity: .95; } to { transform: scale(1.5); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { #coverSlide .cv-stage * { animation: none !important; } }
 </style>
+<style id="p89">
+/* ===== 8·9페이지: From a Ripple to a Flow ===== */
+.ed8, .ed9 { --wv: cubic-bezier(.22,.72,.22,1); }
+.ed8 .story, .ed9 .story { position: relative; }
+.ed8 .sq, .ed9 .sq { transform: translateY(6px); }
+.ed8 h2, .ed9 h2 { word-break: keep-all; overflow-wrap: break-word; }
+.ed8 h2 { margin-bottom: 26px; }
+.ed8 .b8 { position: relative; }
+.ed8 .b8 p { position: relative; z-index: 1; font-size: clamp(17px, 4.6vw, 19px); line-height: 1.6; font-weight: 500; color: #3F6C7D; word-break: keep-all; margin: 0 0 14px; }
+.ed8 .b8 p b { font-weight: 800; color: #C24A28; }
+.ed8 .fin8 { margin: 30px 0 0; font-size: clamp(19px, 5.3vw, 22px); line-height: 1.5; font-weight: 700; color: #18556a; word-break: keep-all; letter-spacing: -.035em; }
+.ed8 .fin8 em { display: block; font-style: normal; font-weight: 800; color: #C24A28; font-size: clamp(21px, 6.2vw, 25px); margin-top: 2px; letter-spacing: -.045em; }
+/* 점 + 파동 (한 번만, 반복 없음) */
+.rip8 { position: absolute; z-index: 0; right: -24px; top: -26px; width: 168px; height: 126px; overflow: visible; pointer-events: none; }
+.rip8 .dot8 { transform: none; }
+.rp { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; transform: scale(.35);
+  transition: opacity 1.1s var(--wv), transform 1.4s var(--wv); }
+.slide.active .rp { opacity: .85; transform: none; transition-delay: var(--t, 0s); }
+.slide.active .rp2 { opacity: .65; } .slide.active .rp3 { opacity: .5; }
+/* 공통 물결선 (8페이지 하단 → 9페이지 본문 아래로 이어짐) */
+.wv { display: block; width: 100%; height: 48px; overflow: visible; pointer-events: none; }
+.wv8 { margin-top: 18px; }
+.wv-l { stroke-dasharray: 520; stroke-dashoffset: 520; transition: stroke-dashoffset 1.6s var(--wv); }
+.slide.active .wv8l { stroke-dashoffset: 0; transition-delay: calc(2.4s + var(--t, 0s)); }
+.slide.active .wv9l { stroke-dashoffset: 0; transition-delay: calc(0s + var(--t, 0s)); transition-duration: .9s; }
+/* 9페이지 */
+.ed9 .t9 { display: block; }
+.ed9 h2 { margin-bottom: 18px; }
+.ed9 .river { font-size: clamp(18px, 5vw, 21px); line-height: 1.6; color: #557986; margin: 0; }
+.ed9 .river .rv { display: block; padding-left: 0; margin-bottom: 4px; white-space: nowrap; }
+.ed9 .river b { font-weight: 800; color: #18556a; }
+.ed9 .river .rv > span { font-weight: 400; }
+.wv9 { margin-top: 8px; }
+.boat9g { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; transform: translate(0,0) rotate(0deg);
+  transition: opacity .6s var(--wv) 1.3s, transform 1.2s var(--wv) 1.3s; }
+.slide.active .boat9g { opacity: 1; transform: translate(72px, 1px) rotate(2deg); }
+.ed9 .story span, .ed9 h2 { color: #18556a; }
+.ed9 .river .rv > span { color: #6F96A5; }
+.ed9 .brand { font: 700 clamp(70px, 23vw, 100px)/1 'DM Sans', sans-serif; margin-top: 4px; letter-spacing: .12em; color: #18556a;
+  opacity: 0; transform: translateY(6px); transition: opacity 1.1s var(--wv), transform 1.1s var(--wv), letter-spacing 1.4s var(--wv); }
+.slide.active .ed9 .brand, .ed9.active .brand { opacity: 1; transform: none; letter-spacing: -.04em; transition-delay: var(--t, 0s); }
+.ed9 i { margin-top: 8px; }
+.ed9 .ask9 { margin-top: 34px; font-size: clamp(16px, 4.4vw, 18px); font-weight: 500; color: #537381; letter-spacing: -.03em; }
+/* 터치 시 즉시 마무리 */
+.slide.seq-skip .rp, .slide.seq-skip .wv-l, .slide.seq-skip .boat9g, .slide.seq-skip .ed9 .brand, .ed9.seq-skip .brand { transition-delay: 0s !important; transition-duration: .01s !important; }
+/* 작은 화면 */
+@media (max-height: 620px) {
+  .ed8 .eyebrow, .ed9 .eyebrow { margin-bottom: 12px; }
+  .ed8 h2 { margin-bottom: 16px; }
+  .ed8 .b8 p { margin-bottom: 9px; }
+  .ed8 .fin8 { margin-top: 20px; }
+  .ed9 .river { line-height: 1.5; }
+  .ed9 .ask9 { margin-top: 22px; }
+}
+</style>
 </head>
 <body class="antialiased overflow-hidden sm:flex sm:items-center sm:justify-center sm:min-h-[100dvh]">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -711,34 +766,53 @@ header .mt-2\.5 { margin-top: 8px; }
             </div>
           </div>
         </section>
-        <!-- [8] 우리는 생기를 불어넣습니다. -->
-        <section class="slide w-full h-full flex-shrink-0 px-6 pt-6 pb-28 flex flex-col justify-center" aria-roledescription="slide" aria-label="8 / 14">
-          <div class="reveal mb-7">
-            <span class="font-display text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">08 · Breath</span>
-            <h2 class="text-[26px] font-bold leading-[1.32] tracking-[-0.02em] text-ink mt-2">
-              우리는 생기를<br />불어넣습니다.
-            </h2>
-          </div>
-          <div class="reveal d-1 breath-card p-6 rounded-3xl bg-surface shadow-card border border-borderLine/60 text-center">
-            <div class="mx-auto mb-3 w-9 h-9 rounded-full bg-accentSoft text-accent flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="quote" class="lucide lucide-quote w-4 h-4 stroke-[1.75]"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></svg>
+        <!-- [8] BEYOND : 점 → 파동 → 물결 -->
+        <section class="slide quiet ed8" aria-roledescription="slide" aria-label="8 / 14">
+          <div class="story">
+            <div class="eyebrow sq" style="--t:0s">08 · BEYOND</div>
+            <h2 class="sq" style="--t:0s">포스터 한 장이<br>어디까지 갈 수 있을까요?</h2>
+            <div class="b8">
+              <svg class="rip8" viewBox="0 0 160 120" fill="none" aria-hidden="true">
+                <ellipse class="rp rp1" style="--t:.6s" cx="118" cy="30" rx="26" ry="10" stroke="#9DC7DA" stroke-width="1.1"/>
+                <ellipse class="rp rp2" style="--t:1.2s" cx="118" cy="30" rx="52" ry="19" stroke="#AED2E3" stroke-width="1"/>
+                <ellipse class="rp rp3" style="--t:1.8s" cx="118" cy="30" rx="82" ry="30" stroke="#C4E0EC" stroke-width=".9"/>
+                <circle class="dot8 sq" style="--t:.55s" cx="118" cy="30" r="3.6" fill="#EE8060"/>
+              </svg>
+              <p class="sq" style="--t:.5s">한 사람의 <b>눈</b>에 닿고,</p>
+              <p class="sq" style="--t:1.1s">그 사람의 <b>마음</b>에 닿고,</p>
+              <p class="sq" style="--t:1.7s">마침내,<br>그 사람의 <b>발걸음</b>을 움직인다면.</p>
             </div>
-            <p class="breath-q text-[16px] font-medium text-ink leading-[1.65]">
-              “처음 온 날,<br />누군가 내 이름을 불러 주었어요.”
-            </p>
+            <p class="fin8 sq sq-slow" style="--t:2.5s">하나님께 받은 은혜도<br>그렇게 <em>흘러갈 수 있지 않을까요?</em></p>
+            <svg class="wv wv8" viewBox="0 0 320 48" preserveAspectRatio="none" fill="none" stroke-linecap="round" aria-hidden="true">
+              <path class="wv-l wv8l" style="--t:0s" d="M-20 22 q40 -9 80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#9DC7DA" stroke-width="1.3" opacity=".75"/>
+              <path class="wv-l wv8l" style="--t:.12s" d="M-20 31 q40 -8 80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#AED2E3" stroke-width="1.1" opacity=".6"/>
+              <path class="wv-l wv8l" style="--t:.24s" d="M-20 39 q40 -6 80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#C4E0EC" stroke-width="1" opacity=".5"/>
+            </svg>
           </div>
-          <p class="reveal d-2 text-[13px] text-inkMuted text-center mt-6 leading-[1.7]">
-            홈페이지에서 이 글을 읽은 분이<br />
-            <span class="text-ink font-semibold">다음 모임에 찾아온다면?</span>
-          </p>
         </section>
-        <!-- [9] FLOW - Let it flow. -->
+        <!-- [9] THE NAME : 물결 → 종이배 → FLOW -->
         <section class="slide quiet ed9" aria-roledescription="slide" aria-label="9 / 14">
-          <div class="story"><div class="eyebrow sq" style="--t:0s">09 · Name Idea</div>
-          <h2 class="sr-only">흐르고</h2>
-<p class="river"><span class="sq rv" style="--t:.2s"><b>은혜</b>가 흐르고</span><span class="sq rv" style="--t:.65s;--ind:12px"><b>생각</b>이 흐르고</span><span class="sq rv" style="--t:1.1s;--ind:24px"><b>이야기</b>가 흐르고</span><span class="sq rv" style="--t:1.55s;--ind:36px"><b>사랑</b>이 흐르고…</span></p>
-<div class="brand sq sq-slow" style="--t:2.6s">FLOW<span>.</span></div><i class="sq" style="--t:3.4s">Let it flow.</i>
-<p class="sq" style="--t:3.9s">이런 이름은 어떨까?</p></div>
+          <div class="story">
+            <div class="eyebrow sq" style="--t:0s">09 · THE NAME</div>
+            <h2><span class="sq t9" style="--t:0s">우리에게서</span><span class="sq t9" style="--t:.3s">멈추지 않도록.</span></h2>
+            <p class="river">
+              <span class="rv"><b class="sq" style="--t:.6s">은혜</b><span class="sq" style="--t:.78s">가&nbsp;흐르고</span></span>
+              <span class="rv"><b class="sq" style="--t:.95s">생각</b><span class="sq" style="--t:1.13s">이&nbsp;흐르고</span></span>
+              <span class="rv"><b class="sq" style="--t:1.3s">이야기</b><span class="sq" style="--t:1.48s">가&nbsp;흐르고</span></span>
+              <span class="rv"><b class="sq" style="--t:1.65s">사랑</b><span class="sq" style="--t:1.83s">이&nbsp;흐르고.</span></span>
+            </p>
+            <svg class="wv wv9" viewBox="0 0 320 48" preserveAspectRatio="none" fill="none" stroke-linecap="round" aria-hidden="true">
+              <path class="wv-l wv9l" style="--t:.12s" d="M-20 31 q40 -8 80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#AED2E3" stroke-width="1.1" opacity=".6"/>
+              <path class="wv-l wv9l" style="--t:.24s" d="M-20 39 q40 -6 80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#C4E0EC" stroke-width="1" opacity=".5"/>
+            <g class="boat9g"><use href="#flowBoat" width="200" height="112" transform="translate(10 -5) scale(.31)"/></g>
+              <path d="M-20 22 q40 -9 80 0 t80 0 t80 0 v7 q-40 -9 -80 0 q-40 9 -80 0 q-40 -9 -80 0 z" fill="#FBFCFD" stroke="none"/>
+              <path class="wv-l wv9l" style="--t:0s" d="M-20 22 q40 -9 80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#9DC7DA" stroke-width="1.3" opacity=".75"/>
+            </svg>
+            
+            <div class="brand nm" style="--t:2.1s" role="heading" aria-level="3">FLOW</div>
+            <i class="sq" style="--t:2.6s">Let it flow.</i>
+            <p class="ask9 sq sq-slow" style="--t:3s">우리의 이름으로 어떨까요?</p>
+          </div>
         </section>
         <!-- [10] FLOW 3 WAYS -->
         <section id="waySlide" class="slide w-full h-full flex-shrink-0 px-6 pt-8 pb-28 flex flex-col" aria-roledescription="slide" aria-label="10 / 14">
@@ -1020,8 +1094,8 @@ header .mt-2\.5 { margin-top: 8px; }
       '우리는 먼저 공동체입니다',
       '청지기 정신',
       '포스터 한장 부탁드려요',
-      '우리는 생기를 불어넣습니다',
-      '흐르고 · FLOW',
+      '포스터 한 장이 어디까지 갈 수 있을까요?',
+      '우리에게서 멈추지 않도록.',
       'FLOW 3 WAYS',
       '1년 뒤에 듣고 싶은 말',
       'FLOW DAY',
