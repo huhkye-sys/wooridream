@@ -199,7 +199,7 @@
     .way-done-inner { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .6s cubic-bezier(.22,1,.36,1); }
     .way-done.show .way-done-inner { opacity: 1; transform: translateY(0); }
     /* ---------- 1페이지 표지 (cv- 전용) ---------- */
-    /* 표지는 처음부터 완성된 모습: 문구는 아주 짧게만 다듬어 등장 (종이비행기는 애니메이션 없음) */
+    /* 표지는 처음부터 완성된 모습: 문구는 아주 짧게만 다듬어 등장 (종이배는 이미 물 위에 떠 있음) */
     #coverSlide .cv-i { animation: cvUp .4s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--d, 0s) * .3); }
     @keyframes cvUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     #coverSlide .cv-card { padding-bottom: 12px; }
@@ -224,6 +224,12 @@
       #coverSlide .cv-copy { margin-top: 12px; }
       #coverSlide .cv-intro { font-size: 14.5px; line-height: 1.6; margin-top: 8px; }
       #coverSlide .cv-hint { right: 10px; bottom: 6px; padding: 0 12px; font-size: 12px; }
+    }
+    #coverSlide .cv-stage { position: absolute; left: 0; right: 0; bottom: 0; height: min(66%, 320px); z-index: 1; pointer-events: none; }
+    #coverSlide .cv-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    #coverSlide .cv-hit { pointer-events: none; }
+    #coverSlide.cv-armed .cv-hit { pointer-events: all; cursor: pointer; }
+    #coverSlide .cv-hint { right: 10px; bottom: 6px; padding: 0 12px; font-size: 12px; }
     }
     #coverSlide .cv-stage { position: absolute; left: 0; right: 0; bottom: 0; height: min(66%, 320px); z-index: 1; pointer-events: none; }
     #coverSlide .cv-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -417,7 +423,6 @@ header .mt-2\.5 { margin-top: 8px; }
 #likeCount:not(:empty) { margin-left: 1px; }
 
 /* 4) 표지 정리 */
-#cvHint { display: none; }
 .hint-kbd { display: none; }
 @media (hover: hover) and (pointer: fine) { .hint-touch { display: none; } .hint-kbd { display: inline; } }
 
@@ -446,8 +451,38 @@ header .mt-2\.5 { margin-top: 8px; }
 #voteResultMsg.hidden { display: block; visibility: hidden; opacity: 0; }
 .nudge-on { color: #1D5B73; font-weight: 600; text-decoration-color: #DC5A3A; transition: color .6s ease; }
 </style>
+<style>
+/* ===== 표지: 종이배 · 물결 ===== */
+#coverSlide .cv-bob, #coverSlide .cv-w1, #coverSlide .cv-w2, #coverSlide .cv-w3, #coverSlide .cv-wb, #coverSlide .cv-shadow { transform-box: view-box; }
+#coverSlide .cv-bob { transform-box: fill-box; transform-origin: 50% 100%; animation: cvBoat 6s ease-in-out infinite; }
+#coverSlide .cv-wb { animation: cvWater 6s ease-in-out infinite; }
+#coverSlide .cv-foam { animation-name: cvWater; }
+#coverSlide .cv-shadow { transform-box: fill-box; transform-origin: 50% 50%; animation: cvShade 6s ease-in-out infinite; }
+#coverSlide .cv-w1 { animation: cvDrift 34s linear infinite; }
+#coverSlide .cv-w2 { animation: cvDrift 26s linear infinite; }
+#coverSlide .cv-w3 { animation: cvDrift 20s linear infinite; }
+@keyframes cvBoat  { 0%,100% { transform: translateY(2px) rotate(-1.2deg); } 50% { transform: translateY(-2px) rotate(1.2deg); } }
+@keyframes cvWater { 0%,100% { transform: translateY(1.6px); } 50% { transform: translateY(-1.6px); } }
+@keyframes cvShade { 0%,100% { transform: scaleX(1.03); opacity: .2; } 50% { transform: scaleX(.96); opacity: .15; } }
+@keyframes cvDrift { to { transform: translateX(-190px); } }
+.cv-rip { fill: none; stroke: #fff; stroke-width: 1.6; transform-box: fill-box; transform-origin: 50% 50%; opacity: 0; animation: cvRip 1s cubic-bezier(.22,1,.36,1) both; }
+@keyframes cvRip { from { transform: scale(.45); opacity: .95; } to { transform: scale(1.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #coverSlide .cv-stage * { animation: none !important; } }
+</style>
 </head>
 <body class="antialiased overflow-hidden sm:flex sm:items-center sm:justify-center sm:min-h-[100dvh]">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="flowBoat" viewBox="0 0 200 112" overflow="visible">
+    <polygon points="16,57 184,57 194,64 6,64" fill="#BC4526"/>
+    <polygon points="104,3 51,70 103,70" fill="#FFAD91"/>
+    <polygon points="104,3 103,70 153,70" fill="#F47752"/>
+    <path d="M104 3 L103.4 64" stroke="#FFC9B6" stroke-width="1" stroke-linecap="round" opacity=".75"/>
+    <polygon points="30,64 170,64 150,106 50,106" fill="#E45B35"/>
+    <polygon points="6,64 30,64 50,106" fill="#F47752"/>
+    <polygon points="194,64 170,64 150,106" fill="#CC4F2D"/>
+    <path d="M30 64.6 H170" stroke="#FFAD91" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+  </symbol>
+</defs></svg>
   <!-- 데스크톱 배경 장식 (모바일에서는 숨김) -->
   <div class="hidden sm:block fixed inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
     <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 900" fill="none">
@@ -493,41 +528,30 @@ header .mt-2\.5 { margin-top: 8px; }
           <div class="cv-card relative flex-1 min-h-0 rounded-[32px] bg-skySoft overflow-hidden px-6 pt-6 flex flex-col">
             <!-- 장식: 물결 배경 -->
             <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 380 600" preserveAspectRatio="xMidYMax slice" fill="none" aria-hidden="true">
-              <path d="M380 330 C300 350 250 420 190 470 C130 520 60 520 0 560 V600 H380 Z" fill="#AED2E3"/>
-              <path d="M0 520 C60 480 120 520 190 540 C260 560 330 540 380 500 V600 H0 Z" fill="#C4E0EC"/>
               <circle cx="340" cy="250" r="14" fill="#F8CDBA"/>
               <circle cx="46" cy="500" r="7" fill="#F8CDBA"/>
             </svg>
-            <!-- 종이비행기 무대: 비행 경로(점선) + 종이비행기 -->
+            <!-- 종이배 무대: 물결 3겹 + 종이배 + 잔물결 (하나의 SVG로 동기화) -->
             <div class="cv-stage" aria-hidden="true">
               <svg id="cvSvg" viewBox="0 0 380 230" preserveAspectRatio="xMidYMax meet" fill="none">
-                <defs>
-                  <filter id="cvBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
-                  <mask id="cvMaskA" maskUnits="userSpaceOnUse" x="-60" y="-300" width="620" height="620">
-                    <path id="cvMaskPathA" d="M-14 218 C28 214 70 196 98 168 C124 142 128 106 106 90 C84 74 58 96 70 122 C82 148 128 144 152 124 C164 114 174 108 184 102" stroke="#fff" stroke-width="10" stroke-linecap="butt"/>
-                  </mask>
-                  <mask id="cvMaskB" maskUnits="userSpaceOnUse" x="-60" y="-300" width="620" height="620">
-                    <path id="cvMaskPathB" d="" stroke="#fff" stroke-width="10" stroke-linecap="butt"/>
-                  </mask>
-                </defs>
-                <!-- 비행 경로 (종이비행기 꼬리에서 끝남) -->
-                <g class="cv-trail" stroke="#fff" stroke-opacity=".9" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6 9">
-                  <path id="cvPathA" d="M-14 218 C28 214 70 196 98 168 C124 142 128 106 106 90 C84 74 58 96 70 122 C82 148 128 144 152 124 C164 114 174 108 184 102" mask="url(#cvMaskA)"/>
-                  <path id="cvPathB" d="" mask="url(#cvMaskB)"/>
-                </g>
-                <!-- 종이비행기 : 꼬리 중심이 (0,0), 기수는 +x 방향 -->
-                <g id="cvFly" opacity="1">
+                <defs><filter id="cvBlur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="3.5"/></filter></defs>
+                <g class="cv-wb"><g class="cv-w1"><path d="M-190 132 q47.5 -14 95 0 t95 0 t95 0 t95 0 t95 0 t95 0 t95 0 t95 0 t95 0 t95 0 V250 H-190 Z" fill="#C4E0EC"/></g></g>
+                <g class="cv-wb"><g class="cv-w2"><path d="M-190 152 q47.5 -13 95 0 t95 0 t95 0 t95 0 t95 0 t95 0 t95 0 t95 0 t95 0 t95 0 V250 H-190 Z" fill="#AED2E3"/></g></g>
+                <ellipse class="cv-shadow" cx="160" cy="177" rx="78" ry="5.5" fill="#1D5B73" opacity=".2" filter="url(#cvBlur)"/>
+                <g id="cvBoat" transform="translate(160 178) scale(.8)">
                   <g class="cv-bob">
-                    <g transform="translate(-20 -4)">
-                      <polygon points="178,-12 12,-54 34,2 0,30 38,40" fill="rgba(29,91,115,.20)" filter="url(#cvBlur)" transform="translate(10 30)"/>
-                      <polygon points="178,-12 12,-54 34,2" fill="#FF9675"/>
-                      <polygon points="178,-12 34,2 0,30" fill="#F47752"/>
-                      <polygon points="178,-12 0,30 38,40" fill="#E45B35"/>
-                      <polygon points="34,2 0,30 38,40" fill="#BC4526"/>
-                      <path d="M178 -12 L34 2" stroke="#FFC2AD" stroke-width="1" stroke-linecap="round" opacity=".8"/>
-                      <rect x="-12" y="-62" width="204" height="112" fill="transparent" class="cv-hit"/>
-                    </g>
+                    <use href="#flowBoat" x="-100" y="-106" width="200" height="112"/>
+                    <rect x="-100" y="-110" width="200" height="116" fill="transparent" class="cv-hit"/>
                   </g>
+                </g>
+                <g class="cv-wb"><g class="cv-w3"><path d="M-190 173 q47.5 -9 95 0 t95 0 t95 0 t95 0 t95 0 t95 0 t95 0 t95 0 t95 0 t95 0 V250 H-190 Z" fill="#9DC7DA"/></g></g>
+                <g class="cv-foam cv-wb" stroke="#fff" stroke-width="1.7" stroke-linecap="round" fill="none" opacity=".85">
+                  <path d="M44 176 q9 -3.5 18 0"/><path d="M22 186 q7 -2.6 14 0"/><path d="M70 190 q6 -2.2 12 0"/>
+                  <path d="M232 177 q9 -3.5 18 0"/><path d="M210 189 q6 -2.2 12 0"/>
+                </g>
+                <g id="cvRipples" fill="none"></g>
+                <g id="cvWake" opacity="0" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none">
+                  <path d="M0 0 H-70" /><path d="M-8 6 H-58" opacity=".8"/><path d="M-4 -6 H-40" opacity=".7"/>
                 </g>
               </svg>
             </div>
@@ -552,9 +576,9 @@ header .mt-2\.5 { margin-top: 8px; }
                 아직 완성되지 않은 이야기.<br />그 첫 페이지를 여러분과 함께 엽니다.
               </p>
             </div>
-            <button type="button" id="cvHint" class="cv-hint cv-i" style="--d:1.05s" aria-label="종이비행기를 날려 다음 페이지로 이동">
-              <span>종이비행기를 날려보세요</span>
-              <svg class="cv-hint-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 L10.5 3.5 M5 3.5 H10.5 V9"/></svg>
+            <button type="button" id="cvHint" class="cv-hint cv-i" style="--d:1.05s" aria-label="종이배를 띄워 다음 페이지로 이동">
+              <span>종이배를 띄워보세요</span>
+              <svg class="cv-hint-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7 H11 M7.5 3.5 L11 7 L7.5 10.5"/></svg>
             </button>
           </div>
           <div class="cv-i relative flex-shrink-0" style="--d:1s">
@@ -1152,58 +1176,40 @@ header .mt-2\.5 { margin-top: 8px; }
     const wayItems = {};
     wayOrder.forEach(k => { wayItems[k] = document.getElementById(`way-${k}`); });
     const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // ---------- 1페이지 표지 : 종이비행기 ----------
+    // ---------- 1페이지 표지 : 종이배 ----------
     const cvSlide = document.getElementById('coverSlide');
     const cvSvg = document.getElementById('cvSvg');
-    const cvFly = document.getElementById('cvFly');
-    const cvPathA = document.getElementById('cvPathA');
-    const cvMaskA = document.getElementById('cvMaskPathA');
-    const cvPathB = document.getElementById('cvPathB');
-    const cvMaskB = document.getElementById('cvMaskPathB');
-    const cv = { state: 'init', raf: 0, timer: 0, introDone: false, LA: 0, LB: 0, end: null, ang: 0 };
-    let navLockUntil = 0;   // 비행기 전환 중 중복 입력으로 3페이지 이상 넘어가는 것을 막음
-    const cvEase = {
-      out: t => 1 - Math.pow(1 - t, 2.4),
-      inOut: t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2,
-      inCubic: t => t * t * t
-    };
-    // 화면 높이가 충분하면 비행기를 더 크게 (짧은 화면에서는 문구와 겹치지 않도록 기본 크기)
-    const cvBase = () => window.matchMedia('(max-height: 700px)').matches ? 1 : 1.22;
-    function cvPlace(x, y, deg, scale, opacity) {
-      cvFly.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${deg.toFixed(2)}) scale(${(scale * cvBase()).toFixed(3)})`);
-      cvFly.setAttribute('opacity', opacity);
+    const cvBoat = document.getElementById('cvBoat');
+    const cvWake = document.getElementById('cvWake');
+    const cvRipples = document.getElementById('cvRipples');
+    const cv = { state: 'init', raf: 0, timer: 0 };
+    const CV_X = 160, CV_Y = 178;            // 수면 위 종이배 기준점 (선체 하단 중앙)
+    let navLockUntil = 0;                     // 전환 중 중복 입력으로 여러 페이지가 넘어가는 것을 막음
+    const cvScale = () => window.matchMedia('(max-height: 700px)').matches ? .72 : .8;
+    function cvPlace(dx, dy, deg, opacity) {
+      cvBoat.setAttribute('transform', `translate(${(CV_X + dx).toFixed(2)} ${(CV_Y + dy).toFixed(2)}) rotate(${deg.toFixed(2)}) scale(${cvScale()})`);
+      cvBoat.setAttribute('opacity', opacity);
     }
-    function cvAt(path, len, total) {
-      const a = path.getPointAtLength(Math.max(0, len - 1.5));
-      const b = path.getPointAtLength(Math.min(total, len + 1.5));
-      const p = path.getPointAtLength(Math.max(0, Math.min(total, len)));
-      return { x: p.x, y: p.y, deg: Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI };
+    function cvWakeAt(dx, dy, k, opacity) {
+      const sc = cvScale();
+      cvWake.setAttribute('transform', `translate(${(CV_X + dx - 62 * sc).toFixed(2)} ${(CV_Y + dy - 2).toFixed(2)}) scale(${(.35 + .9 * k).toFixed(3)} 1)`);
+      cvWake.setAttribute('opacity', opacity.toFixed(3));
     }
-    function cvReveal(maskPath, total, len) { maskPath.style.strokeDashoffset = String(total - len); }
-    function cvSetup() {
-      cv.LA = cvPathA.getTotalLength();
-      [cvMaskA].forEach(m => { m.style.strokeDasharray = cv.LA; });
-      const e = cvAt(cvPathA, cv.LA, cv.LA);
-      cv.end = e; cv.ang = e.deg;
-      // 발사 경로: 정착 지점에서 기수 방향으로 이어지는 완만한 곡선 (화면 밖까지)
-      const r = e.deg * Math.PI / 180, dx = Math.cos(r), dy = Math.sin(r);
-      const P = (k, up) => `${(e.x + dx * k).toFixed(1)} ${(e.y + dy * k - up).toFixed(1)}`;
-      const d = `M${e.x.toFixed(1)} ${e.y.toFixed(1)} C${P(160, 0)} ${P(380, 30)} ${P(700, 110)}`;
-      cvPathB.setAttribute('d', d); cvMaskB.setAttribute('d', d);
-      cv.LB = cvPathB.getTotalLength();
-      cvMaskB.style.strokeDasharray = cv.LB;
-      cvReveal(cvMaskB, cv.LB, 0);
+    function cvRipple() {
+      for (let i = 0; i < 2; i++) {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+        el.setAttribute('class', 'cv-rip'); el.setAttribute('cx', CV_X); el.setAttribute('cy', CV_Y - 2);
+        el.setAttribute('rx', 74 * cvScale() / .8); el.setAttribute('ry', 8);
+        el.style.animationDelay = (i * 150) + 'ms';
+        cvRipples.appendChild(el);
+        setTimeout(() => el.remove(), 1300);
+      }
     }
-    function cvCancel() {
-      cancelAnimationFrame(cv.raf); cv.raf = 0;
-      clearTimeout(cv.timer); cv.timer = 0;
-    }
-    function cvFinal() {          // 정착 상태 (애니메이션 없이)
-      if (!cv.end) cvSetup();
-      const e = cv.end;
-      cvReveal(cvMaskA, cv.LA, cv.LA);
-      cvReveal(cvMaskB, cv.LB, 0);
-      cvPlace(e.x, e.y, e.deg, 1, 1);
+    function cvCancel() { cancelAnimationFrame(cv.raf); cv.raf = 0; clearTimeout(cv.timer); cv.timer = 0; }
+    function cvFinal() {          // 정착 상태: 처음부터 물 위에 떠 있음
+      cvPlace(0, 0, 0, 1);
+      cvWake.setAttribute('opacity', 0);
+      cvRipples.textContent = '';
       cv.state = 'idle';
       cvSlide.classList.add('cv-armed', 'cv-live');
     }
@@ -1218,39 +1224,35 @@ header .mt-2\.5 { margin-top: 8px; }
       cv.raf = requestAnimationFrame(tick);
     }
     function cvLaunch(target) {
-      if (cv.state === 'launch' || cv.state === 'gone' || Date.now() < navLockUntil) return false;
+      if (cv.state === 'launch' || Date.now() < navLockUntil) return false;
       if (currentSlide !== 0) return false;
       cv.state = 'launch';
-      cvSlide.classList.remove('cv-armed', 'cv-live');
-      navLockUntil = Date.now() + 850;
-      const e = cv.end, r = e.deg * Math.PI / 180, bx = Math.cos(r), by = Math.sin(r);
-      if (reduceMotion()) { goToSlide(target); cv.state = 'gone'; cvFly.setAttribute('opacity', 0); return true; }
-      // 1) 살짝 뒤로 물러남 → 2) 가속하며 화면 밖으로
-      cvTween(160, (t) => {
-        const k = cvEase.out(t);
-        cvPlace(e.x - bx * 14 * k, e.y - by * 14 * k, e.deg - 2 * k, 1 - .04 * k, 1);
-      }, () => {
-        let went = false;
-        cvTween(540, (t) => {
-          const k = cvEase.inCubic(t), len = cv.LB * k, p = cvAt(cvPathB, len, cv.LB);
-          cvReveal(cvMaskB, cv.LB, len);
-          const ox = -bx * 14 * (1 - k), oy = -by * 14 * (1 - k);
-          cvPlace(p.x + ox, p.y + oy, p.deg - 2 * (1 - k), .96 + .7 * k, t > .8 ? 1 - (t - .8) / .2 : 1);
-          if (!went && t > .3) { went = true; goToSlide(target); }
-        }, () => { if (currentSlide === 0) cvFinal(); else { cv.state = 'gone'; cvFly.setAttribute('opacity', 0); } });
-      });
+      cvSlide.classList.remove('cv-armed');
+      navLockUntil = Date.now() + 950;
+      if (reduceMotion()) { goToSlide(target); cv.state = 'gone'; return true; }
+      cvRipple();                                    // 1) 잔물결
+      let went = false;
+      const DIST = 340, sine = t => -(Math.cos(Math.PI * t) - 1) / 2;
+      cvTween(920, (t) => {
+        const k = sine(t);                           // 3) 천천히 출발 → 부드럽게 흘러감 (급가속 없음)
+        const lean = 2.4 * Math.sin(Math.PI * Math.min(1, t / .7));   // 2) 물결에 살짝 기울어짐
+        const sink = 1.6 * Math.sin(Math.PI * Math.min(1, t / .45));
+        const op = t > .82 ? 1 - (t - .82) / .18 : 1;
+        cvPlace(DIST * k, sink, lean, op);
+        cvWakeAt(DIST * k, sink, k, Math.min(1, t * 5) * op * (k > .02 ? 1 : 0));   // 4) 짧은 물살
+        if (!went && t > .45) { went = true; goToSlide(target); }   // 5) 2페이지로 전환
+      }, () => { if (currentSlide === 0) cvFinal(); else { cv.state = 'gone'; cvBoat.setAttribute('opacity', 0); cvWake.setAttribute('opacity', 0); } });
       return true;
     }
     function startFromCover() {
       const target = resumeIndex > 1 && resumeIndex < totalSlides ? resumeIndex : 1;
-      if (!cvLaunch(target)) return;
+      cvLaunch(target);
     }
     function flyFromCover() { cvLaunch(1); }
-    cvSetup(); cvFinal(); cv.introDone = true;   // 첫 화면부터 비행기는 최종 위치에 있음
-    // 비행기는 처음부터(그리고 돌아왔을 때도) 이미 도착한 상태. 입장 애니메이션 없음.
+    cvFinal();
     function cvOnPage(active) {
       if (active) {
-        if (cv.state === 'launch') return;           // 발사 중에는 건드리지 않음
+        if (cv.state === 'launch') return;           // 출발 중에는 건드리지 않음
         cvCancel(); cvFinal();
       }
     }
@@ -1417,39 +1419,32 @@ header .mt-2\.5 { margin-top: 8px; }
       setTimeout(() => { btn.classList.remove('cp-ok'); }, 1800);
       outroFly(btn, () => { outroBusy = false; const b = document.querySelector('button[onclick="backToCover()"]'); if (b) b.classList.add('nudge-on'); });
     }
-    // 첫 페이지의 종이비행기가 다시 출발: 버튼 → 오른쪽 위, 짧은 점선 경로가 나타났다 사라짐 (약 1초)
+    // 첫 페이지의 종이배가 다시 등장: 버튼 위 잔물결 → 오른쪽으로 부드럽게 흘러감 (약 1초)
     function outroFly(btn, done) {
       if (reduceMotion()) { done(); return; }
       const app = document.getElementById('app'), ar = app.getBoundingClientRect(), br = btn.getBoundingClientRect();
-      const W = ar.width, H = ar.height;
-      const sx = br.left - ar.left + br.width * .5, sy = br.top - ar.top + br.height * .5;
-      const ex = W + 70, ey = Math.max(-70, sy - 330);
-      const NS = 'http://www.w3.org/2000/svg';
-      const svg = document.createElementNS(NS, 'svg');
+      const W = ar.width, H = ar.height, S = .3;
+      const sx = br.left - ar.left + br.width * .32, sy = br.top - ar.top + 2, ex = W + 70;
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       svg.setAttribute('class', 'outro-fly'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('aria-hidden', 'true');
-      const d = `M${sx} ${sy} C${sx + (ex - sx) * .35} ${sy - 10} ${sx + (ex - sx) * .7} ${sy - (sy - ey) * .35} ${ex} ${ey}`;
-      svg.innerHTML = `<defs><mask id="ofM" maskUnits="userSpaceOnUse" x="-100" y="-100" width="${W + 200}" height="${H + 200}"><path id="ofMP" d="${d}" stroke="#fff" stroke-width="8" fill="none"/></mask></defs>
-        <path id="ofP" d="${d}" mask="url(#ofM)" fill="none" stroke="#EE8060" stroke-opacity=".75" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 7"/>
-        <g id="ofG"><g transform="translate(-20 -4) scale(.25)">
-          <polygon points="178,-12 12,-54 34,2" fill="#FF9675"/><polygon points="178,-12 34,2 0,30" fill="#F47752"/>
-          <polygon points="178,-12 0,30 38,40" fill="#E45B35"/><polygon points="34,2 0,30 38,40" fill="#BC4526"/></g></g>`;
+      svg.innerHTML = `<ellipse class="cv-rip" cx="${sx}" cy="${sy}" rx="46" ry="6" style="stroke:#EE8060"/>
+        <ellipse class="cv-rip" cx="${sx}" cy="${sy}" rx="46" ry="6" style="stroke:#EE8060;animation-delay:.15s"/>
+        <g id="ofG"><ellipse cx="0" cy="1" rx="42" ry="5" fill="#AED2E3" opacity=".75"/>
+          <g id="ofWk" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0"><path d="M-26 0 H-62"/><path d="M-30 5 H-56" opacity=".8"/></g>
+          <g transform="scale(${S})"><use href="#flowBoat" x="-100" y="-106" width="200" height="112"/></g></g>`;
       app.appendChild(svg);
-      const path = svg.querySelector('#ofP'), mp = svg.querySelector('#ofMP'), g = svg.querySelector('#ofG');
-      const L = path.getTotalLength(); mp.style.strokeDasharray = L; mp.style.strokeDashoffset = L;
-      const t0 = performance.now(), TOTAL = 950, BACK = 100;
+      const g = svg.querySelector('#ofG'), wk = svg.querySelector('#ofWk');
+      const t0 = performance.now(), TOTAL = 1100, HOLD = 160;
       const tick = (now) => {
         const t = now - t0;
         if (t >= TOTAL) { svg.remove(); done(); return; }
-        const k = Math.max(0, Math.min(1, (t - BACK) / (TOTAL - BACK - 120)));
-        const e = k * k * (1.4 - .4 * k);           // 가속
-        const len = L * Math.min(1, e);
-        const p = path.getPointAtLength(len), q = path.getPointAtLength(Math.min(L, len + 3));
-        const ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
-        const back = t < BACK ? Math.sin((t / BACK) * Math.PI) * 5 : 0;
-        g.setAttribute('transform', `translate(${(p.x - back).toFixed(1)} ${p.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
-        g.setAttribute('opacity', t < 60 ? t / 60 : 1);
-        mp.style.strokeDashoffset = L - len;
-        svg.style.opacity = t > TOTAL - 250 ? Math.max(0, (TOTAL - t) / 250) : 1;
+        const k = Math.max(0, Math.min(1, (t - HOLD) / (TOTAL - HOLD)));
+        const e = -(Math.cos(Math.PI * k) - 1) / 2;                 // 부드러운 ease-in-out
+        const x = sx + (ex - sx) * e, y = sy + Math.sin(t / 220) * 1.2;
+        const op = t < 180 ? t / 180 : (t > TOTAL - 260 ? Math.max(0, (TOTAL - t) / 260) : 1);
+        g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(Math.sin(Math.PI * Math.min(1, k * 1.4)) * 1.8).toFixed(2)})`);
+        g.setAttribute('opacity', op);
+        wk.setAttribute('opacity', (Math.min(1, k * 4) * .9).toFixed(2));
         requestAnimationFrame(tick);
       };
       g.setAttribute('opacity', 0);
