@@ -624,29 +624,35 @@ header .mt-2\.5 { margin-top: 8px; }
 #progressWrap.no-tr #progressBar, #progressWrap.no-tr #progressBoat { transition: none; }
 
 /* --- 표지 Editorial Note → EDITOR'S NOTE 바텀시트 --- */
-.ed-wrap { position: absolute; inset: 0; z-index: 60; visibility: hidden; pointer-events: none; transition: visibility 0s linear .3s; }
-.ed-wrap.open { visibility: visible; pointer-events: auto; transition: visibility 0s; }
-.ed-back { position: absolute; inset: 0; background: rgba(24,70,88,.42); opacity: 0; transition: opacity .3s ease; }
-.ed-wrap.open .ed-back { opacity: 1; transition-duration: .4s; }
-.ed-sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 90%; display: flex; flex-direction: column;
-  background: #FFF9EE; border-radius: 28px 28px 0 0; box-shadow: 0 -18px 40px -18px rgba(29,91,115,.35);
-  padding-bottom: env(safe-area-inset-bottom); transform: translateY(100%); transition: transform .3s var(--ease); }
-.ed-wrap.open .ed-sheet { transform: translateY(var(--dy, 0px)); transition: transform .4s var(--ease); }
-.ed-sheet.dragging, .ed-wrap.open .ed-sheet.dragging { transition: none; }
-.ed-grip { width: 38px; height: 4px; border-radius: 4px; background: #E3D8C2; margin: 10px auto 0; flex: none; }
-.ed-close { position: absolute; top: 4px; right: 6px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 9999px; color: #4E7A8C; touch-action: manipulation; transition: background-color .15s ease; }
-.ed-close:active { background: rgba(29,91,115,.08); }
-.ed-close svg { width: 18px; height: 18px; }
-.ed-body { overflow-y: auto; overscroll-behavior: contain; padding: 26px 32px calc(40px + env(safe-area-inset-bottom)); color: #18556a; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-.ed-body::-webkit-scrollbar { display: none; }
-.ed-eyebrow { font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: .16em; color: #C24A28; text-transform: uppercase; margin-bottom: 22px; padding-right: 44px; }
-.ed-body p { font-size: 16.5px; line-height: 1.85; letter-spacing: -.02em; margin: 0 0 24px; word-break: keep-all; font-weight: 400; }
-.ed-body p.ed-lead { font-size: 23px; font-weight: 700; line-height: 1.45; letter-spacing: -.035em; margin-bottom: 28px; color: #1D5B73; }
-.ed-body p.ed-em { font-weight: 600; color: #134a5e; }
-.ed-body p.ed-key { font-size: 25px; font-weight: 700; line-height: 1.45; letter-spacing: -.035em; color: #C24A28; margin: 34px 0 30px; }
+/* --- 프롤로그 (전체 화면 편지) : 첫 방문 때 표지 다음에 한 번, Editorial Note로 언제든 다시 --- */
+.pr { position: absolute; inset: 0; z-index: 70; display: flex; flex-direction: column; background: #FFF9EE; color: #18556a;
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .5s cubic-bezier(.4,0,.2,1), visibility 0s linear .5s; }
+.pr.open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .6s cubic-bezier(.4,0,.2,1), visibility 0s; }
+.pr.quick { transition-duration: .35s; }
+.pr-bar { flex: none; display: flex; align-items: center; justify-content: space-between; padding: calc(8px + env(safe-area-inset-top)) 12px 0 28px; min-height: 56px; }
+.pr-tag { font: 700 12px/1 'DM Sans', sans-serif; letter-spacing: .18em; color: #C24A28; }
+.pr-skip { min-height: 44px; padding: 0 14px; border: 0; background: none; border-radius: 9999px; font-size: 13.5px; font-weight: 600; color: #42768B; touch-action: manipulation; transition: opacity .15s ease; }
+.pr-skip:active { opacity: .5; }
+.pr-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; touch-action: pan-y; outline: none; }
+.pr-scroll::-webkit-scrollbar { display: none; }
+.pr-doc { padding: 12px 32px calc(48px + env(safe-area-inset-bottom)); max-width: 430px; margin: 0 auto; }
+.pr .ed-eyebrow { font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: .16em; color: #C24A28; text-transform: uppercase; margin-bottom: 14px; }
+.pr-title { margin: 0 0 34px; font-size: clamp(23px, 6.6vw, 28px); font-weight: 800; line-height: 1.34; letter-spacing: -.045em; color: #1D5B73; }
+.pr-end { margin-top: 44px; display: flex; justify-content: center; }
+.pr-start { min-height: 54px; padding: 0 30px; border: 0; border-radius: 9999px; background: #DC5A3A; color: #fff; font-size: 15px; font-weight: 600; box-shadow: 0 12px 24px -10px rgba(220,90,58,.7); touch-action: manipulation; transition: transform .15s ease; }
+.pr-start:active { transform: scale(.985); }
+.pr .pr-in { opacity: 0; transform: translateY(8px); }
+.pr.open .pr-in { opacity: 1; transform: none; transition: opacity .7s cubic-bezier(.22,.72,.22,1) calc(.35s + var(--i, 0) * .1s), transform .7s cubic-bezier(.22,.72,.22,1) calc(.35s + var(--i, 0) * .1s); }
+.pr.quick.open .pr-in { transition-delay: 0s; }
+/* 편지 본문 타이포그래피 (프롤로그 · 다시 읽기 공통) */
+.letter p { font-size: 16.5px; line-height: 1.85; letter-spacing: -.02em; margin: 0 0 24px; word-break: keep-all; font-weight: 400; }
+.letter p.ed-lead { font-size: 23px; font-weight: 700; line-height: 1.45; letter-spacing: -.035em; margin-bottom: 28px; color: #1D5B73; }
+.letter p.ed-em { font-weight: 600; color: #134a5e; }
+.letter p.ed-key { font-size: 25px; font-weight: 700; line-height: 1.45; letter-spacing: -.035em; color: #C24A28; margin: 34px 0 30px; }
 .ed-signrow { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 14px; }
 .ed-sign { font-weight: 600; font-size: 16px; letter-spacing: -.02em; color: #18556a; }
 .ed-boat { width: 38px; height: 21px; flex: none; overflow: visible; }
+@media (prefers-reduced-motion: reduce) { .pr, .pr.open, .pr.open .pr-in { transition-duration: .01s !important; transition-delay: 0s !important; } }
 
 /* --- 3페이지: 대화 --- */
 .msg { opacity: 0; transform: translateY(8px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
@@ -916,7 +922,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
           </div>
           <div class="cv-i relative flex-shrink-0" style="--d:1s">
             <button type="button" id="startBtn" onclick="startFromCover()" class="w-full py-4 px-5 rounded-full bg-accent text-white text-[14px] font-semibold flex items-center justify-center gap-2 shadow-[0_12px_24px_-10px_rgba(220,90,58,0.75)] hover:bg-accentDark transition active:scale-[0.99]">
-              <span id="startLabel">첫 페이지 열기</span>
+              <span id="startLabel">시작하기</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-4 h-4 stroke-[2]"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
             </button>
             <p class="cv-swipe mt-3 text-center text-[11px] text-inkSubtle flex items-center justify-center gap-1.5">
@@ -1409,25 +1415,31 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
         </button>
       </div>
     </footer>
-    <!-- EDITOR'S NOTE 바텀시트 -->
-    <div id="edWrap" class="ed-wrap" aria-hidden="true">
-      <div class="ed-back" id="edBack"></div>
-      <div class="ed-sheet" id="edSheet" role="dialog" aria-modal="true" aria-labelledby="edTitle">
-        <div class="ed-grip" aria-hidden="true"></div>
-        <button type="button" class="ed-close" id="edClose" aria-label="에디터스 노트 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
-        <div class="ed-body" id="edBody">
-          <div class="ed-eyebrow" id="edTitle">EDITOR'S NOTE</div>
-          <p class="ed-lead">하고 싶은 일이<br>많아졌습니다.</p>
-          <p>그런데, 마음이 앞설수록<br>자꾸 저 자신에게 묻게 됩니다.</p>
-          <p class="ed-em">하나님을 위한 열심이<br>나의 열심이 되어 버리지는 않을까.</p>
-          <p>잘하고 싶은 마음 때문에<br>누군가 무리하게 되지는 않을까.</p>
-          <p>그래서 기도하며,<br>여러분의 이야기를 들으며<br>한 걸음씩 시작하려 합니다.</p>
-          <p>서로의 일상을 존중하고<br>작은 생각에 마음을 보태며<br>함께하는 시간이 기다려지는 공동체.</p>
-          <p>그리고 하나님께 받은 은혜가<br>우리에게서 멈추지 않고<br>누군가에게 흘러가기를 소망합니다.</p>
-          <p>아직 완성되지 않은 이야기입니다.</p>
-          <p class="ed-key">우리, 함께<br>써 내려가요.</p>
-          <p>동역하게 되어 참 감사합니다.</p>
-          <div class="ed-signrow"><span class="ed-sign">허광용 드림.</span><svg class="ed-boat" viewBox="0 0 200 112" aria-hidden="true"><use href="#flowBoat"/></svg></div>
+    <!-- 프롤로그 (PROLOGUE) · 표지의 Editorial Note 다시 읽기 겸용 — 편지 원문은 아래 <template> 한 곳에서만 관리 -->
+    <template id="letterSrc">
+      <p class="ed-lead">하고 싶은 일이<br>많아졌습니다.</p>
+      <p>그런데, 마음이 앞설수록<br>자꾸 저 자신에게 묻게 됩니다.</p>
+      <p class="ed-em">하나님을 위한 열심이<br>나의 열심이 되어 버리지는 않을까.</p>
+      <p>잘하고 싶은 마음 때문에<br>누군가 무리하게 되지는 않을까.</p>
+      <p>그래서 기도하며,<br>여러분의 이야기를 들으며<br>한 걸음씩 시작하려 합니다.</p>
+      <p>서로의 일상을 존중하고<br>작은 생각에 마음을 보태며<br>함께하는 시간이 기다려지는 공동체.</p>
+      <p>그리고 하나님께 받은 은혜가<br>우리에게서 멈추지 않고<br>누군가에게 흘러가기를 소망합니다.</p>
+      <p>아직 완성되지 않은 이야기입니다.</p>
+      <p class="ed-key">우리, 함께<br>써 내려가요.</p>
+      <p>동역하게 되어 참 감사합니다.</p>
+      <div class="ed-signrow"><span class="ed-sign">허광용 드림.</span><svg class="ed-boat" viewBox="0 0 200 112" aria-hidden="true"><use href="#flowBoat"/></svg></div>
+    </template>
+    <div id="prologue" class="pr" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="prTitle">
+      <div class="pr-bar">
+        <span class="pr-tag">PROLOGUE</span>
+        <button type="button" id="prSkip" class="pr-skip">건너뛰기 <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="pr-scroll" id="prScroll" tabindex="-1">
+        <div class="pr-doc">
+          <div class="ed-eyebrow pr-in" style="--i:0">EDITOR'S NOTE</div>
+          <h2 class="pr-title pr-in" id="prTitle" style="--i:1">시작에 앞서,<br>여러분께 드리는 편지</h2>
+          <div class="letter pr-in" id="prLetter" style="--i:2"></div>
+          <div class="pr-end pr-in" style="--i:3"><button type="button" id="prStart" class="pr-start"><span id="prStartLabel">이야기 시작하기</span> <span aria-hidden="true">→</span></button></div>
         </div>
       </div>
     </div>
@@ -1576,7 +1588,11 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       currentSlide = index;
       updateUI();
     }
-    function nextSlide() { if (edOpen) return; if (Date.now() < navLockUntil) return; if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1); }
+    function nextSlide() {
+      if (edOpen) return; if (Date.now() < navLockUntil) return;
+      if (currentSlide === 0 && !prologueSeen) { cvLaunch(1); return; }       // 첫 방문: 다음/스와이프/→ 키도 프롤로그로 연결
+      if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
+    }
     function prevSlide() { if (edOpen) return; if (Date.now() < navLockUntil) return; if (currentSlide > 0) goToSlide(currentSlide - 1); }
     function updateUI(initial) {
       slider.style.transform = `translateX(-${currentSlide * 100}%)`;
@@ -1688,7 +1704,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       cv.state = 'launch';
       cvSlide.classList.remove('cv-armed');
       navLockUntil = Date.now() + 950;
-      if (reduceMotion()) { goToSlide(target); cv.state = 'gone'; return true; }
+      if (reduceMotion()) { if (prologueSeen) { goToSlide(target); cv.state = 'gone'; } else { openPrologue('first', target); cvFinal(); } return true; }
       cvRipple();                                    // 1) 잔물결
       let went = false;
       const DIST = 340, sine = t => -(Math.cos(Math.PI * t) - 1) / 2;
@@ -1699,7 +1715,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
         const op = t > .82 ? 1 - (t - .82) / .18 : 1;
         cvPlace(DIST * k, sink, lean, op);
         cvWakeAt(DIST * k, sink, k, Math.min(1, t * 5) * op * (k > .02 ? 1 : 0));   // 4) 짧은 물살
-        if (!went && t > .45) { went = true; goToSlide(target); }   // 5) 2페이지로 전환
+        if (!went && t > .45) { went = true; if (prologueSeen) goToSlide(target); else openPrologue('first', target); }   // 5) 첫 방문이면 프롤로그, 아니면 2페이지
       }, () => { if (currentSlide === 0) cvFinal(); else { cv.state = 'gone'; cvBoat.setAttribute('opacity', 0); cvWake.setAttribute('opacity', 0); } });
       return true;
     }
@@ -2136,7 +2152,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
     function backToCover() {
       resumeIndex = 0;
       store.remove('flow_last_slide');
-      document.getElementById('startLabel').textContent = '첫 페이지 열기';
+      document.getElementById('startLabel').textContent = '시작하기';
       navLockUntil = 0;
       cvCancel(); cvFinal();
       goToSlide(0);
@@ -2147,7 +2163,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       hearts.clear(); submitState = 'idle'; submitId = null; voteEditOpen = false;
       selectedVote = null; newName = ''; resumeIndex = 0;
       replyInput.value = ''; newNameInput.value = ''; sbNewName.value = ''; nameInput.value = '';
-      document.getElementById('startLabel').textContent = '첫 페이지 열기';
+      document.getElementById('startLabel').textContent = '시작하기';
       restoreVoteUI(); updateLikeUI(); refreshToc(); updatePreview(); hideManualCopy(); renderSubmit();
       showToast('선택과 마음에 담은 이야기를 모두 지웠어요.');
     }
@@ -2254,60 +2270,53 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       });
     }
 
-    // ---------- 1페이지 EDITOR'S NOTE (바텀시트) ----------
-    let edOpen = false, edLastFocus = null;
-    const edWrap = document.getElementById('edWrap'), edSheet = document.getElementById('edSheet'), edBody = document.getElementById('edBody');
-    const edBg = ['#app > header', '#viewport', '#app > footer'];
-    function openEditor() {
+    // ---------- PROLOGUE : 첫 방문 때 표지 다음에 한 번 · Editorial Note로 언제든 다시 읽기 ----------
+    const PROLOGUE_KEY = 'flow_issue000_prologue_seen';
+    let prologueSeen = !!store.get(PROLOGUE_KEY, false);        // localStorage 불가 시 현재 세션 메모리로 동작
+    let edOpen = false, prMode = 'first', prTarget = 1, prLastFocus = null, prBusy = false;
+    const prEl = document.getElementById('prologue'), prScroll = document.getElementById('prScroll');
+    const prBg = ['#app > header', '#viewport', '#app > footer'];
+    // 편지 원문은 <template id="letterSrc"> 한 곳. 프롤로그 화면에 같은 내용을 채운다.
+    document.getElementById('prLetter').appendChild(document.getElementById('letterSrc').content.cloneNode(true));
+    function openPrologue(mode, target) {
       if (edOpen) return;
-      edOpen = true; edLastFocus = document.activeElement;
-      edBg.forEach(q => { const el = document.querySelector(q); if (el) el.inert = true; });
-      edWrap.setAttribute('aria-hidden', 'false');
-      edBody.scrollTop = 0;
-      edSheet.style.removeProperty('--dy');
-      void edWrap.offsetWidth;
-      edWrap.classList.add('open');
-      setTimeout(() => { if (edOpen) document.getElementById('edClose').focus({ preventScroll: true }); }, 60);
+      edOpen = true; prBusy = false; prMode = mode; prTarget = target || 1;
+      prLastFocus = document.activeElement;
+      const reread = mode === 'reread';
+      document.getElementById('prSkip').firstChild.textContent = reread ? '닫기 ' : '건너뛰기 ';
+      document.getElementById('prSkip').lastElementChild.textContent = reread ? '✕' : '→';
+      document.getElementById('prStartLabel').textContent = reread ? '닫기' : '이야기 시작하기';
+      prBg.forEach(q => { const el = document.querySelector(q); if (el) el.inert = true; });   // 뒤 화면의 터치·스와이프 차단
+      prEl.setAttribute('aria-hidden', 'false');
+      prEl.classList.toggle('quick', reread || reduceMotion());
+      prScroll.scrollTop = 0;
+      void prEl.offsetWidth;
+      prEl.classList.add('open');
+      setTimeout(() => { if (edOpen) prScroll.focus({ preventScroll: true }); }, 80);
     }
-    function closeEditor() {
-      if (!edOpen) return;
+    function closePrologue(startStory) {
+      if (!edOpen || prBusy) return;
+      prBusy = true;
+      const reread = prMode === 'reread';
+      if (!reread) { prologueSeen = true; store.set(PROLOGUE_KEY, true); }   // '시작하기/건너뛰기'를 고른 뒤에만 열람 완료
       edOpen = false;
-      edWrap.classList.remove('open');
-      edSheet.classList.remove('dragging');
-      edSheet.style.removeProperty('--dy');
-      edWrap.setAttribute('aria-hidden', 'true');
-      edBg.forEach(q => { const el = document.querySelector(q); if (el) el.inert = false; });
-      const f = edLastFocus && edLastFocus !== document.body && document.contains(edLastFocus) ? edLastFocus : document.getElementById('edBtn');
-      try { f.focus({ preventScroll: true }); } catch (e) {}
+      prBg.forEach(q => { const el = document.querySelector(q); if (el) el.inert = false; });
+      if (!reread) {
+        // 뒤에서 2페이지(또는 이어 읽기 위치)를 미리 열어 두고 프롤로그를 서서히 걷어 crossfade
+        slider.classList.add('dragging'); goToSlide(prTarget); void slider.offsetWidth; slider.classList.remove('dragging');
+      }
+      prEl.classList.remove('open');
+      prEl.setAttribute('aria-hidden', 'true');
+      const f = reread && prLastFocus && document.contains(prLastFocus) ? prLastFocus : document.getElementById('edBtn');
+      try { if (reread) f.focus({ preventScroll: true }); } catch (e) {}
+      setTimeout(() => { prBusy = false; }, 520);
     }
+    function openEditor() { openPrologue('reread'); }          // 표지 우측 상단 Editorial Note
+    function closeEditor() { closePrologue(false); }
     function setupSheet() {
       document.getElementById('edBtn').addEventListener('click', openEditor);
-      document.getElementById('edClose').addEventListener('click', closeEditor);
-      document.getElementById('edBack').addEventListener('click', closeEditor);
-      let sy = 0, dy = 0, drag = false, tracking = false;
-      edSheet.addEventListener('touchstart', (e) => {
-        if (e.touches.length !== 1) { tracking = false; return; }
-        sy = e.touches[0].clientY; dy = 0; drag = false;
-        tracking = true;
-      }, { passive: true });
-      edSheet.addEventListener('touchmove', (e) => {
-        if (!tracking) return;
-        const d = e.touches[0].clientY - sy;
-        if (!drag) {
-          if (d > 6 && edBody.scrollTop <= 0) { drag = true; edSheet.classList.add('dragging'); }
-          else if (Math.abs(d) > 6) { tracking = false; return; }
-        }
-        if (drag) { dy = Math.max(0, d); edSheet.style.setProperty('--dy', dy + 'px'); if (e.cancelable) e.preventDefault(); }
-      }, { passive: false });
-      const end = () => {
-        if (!tracking) return;
-        tracking = false;
-        if (!drag) return;
-        drag = false; edSheet.classList.remove('dragging');
-        if (dy > Math.min(110, edSheet.clientHeight * .25)) closeEditor(); else edSheet.style.removeProperty('--dy');
-      };
-      edSheet.addEventListener('touchend', end, { passive: true });
-      edSheet.addEventListener('touchcancel', end, { passive: true });
+      document.getElementById('prSkip').addEventListener('click', () => closePrologue(false));
+      document.getElementById('prStart').addEventListener('click', () => closePrologue(true));
     }
 
     // ---------- 12페이지 OUR RHYTHM : 두 모임 전환 ----------
