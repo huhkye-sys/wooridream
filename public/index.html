@@ -805,6 +805,8 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
 .s3 > :last-child { margin-bottom: auto; }
 .s3 .s3-chat { padding-bottom: 0; }
 .s3 .s3-end { margin-top: 30px; padding-top: 26px; padding-bottom: 20px; border-top: 1px solid #D3E4EC; border-top-color: rgba(29,91,115,.16); }
+.cv-resume { display: block; margin: 8px auto 0; min-height: 44px; padding: 0 14px; background: none; border: 0; font-size: 12.5px; font-weight: 600; color: #42768B; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(220,90,58,.55); touch-action: manipulation; }
+#coverSlide.has-resume .cv-swipe { display: none; }
 </style>
 </head>
 <body class="antialiased overflow-hidden sm:flex sm:items-center sm:justify-center sm:min-h-[100dvh]">
@@ -925,6 +927,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
               <span id="startLabel">시작하기</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-4 h-4 stroke-[2]"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
             </button>
+            <button type="button" id="resumeBtn" class="cv-resume" hidden></button>
             <p class="cv-swipe mt-3 text-center text-[11px] text-inkSubtle flex items-center justify-center gap-1.5">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="hand" class="lucide lucide-hand nudge w-3.5 h-3.5 stroke-[1.6]"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg>
               <span class="hint-touch">옆으로 밀어서 넘길 수 있어요</span><span class="hint-kbd">옆으로 넘기거나 ← → 키로 이동할 수 있어요</span>
@@ -1530,6 +1533,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
     function init() {
       /* Lucide SVGs embedded for mobile readers. */
       document.getElementById('cvHint').addEventListener('click', flyFromCover);
+      document.getElementById('resumeBtn').addEventListener('click', resumeFromCover);
       cvSvg.querySelector('.cv-hit').addEventListener('click', flyFromCover);
       buildToc();
       // 주소의 #5 같은 해시로 바로 열기
@@ -1537,7 +1541,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       if (fromHash >= 1 && fromHash <= totalSlides) currentSlide = fromHash - 1;
       // 이어 읽기 안내
       if (resumeIndex > 1 && resumeIndex < totalSlides) {
-        document.getElementById('startLabel').textContent = `이어서 읽기 · ${String(resumeIndex + 1).padStart(2, '0')}페이지`;
+        showResume();
       }
       replyInput.value = replyDraft;
       newNameInput.value = newName;
@@ -1588,9 +1592,17 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       currentSlide = index;
       updateUI();
     }
+    // 이어 읽기: 메인 버튼(시작하기)과 분리된 작은 보조 버튼. 직접 눌렀을 때만 저장된 페이지로 이동
+    function showResume() {
+      const b = document.getElementById('resumeBtn'), ok = resumeIndex > 1 && resumeIndex < totalSlides;
+      b.hidden = !ok;
+      document.getElementById('coverSlide').classList.toggle('has-resume', ok);
+      if (ok) b.textContent = `이어 읽기 · ${String(resumeIndex + 1).padStart(2, '0')}페이지`;
+    }
+    function resumeFromCover() { if (resumeIndex > 1 && resumeIndex < totalSlides) cvLaunch(resumeIndex, true); }
     function nextSlide() {
       if (edOpen) return; if (Date.now() < navLockUntil) return;
-      if (currentSlide === 0 && !prologueSeen) { cvLaunch(1); return; }       // 첫 방문: 다음/스와이프/→ 키도 프롤로그로 연결
+      if (currentSlide === 0) { cvLaunch(1); return; }                        // 표지 → 프롤로그 → 2페이지 (방문 기록과 무관하게 항상)
       if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
     }
     function prevSlide() { if (edOpen) return; if (Date.now() < navLockUntil) return; if (currentSlide > 0) goToSlide(currentSlide - 1); }
@@ -1698,13 +1710,13 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       };
       cv.raf = requestAnimationFrame(tick);
     }
-    function cvLaunch(target) {
+    function cvLaunch(target, direct) {          // direct=true: 이어 읽기(프롤로그 없이 저장된 페이지로)
       if (cv.state === 'launch' || Date.now() < navLockUntil) return false;
       if (currentSlide !== 0) return false;
       cv.state = 'launch';
       cvSlide.classList.remove('cv-armed');
       navLockUntil = Date.now() + 950;
-      if (reduceMotion()) { if (prologueSeen) { goToSlide(target); cv.state = 'gone'; } else { openPrologue('first', target); cvFinal(); } return true; }
+      if (reduceMotion()) { if (direct) { goToSlide(target); cv.state = 'gone'; } else { openPrologue('first'); cvFinal(); } return true; }
       cvRipple();                                    // 1) 잔물결
       let went = false;
       const DIST = 340, sine = t => -(Math.cos(Math.PI * t) - 1) / 2;
@@ -1715,13 +1727,12 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
         const op = t > .82 ? 1 - (t - .82) / .18 : 1;
         cvPlace(DIST * k, sink, lean, op);
         cvWakeAt(DIST * k, sink, k, Math.min(1, t * 5) * op * (k > .02 ? 1 : 0));   // 4) 짧은 물살
-        if (!went && t > .45) { went = true; if (prologueSeen) goToSlide(target); else openPrologue('first', target); }   // 5) 첫 방문이면 프롤로그, 아니면 2페이지
+        if (!went && t > .45) { went = true; if (direct) goToSlide(target); else openPrologue('first'); }   // 5) 프롤로그 (이어 읽기만 직접 이동)
       }, () => { if (currentSlide === 0) cvFinal(); else { cv.state = 'gone'; cvBoat.setAttribute('opacity', 0); cvWake.setAttribute('opacity', 0); } });
       return true;
     }
     function startFromCover() {
-      const target = resumeIndex > 1 && resumeIndex < totalSlides ? resumeIndex : 1;
-      cvLaunch(target);
+      cvLaunch(1);
     }
     function flyFromCover() { cvLaunch(1); }
     cvFinal();
@@ -2152,7 +2163,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
     function backToCover() {
       resumeIndex = 0;
       store.remove('flow_last_slide');
-      document.getElementById('startLabel').textContent = '시작하기';
+      showResume();
       navLockUntil = 0;
       cvCancel(); cvFinal();
       goToSlide(0);
@@ -2163,7 +2174,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       hearts.clear(); submitState = 'idle'; submitId = null; voteEditOpen = false;
       selectedVote = null; newName = ''; resumeIndex = 0;
       replyInput.value = ''; newNameInput.value = ''; sbNewName.value = ''; nameInput.value = '';
-      document.getElementById('startLabel').textContent = '시작하기';
+      showResume();
       restoreVoteUI(); updateLikeUI(); refreshToc(); updatePreview(); hideManualCopy(); renderSubmit();
       showToast('선택과 마음에 담은 이야기를 모두 지웠어요.');
     }
@@ -2271,16 +2282,15 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
     }
 
     // ---------- PROLOGUE : 첫 방문 때 표지 다음에 한 번 · Editorial Note로 언제든 다시 읽기 ----------
-    const PROLOGUE_KEY = 'flow_issue000_prologue_seen';
-    let prologueSeen = !!store.get(PROLOGUE_KEY, false);        // localStorage 불가 시 현재 세션 메모리로 동작
-    let edOpen = false, prMode = 'first', prTarget = 1, prLastFocus = null, prBusy = false;
+    // 방문 기록과 무관하게 표지의 시작 동작은 항상 프롤로그를 거친다 (예전 flow_issue000_prologue_seen 값은 읽지도 지우지도 않음)
+    let edOpen = false, prMode = 'first', prLastFocus = null, prBusy = false;
     const prEl = document.getElementById('prologue'), prScroll = document.getElementById('prScroll');
     const prBg = ['#app > header', '#viewport', '#app > footer'];
     // 편지 원문은 <template id="letterSrc"> 한 곳. 프롤로그 화면에 같은 내용을 채운다.
     document.getElementById('prLetter').appendChild(document.getElementById('letterSrc').content.cloneNode(true));
-    function openPrologue(mode, target) {
+    function openPrologue(mode) {
       if (edOpen) return;
-      edOpen = true; prBusy = false; prMode = mode; prTarget = target || 1;
+      edOpen = true; prBusy = false; prMode = mode;
       prLastFocus = document.activeElement;
       const reread = mode === 'reread';
       document.getElementById('prSkip').firstChild.textContent = reread ? '닫기 ' : '건너뛰기 ';
@@ -2298,12 +2308,11 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       if (!edOpen || prBusy) return;
       prBusy = true;
       const reread = prMode === 'reread';
-      if (!reread) { prologueSeen = true; store.set(PROLOGUE_KEY, true); }   // '시작하기/건너뛰기'를 고른 뒤에만 열람 완료
       edOpen = false;
       prBg.forEach(q => { const el = document.querySelector(q); if (el) el.inert = false; });
       if (!reread) {
-        // 뒤에서 2페이지(또는 이어 읽기 위치)를 미리 열어 두고 프롤로그를 서서히 걷어 crossfade
-        slider.classList.add('dragging'); goToSlide(prTarget); void slider.offsetWidth; slider.classList.remove('dragging');
+        // 뒤에서 2페이지를 미리 열어 두고 프롤로그를 서서히 걷어 crossfade
+        slider.classList.add('dragging'); goToSlide(1); void slider.offsetWidth; slider.classList.remove('dragging');
       }
       prEl.classList.remove('open');
       prEl.setAttribute('aria-hidden', 'true');
