@@ -21,7 +21,7 @@ test('검증: 정상/경계', () => {
   assert.throws(() => ok({ message: 'a'.repeat(501) }), ValidationError);
   assert.throws(() => ok({ message: 'x', name: 'n'.repeat(31) }), ValidationError);
   assert.throws(() => ok({ message: 'x', hearts: [0] }), ValidationError);
-  assert.throws(() => ok({ message: 'x', hearts: [15] }), ValidationError);
+  assert.throws(() => ok({ message: 'x', hearts: [10] }), ValidationError);
   assert.throws(() => ok({ message: 'x', hearts: ['3'] }), ValidationError);
   assert.throws(() => ok({ message: 'x', vote: 'hack' }), ValidationError);
   assert.throws(() => ok({ message: 'x', title: 'injected' }), ValidationError);
@@ -38,7 +38,7 @@ test('행 구성: 이름 미기재 / 페이지 정렬 / 제목은 서버 기준 
   assert.strictEqual(row[3], '다른 이름을 제안하고 싶어요');
   assert.strictEqual(row[4], 'WAVE');
   assert.strictEqual(row[5], '3, 9');
-  assert.strictEqual(row[6], '03 다음 모임이 기다려진다면?\n09 우리에게서 멈추지 않도록.');
+  assert.strictEqual(row[6], '03 다음 모임이 기다려지는 팀\n09 여러분의 이야기');
   assert.strictEqual(row[7], '=HYPERLINK("x")');
   assert.strictEqual(toRow(ok({ vote: 'flow', newName: 'ignored' }))[4], '');
 });
