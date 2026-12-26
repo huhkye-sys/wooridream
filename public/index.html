@@ -547,12 +547,12 @@ header .mt-2\.5 { margin-top: 8px; }
 .story .ask-card p { margin: 0; font-size: clamp(18px, 5.2vw, 21px); font-weight: 700; line-height: 1.55; }
 .end-thanks { line-height: 1.6; margin-top: 26px; }
 .end-sign { margin-top: 18px; font-size: 14px; font-weight: 600; color: #18556a; }
-/* 스크롤 안내: 아래에 내용이 남아 있을 때만 */
-.more-hint { position: absolute; left: 50%; bottom: 8px; z-index: 20; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 12px 0 14px; white-space: nowrap; border-radius: 9999px; border: 1px solid rgba(29,91,115,.14); background: rgba(255,255,255,.94); color: #1D5B73; font-size: 12px; font-weight: 600; box-shadow: 0 8px 18px -8px rgba(29,91,115,.45); opacity: 0; visibility: hidden; transform: translate(-50%, 6px); transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s; touch-action: manipulation; }
-.more-hint.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .35s ease, transform .35s ease, visibility 0s; }
-.more-hint svg { width: 15px; height: 15px; color: #DC5A3A; animation: moreBob 1.4s ease-in-out infinite; }
-@keyframes moreBob { 0%,100% { transform: translateY(-1px); } 50% { transform: translateY(2px); } }
-#prMoreHint { bottom: calc(14px + env(safe-area-inset-bottom)); }
+/* 스크롤 안내: 아래 가장자리를 옅게 흐리고 작은 화살표만. 터치를 가로채지 않고, 한 번 스크롤하면 사라짐 */
+.more-hint { position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; height: 40px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2px; pointer-events: none; color: #DC5A3A; background: linear-gradient(to top, #FBFCFD 15%, rgba(251,252,253,0)); opacity: 0; transition: opacity .3s ease; }
+.more-hint.show { opacity: 1; }
+.more-hint svg { width: 18px; height: 18px; animation: moreBob 1.6s ease-in-out 3; }
+@keyframes moreBob { 0%,100% { transform: translateY(-2px); } 50% { transform: translateY(1px); } }
+#prMoreHint { padding-bottom: calc(6px + env(safe-area-inset-bottom)); height: 60px; background: linear-gradient(to top, #FFF9EE 40%, rgba(255,249,238,0)); }
 @media (prefers-reduced-motion: reduce) { .more-hint svg { animation: none; } }
 </style>
 <style id="v2">
@@ -964,7 +964,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
           </div>
         </section>
       </div>
-      <button type="button" id="moreHint" class="more-hint"><span>아래로 더 있어요</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div id="moreHint" class="more-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
     </main>
     <!-- 하단 내비게이션 -->
     <footer class="pointer-events-none absolute bottom-0 inset-x-0 z-30 px-4 pt-3 bg-gradient-to-t from-canvas via-canvas/90 to-transparent" style="padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));">
@@ -999,7 +999,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
         <span class="pr-tag">PROLOGUE</span>
         <button type="button" id="prSkip" class="pr-skip">건너뛰기 <span aria-hidden="true">→</span></button>
       </div>
-      <button type="button" id="prMoreHint" class="more-hint"><span>아래로 더 있어요</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div id="prMoreHint" class="more-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
       <div class="pr-scroll" id="prScroll" tabindex="-1">
         <div class="pr-doc">
           <div class="ed-eyebrow pr-in" style="--i:0">2027 비전 나눔</div>
@@ -1722,14 +1722,9 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       let raf = 0;
       const check = () => {
         raf = 0;
-        pairs.forEach(([b, get]) => { const el = get(); b.classList.toggle('show', !!el && el.scrollHeight - el.clientHeight - el.scrollTop > 24); });
+        pairs.forEach(([b, get]) => { const el = get(); b.classList.toggle('show', !!el && el.scrollTop < 24 && el.scrollHeight - el.clientHeight - el.scrollTop > 24); });
       };
       const queue = () => { if (!raf) raf = requestAnimationFrame(check); };
-      pairs.forEach(([b, get]) => b.addEventListener('click', () => {
-        const el = get(); if (!el) return;
-        autoCancel(true);
-        el.scrollBy({ top: el.clientHeight * .7, behavior: reduceMotion() ? 'auto' : 'smooth' });
-      }));
       document.getElementById('app').addEventListener('scroll', queue, true);
       window.addEventListener('resize', queue);
       // 페이지 이동·프롤로그 열고 닫기·펼침 입력칸 등으로 높이가 바뀌면 다시 확인
