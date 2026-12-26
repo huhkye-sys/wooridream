@@ -7,7 +7,7 @@ let chromium; try { ({ chromium } = require('playwright')); } catch (e) { consol
   await p.goto('file://' + path.join(__dirname, 'og.html'));
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(400);
-  const out = path.join(__dirname, '../../public/flow-issue000-boat-v3.png');
+  const out = path.join(__dirname, '../../public/flow-2027-vision-v4.png');
   await p.screenshot({ path: out, type: 'png' });
   await b.close(); console.log('saved', out);
 })();
