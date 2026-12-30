@@ -32,15 +32,26 @@ test('검증: 정상/경계', () => {
 });
 test('행 구성: 이름 미기재 / 페이지 정렬 / 제목은 서버 기준 / 수식 문자열 그대로', () => {
   const row = toRow(ok({ hearts: [9, 3], vote: 'new', newName: 'WAVE', message: '=HYPERLINK("x")' }), new Date('2027-01-03T05:05:09Z'));
-  assert.strictEqual(row.length, 9);
+  assert.strictEqual(row.length, 11);
   assert.strictEqual(row[0], '2027-01-03 14:05:09');
   assert.strictEqual(row[2], '이름 미기재');
-  assert.strictEqual(row[3], '다른 이름을 제안하고 싶어요');
+  assert.strictEqual(row[3], '새로운 이름을 제안하고 싶어요');
   assert.strictEqual(row[4], 'WAVE');
   assert.strictEqual(row[5], '3, 9');
   assert.strictEqual(row[6], '03 다음 모임이 기다려지는 팀\n09 여러분의 이야기');
   assert.strictEqual(row[7], '=HYPERLINK("x")');
   assert.strictEqual(toRow(ok({ vote: 'flow', newName: 'ignored' }))[4], '');
+});
+
+test('새 항목: 선택사항 · J/K열 · 길이 제한 · 예전 선택값 호환', () => {
+  const row = toRow(ok({ vote: 'explore', voteNote: '물결\n배', expect: '웃는 팀' }));
+  assert.deepStrictEqual([row[9], row[10]], ['물결\n배', '웃는 팀']);
+  assert.deepStrictEqual(toRow(ok({ message: 'x' })).slice(9), ['', '']);      // 새 항목 없이도 저장
+  assert.strictEqual(ok({ expect: 'x' }).expect, 'x');                        // 새 질문만 답해도 저장
+  assert.strictEqual(ok({ message: 'x', voteNote: '선택 없음' }).voteNote, '');
+  assert.throws(() => ok({ vote: 'flow', voteNote: 'a'.repeat(301) }), ValidationError);
+  assert.throws(() => ok({ expect: 'a'.repeat(501) }), ValidationError);
+  for (const v of ['develop', 'explore', 'keep', 'undecided']) assert.strictEqual(ok({ vote: v }).vote, v);
 });
 
 // ---- 핸들러 (가짜 시트) ----

@@ -18,8 +18,8 @@ for (const f of ['.env.local', '.env']) {
   }
 }
 
-const HEADERS = ['제출일시 (한국시간)', '응답 고유 ID', '이름', '팀 이름 선택', '직접 제안한 팀 이름', '마음에 담은 페이지 번호', '마음에 담은 페이지 제목', '듣고 싶은 말', '매거진 버전'];
-const WIDTHS = [150, 190, 110, 170, 150, 120, 260, 420, 120];
+const HEADERS = ['제출일시 (한국시간)', '응답 고유 ID', '이름', '팀 이름 선택', '직접 제안한 팀 이름', '마음에 담은 페이지 번호', '마음에 담은 페이지 제목', '듣고 싶은 말', '매거진 버전', '팀 이름에 대한 의견', '기다려지는 팀'];
+const WIDTHS = [150, 190, 110, 170, 150, 120, 260, 420, 120, 360, 420];
 const rgb = (hex) => ({ red: parseInt(hex.slice(1, 3), 16) / 255, green: parseInt(hex.slice(3, 5), 16) / 255, blue: parseInt(hex.slice(5, 7), 16) / 255 });
 
 (async () => {
@@ -35,18 +35,22 @@ const rgb = (hex) => ({ red: parseInt(hex.slice(1, 3), 16) / 255, green: parseIn
       console.log(`✓ 탭 "${cfg.tab}" 을(를) 만들었어요.`);
     }
     const sid = tab.properties.sheetId;
-    const first = await sheets.api(cfg, `/values/${encodeURIComponent(`'${cfg.tab}'!A1:I1`)}`);
+    const first = await sheets.api(cfg, `/values/${encodeURIComponent(`'${cfg.tab}'!A1:K1`)}`);
     if (!first.values || !first.values[0] || first.values[0].every(c => !String(c).trim())) {
-      await sheets.api(cfg, `/values/${encodeURIComponent(`'${cfg.tab}'!A1:I1`)}?valueInputOption=RAW`, { method: 'PUT', body: JSON.stringify({ values: [HEADERS] }) });
+      await sheets.api(cfg, `/values/${encodeURIComponent(`'${cfg.tab}'!A1:K1`)}?valueInputOption=RAW`, { method: 'PUT', body: JSON.stringify({ values: [HEADERS] }) });
       console.log('✓ 머리글을 입력했어요.');
+    } else if (first.values[0].slice(9).every(c => !String(c).trim())) {
+      // 예전(9열) 시트: 기존 머리글은 그대로 두고 새 J·K 열 머리글만 추가
+      await sheets.api(cfg, `/values/${encodeURIComponent(`'${cfg.tab}'!J1:K1`)}?valueInputOption=RAW`, { method: 'PUT', body: JSON.stringify({ values: [HEADERS.slice(9)] }) });
+      console.log('✓ 새 열(J, K) 머리글을 추가했어요.');
     } else console.log('• 1행에 이미 내용이 있어 머리글은 건드리지 않았어요.');
 
     const range = (a, b, c, d) => ({ sheetId: sid, startRowIndex: a, endRowIndex: b, startColumnIndex: c, endColumnIndex: d });
     const requests = [
       { updateSheetProperties: { properties: { sheetId: sid, gridProperties: { frozenRowCount: 1 } }, fields: 'gridProperties.frozenRowCount' } },
-      { setBasicFilter: { filter: { range: { sheetId: sid, startRowIndex: 0, startColumnIndex: 0, endColumnIndex: 9 } } } },
-      { repeatCell: { range: range(0, 1, 0, 9), cell: { userEnteredFormat: { backgroundColor: rgb('#1D5B73'), horizontalAlignment: 'CENTER', verticalAlignment: 'MIDDLE', textFormat: { bold: true, foregroundColor: rgb('#FFFFFF') } } }, fields: 'userEnteredFormat(backgroundColor,horizontalAlignment,verticalAlignment,textFormat)' } },
-      { repeatCell: { range: range(1, 5000, 0, 9), cell: { userEnteredFormat: { wrapStrategy: 'WRAP', verticalAlignment: 'TOP' } }, fields: 'userEnteredFormat(wrapStrategy,verticalAlignment)' } },
+      { setBasicFilter: { filter: { range: { sheetId: sid, startRowIndex: 0, startColumnIndex: 0, endColumnIndex: 11 } } } },
+      { repeatCell: { range: range(0, 1, 0, 11), cell: { userEnteredFormat: { backgroundColor: rgb('#1D5B73'), horizontalAlignment: 'CENTER', verticalAlignment: 'MIDDLE', textFormat: { bold: true, foregroundColor: rgb('#FFFFFF') } } }, fields: 'userEnteredFormat(backgroundColor,horizontalAlignment,verticalAlignment,textFormat)' } },
+      { repeatCell: { range: range(1, 5000, 0, 11), cell: { userEnteredFormat: { wrapStrategy: 'WRAP', verticalAlignment: 'TOP' } }, fields: 'userEnteredFormat(wrapStrategy,verticalAlignment)' } },
       { repeatCell: { range: range(1, 5000, 0, 1), cell: { userEnteredFormat: { numberFormat: { type: 'TEXT' }, horizontalAlignment: 'LEFT' } }, fields: 'userEnteredFormat(numberFormat,horizontalAlignment)' } },
       ...WIDTHS.map((w, i) => ({ updateDimensionProperties: { range: { sheetId: sid, dimension: 'COLUMNS', startIndex: i, endIndex: i + 1 }, properties: { pixelSize: w }, fields: 'pixelSize' } })),
       { updateDimensionProperties: { range: { sheetId: sid, dimension: 'ROWS', startIndex: 0, endIndex: 1 }, properties: { pixelSize: 36 }, fields: 'pixelSize' } }
