@@ -583,35 +583,48 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
 .toc-heart svg { width: 13px; height: 13px; fill: #DC5A3A; stroke: #DC5A3A; stroke-width: 2; stroke-linejoin: round; }
 
 /* 14페이지 제출 카드 */
-.sb-card { display: flex; flex-direction: column; gap: 10px; }
-.sb-card > .sb-name { margin-top: 18px; }
-/* 9페이지 아코디언 노트 */
+/* 9페이지 아코디언 노트 : 종이 한 장 + 가는 줄. 입력 요소는 모두 같은 모양 */
+.sb-card { --hair: rgba(29,91,115,.11); display: flex; flex-direction: column; gap: 12px; }
+.sb-notes { border-radius: 22px; background: #FFFAF1; box-shadow: 0 14px 34px -26px rgba(29,91,115,.45); }
+.sb-card > .sb-name { margin-top: 14px; }
 #outroSlide { overflow-anchor: none; }
-.acc { border-radius: 4px 4px 18px 18px; background: #FFF9EE; border-top: 2px solid transparent; transition: border-color .3s ease; }
-.acc.open { border-top-color: #EF9779; }
+#outroSlide.scrolled { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22px); mask-image: linear-gradient(to bottom, transparent, #000 22px); }
+.acc + .acc { border-top: 1px solid var(--hair); }
 .acc-h { margin: 0; }
-.acc-btn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 72px; padding: 14px 14px 14px 16px; text-align: left; color: #1D5B73; }
-.acc-btn:focus-visible { outline-offset: -3px; border-radius: 16px; }
-.acc-no { flex: none; align-self: flex-start; width: 26px; font: italic 400 22px/1.2 'Newsreader', Georgia, serif; color: #C24A28; }
-.acc-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.acc-q { font-size: 15.5px; font-weight: 700; line-height: 1.45; letter-spacing: -.03em; text-wrap: balance; }
-.acc-sum { font-size: 12.5px; line-height: 1.5; letter-spacing: -.02em; color: #5B8799; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.acc.done .acc-sum { color: #C24A28; font-weight: 600; }
+.acc-btn { display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 76px; padding: 18px 16px 17px; text-align: left; color: #1D5B73; }
+.acc-btn:focus-visible { outline-offset: -4px; border-radius: 18px; }
+.acc-no { flex: none; width: 26px; height: 26px; margin-top: -2px; border-radius: 50%; display: grid; place-items: center; background: #FDE7DE; color: #B4421F; font: 700 11px/1 'DM Sans', sans-serif; font-variant-numeric: tabular-nums; transition: background-color .25s ease, color .25s ease; }
+.acc.open .acc-no { background: #DC5A3A; color: #fff; }
+.acc-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.acc-q { font-size: 15.5px; font-weight: 700; line-height: 1.5; letter-spacing: -.035em; text-wrap: balance; }
+.acc-sum { font-size: 12.5px; line-height: 1.5; letter-spacing: -.02em; color: #6E93A2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.acc.done .acc-sum { color: #42768B; font-weight: 500; }
 .acc.open .acc-sum { display: none; }
-.acc-mark { flex: none; display: flex; align-items: center; gap: 6px; }
-.acc-mark svg { width: 16px; height: 16px; fill: none; stroke: #5B8799; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.acc-mark .acc-ok { display: none; width: 15px; height: 15px; stroke: #C24A28; stroke-width: 2.6; }
-.acc.done .acc-ok { display: block; }
+.acc-mark { flex: none; display: grid; place-items: center; width: 20px; height: 22px; }
+.acc-mark svg { grid-area: 1 / 1; width: 16px; height: 16px; fill: none; stroke: #8AAAB7; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.acc-mark .acc-ok { display: none; stroke: #DC5A3A; stroke-width: 2.4; }
+.acc.done:not(.open) .acc-ok { display: block; }
+.acc.done:not(.open) .acc-chev { display: none; }
 .acc-chev { transition: transform .32s var(--ease); }
 .acc.open .acc-chev { transform: rotate(180deg); }
 .acc-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows .32s var(--ease), opacity .25s ease, visibility 0s .32s; }
 .acc.open .acc-panel { grid-template-rows: 1fr; visibility: visible; opacity: 1; transition: grid-template-rows .32s var(--ease), opacity .3s ease .05s, visibility 0s; }
 .acc-clip { min-height: 0; overflow: hidden; }
-.acc-body { display: flex; flex-direction: column; gap: 10px; padding: 2px 16px 18px; }
-.acc-body .sb-count { align-self: flex-end; margin-top: -4px; }
-.acc-body .sb-input { background: #fff; }
-.acc-body .sb-chip { background: rgba(221,236,243,.55); }
-.acc-body .sb-chip.on { background: rgba(248,205,186,.35); }
+.acc-body { display: flex; flex-direction: column; gap: 8px; padding: 0 16px 20px; }
+#submitCard .acc-body p { margin: 0; font-size: 13px; line-height: 1.7; letter-spacing: -.02em; color: #5B8799; text-align: left; }
+#submitCard .acc-body p[hidden] { display: none; }
+#submitCard .acc-body .sb-desc { color: #42768B; }
+#submitCard .acc-body .sb-desc strong { color: #1D5B73; }
+#submitCard .sb-chips { margin: 6px 0 4px; gap: 8px; }
+#submitCard .sb-chip, #submitCard .sb-input { border-radius: 14px; border: 1px solid var(--hair); background: #fff; }
+#submitCard .sb-chip { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; line-height: 1.5; letter-spacing: -.025em; }
+#submitCard .sb-chip::before { content: ''; flex: none; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid #B5CDD7; transition: border .2s ease; }
+#submitCard .sb-chip.on { border-color: #DC5A3A; background: #FFF1EA; }
+#submitCard .sb-chip.on::before { border: 5px solid #DC5A3A; }
+#submitCard .sb-input:focus { border-color: #DC5A3A; }
+#submitCard .sb-input:focus-visible { outline: none; }
+#submitCard .acc-body .sb-count { align-self: flex-end; }
+#submitCard .sb-hearts li { background: #fff; border: 1px solid var(--hair); }
 .sb-sec { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .sb-h { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; font-weight: 700; letter-spacing: -.02em; color: #1D5B73; }
 .sb-muted { font-size: 12.5px; line-height: 1.6; color: #5B8799; margin: 0; }
@@ -908,6 +921,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
             <h2 class="text-[24px] font-bold leading-[1.32] tracking-[-0.02em] text-ink mt-2">이제 여러분의 이야기를<br />듣고 싶습니다.</h2>
           </div>
           <div class="reveal d-1 sb-card" id="submitCard">
+            <div class="sb-notes">
             <section class="acc">
               <h3 class="acc-h"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="accPanel1">
                 <span class="acc-no" aria-hidden="true">01</span>
@@ -964,6 +978,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
                 <span id="expectCount" class="sb-count">0 / 500</span>
               </div></div></div>
             </section>
+            </div>
             <!-- D. 이름 -->
             <section class="sb-sec sb-name">
               <label for="nameInput" class="sb-h"><span>이름 (선택)</span></label>
@@ -1406,8 +1421,8 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       cancelAnimationFrame(accRaf);
       let to = from;
       if (open) {
-        const full = card.querySelector('.acc-h').offsetHeight + card.querySelector('.acc-body').offsetHeight + 2;
-        to = Math.max(10, Math.min(from, sl.clientHeight - full - 12));   // 다 들어가면 제자리, 길면 위로
+        const full = card.querySelector('.acc-h').offsetHeight + card.querySelector('.acc-body').offsetHeight;
+        to = Math.max(20, Math.min(from, sl.clientHeight - full - 12));   // 다 들어가면 제자리, 길면 위로
       }
       const t0 = performance.now(), dur = reduceMotion() ? 0 : 360;
       const tick = (now) => {
@@ -1806,6 +1821,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       setTimeout(endQueue, 520);
     }
     outroSlide.addEventListener('scroll', endQueue, { passive: true });
+    outroSlide.addEventListener('scroll', () => outroSlide.classList.toggle('scrolled', outroSlide.scrollTop > 8), { passive: true });
     window.addEventListener('resize', endQueue);
     function showManualCopy() {
       const box = document.getElementById('manualCopyBox'), ta = document.getElementById('manualCopy');
@@ -1824,7 +1840,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       let raf = 0;
       const check = () => {
         raf = 0;
-        pairs.forEach(([b, get]) => { const el = get(); b.classList.toggle('show', !!el && el.scrollTop < 24 && el.scrollHeight - el.clientHeight - el.scrollTop > 24); });
+        pairs.forEach(([b, get]) => { const el = get(); b.classList.toggle('show', !!el && el.id !== 'outroSlide' && el.scrollTop < 24 && el.scrollHeight - el.clientHeight - el.scrollTop > 24); });
       };
       const queue = () => { if (!raf) raf = requestAnimationFrame(check); };
       document.getElementById('app').addEventListener('scroll', queue, true);
