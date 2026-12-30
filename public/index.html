@@ -583,13 +583,38 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
 .toc-heart svg { width: 13px; height: 13px; fill: #DC5A3A; stroke: #DC5A3A; stroke-width: 2; stroke-linejoin: round; }
 
 /* 14페이지 제출 카드 */
-.sb-card { padding: 18px 16px 18px; border-radius: 28px; background: #fff; border: 1px solid rgba(29,91,115,.1); box-shadow: 0 14px 30px -18px rgba(29,91,115,.3); display: flex; flex-direction: column; gap: 20px; }
+.sb-card { display: flex; flex-direction: column; gap: 10px; }
+.sb-card > .sb-name { margin-top: 18px; }
+/* 9페이지 아코디언 노트 */
+#outroSlide { overflow-anchor: none; }
+.acc { border-radius: 4px 4px 18px 18px; background: #FFF9EE; border-top: 2px solid transparent; transition: border-color .3s ease; }
+.acc.open { border-top-color: #EF9779; }
+.acc-h { margin: 0; }
+.acc-btn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 72px; padding: 14px 14px 14px 16px; text-align: left; color: #1D5B73; }
+.acc-btn:focus-visible { outline-offset: -3px; border-radius: 16px; }
+.acc-no { flex: none; align-self: flex-start; width: 26px; font: italic 400 22px/1.2 'Newsreader', Georgia, serif; color: #C24A28; }
+.acc-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.acc-q { font-size: 15.5px; font-weight: 700; line-height: 1.45; letter-spacing: -.03em; text-wrap: balance; }
+.acc-sum { font-size: 12.5px; line-height: 1.5; letter-spacing: -.02em; color: #5B8799; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.acc.done .acc-sum { color: #C24A28; font-weight: 600; }
+.acc.open .acc-sum { display: none; }
+.acc-mark { flex: none; display: flex; align-items: center; gap: 6px; }
+.acc-mark svg { width: 16px; height: 16px; fill: none; stroke: #5B8799; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.acc-mark .acc-ok { display: none; width: 15px; height: 15px; stroke: #C24A28; stroke-width: 2.6; }
+.acc.done .acc-ok { display: block; }
+.acc-chev { transition: transform .32s var(--ease); }
+.acc.open .acc-chev { transform: rotate(180deg); }
+.acc-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows .32s var(--ease), opacity .25s ease, visibility 0s .32s; }
+.acc.open .acc-panel { grid-template-rows: 1fr; visibility: visible; opacity: 1; transition: grid-template-rows .32s var(--ease), opacity .3s ease .05s, visibility 0s; }
+.acc-clip { min-height: 0; overflow: hidden; }
+.acc-body { display: flex; flex-direction: column; gap: 10px; padding: 2px 16px 18px; }
+.acc-body .sb-count { align-self: flex-end; margin-top: -4px; }
+.acc-body .sb-input { background: #fff; }
+.acc-body .sb-chip { background: rgba(221,236,243,.55); }
+.acc-body .sb-chip.on { background: rgba(248,205,186,.35); }
 .sb-sec { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.sb-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .sb-h { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; font-weight: 700; letter-spacing: -.02em; color: #1D5B73; }
-.sb-h svg { width: 15px; height: 15px; flex: none; color: #C24A28; }
 .sb-muted { font-size: 12.5px; line-height: 1.6; color: #5B8799; margin: 0; }
-.sb-link { min-height: 44px; margin: -10px -6px -10px 0; padding: 0 6px 0 12px; background: none; border: 0; font-size: 12px; font-weight: 600; color: #1D5B73; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(220,90,58,.6); }
 .sb-count { font: 500 11px 'DM Sans', sans-serif; font-variant-numeric: tabular-nums; color: #5B8799; }
 .sb-hearts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .sb-hearts li { display: flex; align-items: center; border-radius: 14px; background: rgba(220,90,58,.07); }
@@ -600,9 +625,6 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
 .sb-x { flex: none; width: 44px; min-height: 44px; display: grid; place-items: center; background: none; border: 0; color: #5B8799; }
 .sb-x svg { width: 14px; height: 14px; }
 .sb-go:active, .sb-x:active { opacity: .55; }
-.sb-vote { margin: 0; font-size: 14px; font-weight: 600; color: #1D5B73; line-height: 1.5; }
-.sb-vote.sb-muted { font-weight: 400; }
-.sb-vote-name { white-space: pre-line; margin: 2px 0 0; font-size: 13px; color: #C24A28; font-weight: 600; word-break: break-all; }
 .sb-chips { display: flex; flex-direction: column; gap: 6px; }
 .sb-chip { min-height: 44px; padding: 8px 14px; text-align: left; border-radius: 14px; border: 1px solid transparent; background: rgba(221,236,243,.6); color: #1D5B73; font-size: 13.5px; font-weight: 500; transition: background-color .2s ease, border-color .2s ease; }
 .sb-chip.on { border-color: #DC5A3A; background: rgba(248,205,186,.35); font-weight: 600; }
@@ -610,7 +632,6 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
 .sb-input::placeholder { color: #5B8799; opacity: .85; }
 .sb-input:focus { outline: none; border-color: #DC5A3A; }
 .sb-area { resize: none; min-height: 120px; display: block; }
-.sb-row > .sb-link, .sb-row > .sb-count { flex: none; white-space: nowrap; }
 .sb-desc { margin: 0; font-size: 13px; line-height: 1.7; letter-spacing: -.02em; color: #42768B; }
 .sb-desc strong { color: #C24A28; font-weight: 700; }
 .sb-note { resize: none; display: block; flex: none; min-height: 92px; }
@@ -887,22 +908,28 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
             <h2 class="text-[24px] font-bold leading-[1.32] tracking-[-0.02em] text-ink mt-2">이제 여러분의 이야기를<br />듣고 싶습니다.</h2>
           </div>
           <div class="reveal d-1 sb-card" id="submitCard">
-            <!-- A. 마음에 담은 이야기 -->
-            <section class="sb-sec" aria-labelledby="sbH1">
-              <h3 class="sb-h" id="sbH1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg><span>마음에 담은 이야기</span></h3>
-              <ul id="sbHeartList" class="sb-hearts"></ul>
-              <p id="sbHeartEmpty" class="sb-muted">읽다가 마음에 남은 페이지는 아래 하트로 담아 둘 수 있어요.</p>
+            <section class="acc">
+              <h3 class="acc-h"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="accPanel1">
+                <span class="acc-no" aria-hidden="true">01</span>
+                <span class="acc-tx"><span class="acc-q" id="sbH1">마음에 담은 이야기</span><span class="acc-sum" id="accSum1"></span></span>
+                <span class="acc-mark" aria-hidden="true"><svg class="acc-ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><svg class="acc-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button></h3>
+              <div class="acc-panel" id="accPanel1" role="region" aria-labelledby="sbH1" inert><div class="acc-clip"><div class="acc-body">
+                <ul id="sbHeartList" class="sb-hearts"></ul>
+                <p id="sbHeartEmpty" class="sb-muted">읽다가 마음에 남은 페이지는 아래 하트로 담아 둘 수 있어요.</p>
+              </div></div></div>
             </section>
-            <!-- B. 팀 이름에 대한 생각 -->
-            <section class="sb-sec" aria-labelledby="sbH2">
-              <div class="sb-row"><h3 class="sb-h" id="sbH2"><span>우리 팀의 이름을 함께 만들어 봐요.</span></h3><button type="button" id="sbVoteBtn" class="sb-link">변경하기</button></div>
-              <p class="sb-desc">우리의 가치와 문화를 담은<br />우리만의 이름을 갖고 싶습니다.</p>
-              <p class="sb-desc"><strong>FLOW는 그 첫 번째 제안입니다.</strong><br />여러분의 생각을 더해주세요.</p>
-              <div id="sbVoteView">
-                <p id="sbVoteText" class="sb-vote"></p>
-                <p id="sbVoteName" class="sb-vote-name" hidden></p>
-              </div>
-              <div id="sbVoteEdit" class="sb-chips" role="radiogroup" aria-labelledby="sbH2" hidden>
+            <section class="acc">
+              <h3 class="acc-h"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="accPanel2">
+                <span class="acc-no" aria-hidden="true">02</span>
+                <span class="acc-tx"><span class="acc-q" id="sbH2">우리 팀의 이름을 함께 만들어 봐요.</span><span class="acc-sum" id="accSum2"></span></span>
+                <span class="acc-mark" aria-hidden="true"><svg class="acc-ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><svg class="acc-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button></h3>
+              <div class="acc-panel" id="accPanel2" role="region" aria-labelledby="sbH2" inert><div class="acc-clip"><div class="acc-body">
+                <p class="sb-desc">우리의 가치와 문화를 담은<br />우리만의 이름을 갖고 싶습니다.</p>
+                <p class="sb-desc"><strong>FLOW는 그 첫 번째 제안입니다.</strong><br />여러분의 생각을 더해주세요.</p>
+                <p id="sbVoteText" class="sb-muted">아직 고르지 않았어요. 천천히 생각해도 괜찮아요.</p>
+                <div id="sbVoteEdit" class="sb-chips" role="radiogroup" aria-labelledby="sbH2">
                 <button type="button" role="radio" aria-checked="false" data-v="flow" class="sb-chip">FLOW, 우리 팀과 잘 어울려요.</button>
                 <textarea data-note="flow" rows="3" maxlength="300" aria-label="어떤 점이 마음에 드셨나요?" placeholder="어떤 점이 마음에 드셨나요?" class="sb-input sb-note" hidden></textarea>
                 <button type="button" role="radio" aria-checked="false" data-v="develop" class="sb-chip">FLOW를 조금 더 발전시켜 보고 싶어요.</button>
@@ -911,20 +938,34 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
                 <textarea data-note="new" rows="3" maxlength="300" aria-label="제안하고 싶은 이름과 그 의미를 들려주세요." placeholder="제안하고 싶은 이름과 그 의미를 들려주세요." class="sb-input sb-note" hidden></textarea>
                 <button type="button" role="radio" aria-checked="false" data-v="explore" class="sb-chip">다른 이름도 함께 찾아보고 싶어요.</button>
                 <textarea data-note="explore" rows="3" maxlength="300" aria-label="우리 팀의 이름에 꼭 담겼으면 하는 단어나 이미지가 있나요?" placeholder="우리 팀의 이름에 꼭 담겼으면 하는 단어나 이미지가 있나요?" class="sb-input sb-note" hidden></textarea>
-              </div>
-              <p class="sb-muted">완성된 이름이 아니어도 괜찮아요.<br />단어 하나, 작은 아이디어도 소중합니다.</p>
+                </div>
+                <p class="sb-muted">완성된 이름이 아니어도 괜찮아요.<br />단어 하나, 작은 아이디어도 소중합니다.</p>
+              </div></div></div>
             </section>
-            <!-- C. 하고 싶은 이야기 -->
-            <section class="sb-sec">
-              <div class="sb-row"><label for="replyInput" class="sb-h"><span>우리 홍보팀이 어떤 말을 들으면 가장 기분 좋을까요?</span></label><span id="charCount" class="sb-count">0 / 500</span></div>
-              <textarea id="replyInput" rows="5" maxlength="500" placeholder="상상만 해도 기분 좋아지는 한마디를 들려주세요." class="sb-input sb-area"></textarea>
+            <section class="acc">
+              <h3 class="acc-h"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="accPanel3">
+                <span class="acc-no" aria-hidden="true">03</span>
+                <span class="acc-tx"><span class="acc-q" id="sbH3">우리 홍보팀이 어떤 말을 들으면 가장 기분 좋을까요?</span><span class="acc-sum" id="accSum3"></span></span>
+                <span class="acc-mark" aria-hidden="true"><svg class="acc-ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><svg class="acc-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button></h3>
+              <div class="acc-panel" id="accPanel3" role="region" aria-labelledby="sbH3" inert><div class="acc-clip"><div class="acc-body">
+                <textarea id="replyInput" rows="5" maxlength="500" aria-labelledby="sbH3" placeholder="상상만 해도 기분 좋아지는 한마디를 들려주세요." class="sb-input sb-area"></textarea>
+                <span id="charCount" class="sb-count">0 / 500</span>
+              </div></div></div>
             </section>
-            <section class="sb-sec">
-              <div class="sb-row"><label for="expectInput" class="sb-h"><span>어떤 팀이라면 다음 모임이 기다려질까요?</span></label><span id="expectCount" class="sb-count">0 / 500</span></div>
-              <textarea id="expectInput" rows="5" maxlength="500" placeholder="여러분이 꿈꾸는 우리 팀의 모습을 자유롭게 들려주세요." class="sb-input sb-area"></textarea>
+            <section class="acc">
+              <h3 class="acc-h"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="accPanel4">
+                <span class="acc-no" aria-hidden="true">04</span>
+                <span class="acc-tx"><span class="acc-q" id="sbH4">어떤 팀이라면 <span style="white-space:nowrap">다음 모임이</span> 기다려질까요?</span><span class="acc-sum" id="accSum4"></span></span>
+                <span class="acc-mark" aria-hidden="true"><svg class="acc-ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><svg class="acc-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button></h3>
+              <div class="acc-panel" id="accPanel4" role="region" aria-labelledby="sbH4" inert><div class="acc-clip"><div class="acc-body">
+                <textarea id="expectInput" rows="5" maxlength="500" aria-labelledby="sbH4" placeholder="여러분이 꿈꾸는 우리 팀의 모습을 자유롭게 들려주세요." class="sb-input sb-area"></textarea>
+                <span id="expectCount" class="sb-count">0 / 500</span>
+              </div></div></div>
             </section>
             <!-- D. 이름 -->
-            <section class="sb-sec">
+            <section class="sb-sec sb-name">
               <label for="nameInput" class="sb-h"><span>이름 (선택)</span></label>
               <input id="nameInput" type="text" maxlength="30" autocomplete="off" autocapitalize="off" enterkeyhint="done" placeholder="이름을 남기지 않으셔도 괜찮아요." class="sb-input" />
             </section>
@@ -1121,7 +1162,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       expectInput.addEventListener('input', () => { store.set('flow2_expect', expectInput.value); updatePreview(); });
       noteInputs.forEach(t => t.addEventListener('input', () => { voteNotes[t.dataset.note] = t.value; store.set('flow2_vote_notes', voteNotes); updatePreview(); }));
       if (FLOW_CONFIG.privacyExtra) { const x = document.getElementById('sbPrivacyExtra'); x.textContent = FLOW_CONFIG.privacyExtra; x.hidden = false; }
-      document.getElementById('sbVoteBtn').addEventListener('click', toggleVoteEdit);
+      setupAccordion();
       document.querySelectorAll('#sbVoteEdit [data-v]').forEach(b => b.addEventListener('click', () => castVote(b.dataset.v)));
       document.getElementById('sbHeartList').addEventListener('click', onHeartListClick);
       renderSubmit();
@@ -1313,7 +1354,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       store.set('flow2_vote', option);
       updatePreview();
       // 선택만 해도 되는 항목이라 키보드는 자동으로 띄우지 않고, 펼쳐진 입력란만 화면 안으로
-      if (voteEditOpen) setTimeout(() => { const t = noteInputs.find(n => n.dataset.note === option); if (t) t.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' }); }, 100);
+      setTimeout(() => { const t = noteInputs.find(n => n.dataset.note === option); if (t) t.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' }); }, 100);
     }
     // 모바일 키보드에 입력창이 가려지지 않도록
     function keepInView(el) {
@@ -1328,21 +1369,57 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       if (a && /INPUT|TEXTAREA/.test(a.tagName)) keepInView(a);
     });
     // ---------- 9페이지: 마음에 담은 이야기 · 팀 이름 · 의견 제출 ----------
-    let voteEditOpen = false;
-    function toggleVoteEdit() { voteEditOpen = !voteEditOpen; renderVoteBox(); }
     function renderVoteBox() {
-      const vText = document.getElementById('sbVoteText'), vName = document.getElementById('sbVoteName');
-      const edit = document.getElementById('sbVoteEdit'), view = document.getElementById('sbVoteView'), btn = document.getElementById('sbVoteBtn');
-      const has = !!selectedVote;
-      vText.textContent = has ? voteLabels[selectedVote] + '.' : '아직 고르지 않았어요. 천천히 생각해도 괜찮아요.';
-      vText.classList.toggle('sb-muted', !has);
-      const nm = currentNote();
-      vName.textContent = nm ? `“${nm}”` : ''; vName.hidden = !nm;
-      view.hidden = voteEditOpen; edit.hidden = !voteEditOpen;
-      btn.textContent = voteEditOpen ? '완료' : (has ? '변경하기' : '선택하기');
-      btn.setAttribute('aria-expanded', voteEditOpen ? 'true' : 'false');
-      edit.querySelectorAll('[data-v]').forEach(b => { const on = b.dataset.v === selectedVote; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+      document.getElementById('sbVoteText').hidden = !!selectedVote;
+      document.querySelectorAll('#sbVoteEdit [data-v]').forEach(b => { const on = b.dataset.v === selectedVote; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
       noteInputs.forEach(t => { t.hidden = t.dataset.note !== selectedVote; });
+    }
+    // ---------- 아코디언 : 한 번에 하나만 펼침. 접어도 입력값은 그대로 ----------
+    const accCards = [...document.querySelectorAll('.acc')];
+    let accRaf = 0;
+    function renderSummaries() {
+      const oneLine = (t) => t.trim().replace(/\s+/g, ' ');
+      const list = [...hearts].sort((a, b) => a - b), note = oneLine(currentNote());
+      const rows = [
+        [list.length ? `${list.length}개 담음 · ${tocTitles[list[0]]}` : '', '아직 담은 이야기가 없어요'],
+        [selectedVote ? voteLabels[selectedVote] + (note ? ` · ${note}` : '') : '', '아직 고르지 않았어요'],
+        [oneLine(replyInput.value), '아직 적지 않았어요'],
+        [oneLine(expectInput.value), '아직 적지 않았어요']
+      ];
+      rows.forEach(([text, empty], i) => {
+        accCards[i].classList.toggle('done', !!text);
+        document.getElementById(`accSum${i + 1}`).textContent = text || empty;
+      });
+    }
+    function setCard(card, open) {
+      card.classList.toggle('open', open);
+      card.querySelector('.acc-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
+      card.querySelector('.acc-panel').inert = !open;
+    }
+    // 앞 카드가 접히는 동안에도 누른 카드가 튀지 않게, 매 프레임 위치를 잡아 주며 화면 안으로 데려옴
+    function toggleCard(card) {
+      const sl = outroSlide, open = !card.classList.contains('open');
+      const offset = () => card.getBoundingClientRect().top - sl.getBoundingClientRect().top;
+      const from = offset();
+      if (document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) document.activeElement.blur();
+      accCards.forEach(c => setCard(c, open && c === card));
+      cancelAnimationFrame(accRaf);
+      let to = from;
+      if (open) {
+        const full = card.querySelector('.acc-h').offsetHeight + card.querySelector('.acc-body').offsetHeight + 2;
+        to = Math.max(10, Math.min(from, sl.clientHeight - full - 12));   // 다 들어가면 제자리, 길면 위로
+      }
+      const t0 = performance.now(), dur = reduceMotion() ? 0 : 360;
+      const tick = (now) => {
+        const k = dur ? Math.max(0, Math.min(1, (now - t0) / dur)) : 1;
+        sl.scrollTop += offset() - (from + (to - from) * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) accRaf = requestAnimationFrame(tick); else { accRaf = 0; endQueue(); }
+      };
+      accRaf = requestAnimationFrame(tick);
+    }
+    function setupAccordion() {
+      accCards.forEach(c => c.querySelector('.acc-btn').addEventListener('click', () => toggleCard(c)));
+      ['touchstart', 'wheel'].forEach(t => outroSlide.addEventListener(t, (e) => { if (!e.target.closest('.acc-btn')) cancelAnimationFrame(accRaf); }, { passive: true }));
     }
     function renderHeartList() {
       const list = document.getElementById('sbHeartList'), empty = document.getElementById('sbHeartEmpty');
@@ -1387,6 +1464,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
       document.getElementById('expectCount').textContent = `${expectInput.value.length} / 500`;
       renderHeartList();
       renderVoteBox();
+      renderSummaries();
       const mc = document.getElementById('manualCopy'); if (mc && mc.offsetParent) mc.value = buildReplyText();
     }
     async function copyText(text) {
@@ -1555,7 +1633,7 @@ footer .keep-btn.on .keep-ic { fill: #DC5A3A; color: #DC5A3A; }
     }
     function resetAll() {
       ['flow2_hearts', 'flow2_vote', 'flow2_new_name', 'flow2_vote_notes', 'flow2_reply', 'flow2_expect', 'flow2_last_slide', 'flow2_sent', 'flow2_submit_id'].forEach(k => store.remove(k));
-      hearts.clear(); submitState = 'idle'; submitId = null; voteEditOpen = false;
+      hearts.clear(); submitState = 'idle'; submitId = null; accCards.forEach(c => setCard(c, false));
       selectedVote = null; voteNotes = {}; resumeIndex = 0;
       replyInput.value = ''; expectInput.value = ''; noteInputs.forEach(t => { t.value = ''; }); nameInput.value = '';
       showResume();
